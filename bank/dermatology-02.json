@@ -252,7 +252,7 @@
           "why": "Correct only in another setting: biopsy or fine-needle aspiration is for a lesion that hasn't ulcerated, or when swab PCR is negative and suspicion stays high. With an ulcer present, a swab from beneath the undermined edge comes first."
         },
         {
-          "text": "Surface swab of the ulcer base for microscopy and culture",
+          "text": "Surface swab of the ulcer base for bacterial microscopy and culture",
           "why": "Common trap: a routine wound swab grows skin flora or colonising bacteria, as the failed cefalexin course suggests. It won't detect M. ulcerans, and the base is the wrong place to sample."
         },
         {
@@ -374,7 +374,7 @@
           "why": "Right drug, wrong regimen: this is the superficial BCC regimen. For actinic keratoses, Therapeutic Guidelines uses imiquimod 3 times a week on non-consecutive days for 4 weeks."
         },
         {
-          "text": "Mometasone furoate 0.1% cream daily until clear",
+          "text": "Mometasone furoate 0.1% cream once daily until the spots clear",
           "why": "Common trap: treats the scaly spots as dermatitis. A corticosteroid doesn't treat dysplasia and thins facial skin."
         },
         {
@@ -500,7 +500,7 @@
           "why": "Right idea, wrong potency: a mild corticosteroid is too weak for an inflamed, itchy eruption on the arms."
         },
         {
-          "text": "Hydroxychloroquine 200 mg twice daily",
+          "text": "Hydroxychloroquine 200 mg orally twice daily for 3 months",
           "why": "Correct only in another setting: antimalarials treat cutaneous lupus, and specialists occasionally use them to prevent severe recurrent light eruption. They act over weeks and don't treat an episode."
         },
         {
