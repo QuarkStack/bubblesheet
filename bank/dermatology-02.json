@@ -657,9 +657,9 @@
       "subtopic": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
       "source": "Therapeutic Guidelines: Dermatology (cutaneous drug reactions); DermNet: drug hypersensitivity syndrome",
       "stem": [
-        "Daniel Reyes, 47, a bus driver, has had a fever and a spreading itchy rash for 3 days, and his face has swollen (see image). Five weeks ago a neurologist started carbamazepine 200 mg twice daily for trigeminal neuralgia, which has controlled the pain.",
-        "He has also taken atorvastatin 20 mg daily for 6 years. He has no soreness of his mouth, eyes or genitals and no blisters.",
-        "His temperature is 38.7 °C, heart rate 104/min and blood pressure 128/78 mmHg. A red rash covers most of his trunk and limbs. He has tender lymph nodes in his neck and both axillae. His mouth and conjunctivae are normal. His blood tests from this morning are below."
+        "Diana Reyes, 47, a bus driver, has had a fever and a spreading itchy rash for 3 days, and her face has swollen (see image). Five weeks ago a neurologist started carbamazepine 200 mg twice daily for trigeminal neuralgia, which has controlled the pain.",
+        "She has also taken atorvastatin 20 mg daily for 6 years. She has no soreness of her mouth, eyes or genitals and no blisters.",
+        "Her temperature is 38.7 °C, heart rate 104/min and blood pressure 128/78 mmHg. A red rash covers most of her trunk and limbs. She has tender lymph nodes in her neck and both axillae. Her mouth and conjunctivae are normal. Her blood tests from this morning are below."
       ],
       "tables": [
         {
@@ -705,7 +705,7 @@
       "images": [
         {
           "file": "derm02-c01-1.jpg",
-          "alt": "Photo of a swollen, red face, eyelids and neck",
+          "alt": "Photo of a swollen, red face, eyelids and neck, with the eyes covered",
           "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
           "licence": "CC BY-NC-ND 4.0",
           "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
@@ -723,7 +723,7 @@
         {
           "text": "Arrange admission to hospital today",
           "score": 1,
-          "why": "Therapeutic Guidelines: severe cutaneous adverse reactions, including DRESS, need hospital assessment and treatment. He has fever, liver involvement and marked eosinophilia. DRESS can be fatal, mostly through liver failure, and needs monitoring of the liver, kidneys, heart and lungs, usually with systemic corticosteroids."
+          "why": "Therapeutic Guidelines: severe cutaneous adverse reactions, including DRESS, need hospital assessment and treatment. She has fever, liver involvement and marked eosinophilia. DRESS can be fatal, mostly through liver failure, and needs monitoring of the liver, kidneys, heart and lungs, usually with systemic corticosteroids."
         },
         {
           "text": "Arrange patch testing to confirm the culprit drug",
@@ -737,9 +737,9 @@
           "why": "Critical: fever, facial oedema, a widespread rash, lymphadenopathy, eosinophilia over 1.5 × 10⁹/L and hepatitis 5 weeks after starting an aromatic anticonvulsant are DRESS. Therapeutic Guidelines lists carbamazepine among the common causes, with onset 1 to 8 weeks after starting. Stopping the drug immediately is the most important step; continuing it worsens organ damage."
         },
         {
-          "text": "Record carbamazepine as the cause of a severe drug reaction and advise him never to take it again",
+          "text": "Record carbamazepine as the cause of a severe drug reaction and advise her never to take it again",
           "score": 1,
-          "why": "Re-exposure can cause a faster and more severe reaction. Record it as DRESS rather than just 'rash', tell Daniel and his neurologist, and flag related aromatic anticonvulsants (oxcarbazepine, phenytoin, phenobarbital) to avoid unless a specialist advises otherwise."
+          "why": "Re-exposure can cause a faster and more severe reaction. Record it as DRESS rather than just 'rash', tell Diana and her neurologist, and flag related aromatic anticonvulsants (oxcarbazepine, phenytoin, phenobarbital) to avoid unless a specialist advises otherwise."
         },
         {
           "text": "Request HLA-B*15:02 testing",
@@ -752,14 +752,14 @@
           "why": "Unsafe delay: antihistamines relieve itch in mild drug rashes but do nothing for organ involvement."
         },
         {
-          "text": "Start prednisolone 50 mg daily and review him in the practice in 2 days",
+          "text": "Start prednisolone 50 mg daily and review her in the practice in 2 days",
           "score": 0,
-          "why": "Unsafe: corticosteroids may be part of hospital treatment, but managing him as an outpatient misses the daily monitoring of liver function, blood counts and other organs that DRESS needs."
+          "why": "Unsafe: corticosteroids may be part of hospital treatment, but managing her as an outpatient misses the daily monitoring of liver function, blood counts and other organs that DRESS needs."
         },
         {
           "text": "Switch to oxcarbazepine for the trigeminal neuralgia",
           "score": 0,
-          "why": "Unsafe: oxcarbazepine is an aromatic anticonvulsant that Therapeutic Guidelines lists with carbamazepine as a cause of DRESS, and cross-reactivity is common. Another treatment for his neuralgia is a specialist decision after he recovers."
+          "why": "Unsafe: oxcarbazepine is an aromatic anticonvulsant that Therapeutic Guidelines lists with carbamazepine as a cause of DRESS, and cross-reactivity is common. Another treatment for her neuralgia is a specialist decision after she recovers."
         },
         {
           "text": "Take a punch biopsy of the rash in the practice",
