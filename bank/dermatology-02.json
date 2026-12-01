@@ -1,0 +1,1065 @@
+{
+  "schema": 1,
+  "bank": {
+    "id": "dermatology-02",
+    "title": "Dermatology, set 2",
+    "description": "RACGP AKT and KFP practice on dermatological presentations at all ages: 10 AKT and 4 KFP items, about 30 minutes at full exam time (25 at working pace). Twelve items need the photo. Covers infant scabies, café-au-lait macules, fixed drug eruption, Buruli ulcer, chronic urticaria, actinic keratoses, palmoplantar pustulosis, polymorphic light eruption, pitted keratolysis, high-risk basal cell carcinoma, DRESS, a periocular infantile haemangioma, necrotising fasciitis and tinea incognito.",
+    "created": "2026-12-01",
+    "reviewBy": "2027-12-01",
+    "sources": [
+      "Therapeutic Guidelines: Dermatology (scabies; cutaneous drug reactions; urticaria; actinic keratoses; basal cell carcinoma; polymorphic light eruption)",
+      "Therapeutic Guidelines: Antibiotic (Mycobacterium ulcerans infection; necrotising skin and soft tissue infections; sepsis)",
+      "Victorian Department of Health: Buruli ulcer health advisory (2024)",
+      "ASCIA treatment guideline for chronic spontaneous urticaria (2020)",
+      "Legius E et al. Revised diagnostic criteria for neurofibromatosis type 1 and Legius syndrome. Genet Med 2021;23:1506-13",
+      "American Academy of Pediatrics: Health supervision for children with neurofibromatosis type 1 (2019)",
+      "American Academy of Pediatrics: Clinical practice guideline for the management of infantile hemangiomas (2019)",
+      "Royal Children's Hospital Melbourne: Haemangioma (infantile) pre-referral guideline",
+      "Muir J. Trouble afoot: a review of common skin conditions of the feet and nails. Aust J Gen Pract 2020;49(5)",
+      "Kovitwanichkanont T, Chong AH. Superficial fungal infections. Aust J Gen Pract 2019;48(10)",
+      "Marking a surgical margin for excision of a keratinocyte cancer. Aust J Gen Pract 2021;50(6)",
+      "Primary Care Dermatology Society: Pitted keratolysis (2024)",
+      "DermNet: fixed drug eruption; polymorphic light eruption; drug hypersensitivity syndrome; tinea incognito; pitted keratolysis; palmoplantar pustulosis"
+    ]
+  },
+  "questions": [
+    {
+      "id": "derm02-s01",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology",
+        "Paediatrics"
+      ],
+      "subtopic": "Scabies in an infant",
+      "source": "Therapeutic Guidelines: Dermatology (scabies)",
+      "stem": [
+        "Mia Kapoor, 10 months, is brought in by her father, Rohan, because she has been scratching and waking at night for 3 weeks. Spots began in her armpits and have spread (see image). She started childcare 6 weeks ago. Nobody else at home is itchy.",
+        "She is otherwise well, feeding normally and growing along the 50th centile. She weighs 9 kg. She has no allergies and has had no treatment for the rash.",
+        "Similar spots are present on her trunk, palms and soles. She is afebrile, and there are no crusted, weeping or pustular areas."
+      ],
+      "images": [
+        {
+          "file": "derm02-s01-1.jpg",
+          "alt": "Photo of an infant's armpit and arm fold with red raised spots",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/1449-scabies",
+          "caption": "Scabies nodules in the axilla of an infant"
+        }
+      ],
+      "lead": "What is the MOST appropriate treatment for Mia?",
+      "options": [
+        {
+          "text": "Benzyl benzoate 25% emulsion diluted with 3 parts of water, to the whole body including the scalp and face, repeated in 7 days",
+          "why": "Correct only in another setting: Therapeutic Guidelines keeps benzyl benzoate (diluted with 3 parts of water from 6 months to 2 years, left on for 24 hours) for when permethrin and ivermectin can't be used or aren't tolerated. It irritates the skin more often than permethrin, which matters in an infant."
+        },
+        {
+          "text": "Ivermectin 200 micrograms/kg orally with fatty food, repeated in 7 days",
+          "why": "Common trap: oral ivermectin is a first-line option for adults and children, but Therapeutic Guidelines says it can't be used in children under 15 kg. Mia weighs 9 kg."
+        },
+        {
+          "text": "Methylprednisolone aceponate 0.1% fatty ointment once daily until the skin is clear",
+          "why": "Common trap: treats the rash as atopic eczema. Itchy papules and nodules in the axillae, palms and soles of an infant who wakes at night are scabies, and a corticosteroid alone lets the mites spread. A moderate-potency corticosteroid is used after the scabicide for the itch, which can take 3 weeks or more to settle."
+        },
+        {
+          "text": "Permethrin 5% cream from the neck down, repeated in 7 days",
+          "why": "Common trap: the standard application for older children and adults. Therapeutic Guidelines advises also treating the face and scalp in infants and older people, and in central and northern Australia, because scabies above the neck is common in these groups."
+        },
+        {
+          "text": "Permethrin 5% cream to the whole body including the scalp and face, avoiding the eyes and mouth, as a single application",
+          "why": "Right drug and area, but one application isn't enough. Therapeutic Guidelines repeats every scabies treatment after 7 days, to kill mites that hatch from eggs the first application missed."
+        },
+        {
+          "text": "Permethrin 5% cream to the whole body including the scalp and face, avoiding the eyes and mouth, repeated in 7 days",
+          "correct": true,
+          "why": "Itchy papules and nodules in the axillae, palms and soles of an infant, with night waking after starting childcare, are scabies. Therapeutic Guidelines: permethrin 5% cream (adult and child 6 months or older), left on for at least 8 hours (usually overnight) and repeated in 7 days. In infants, also apply it to the face and scalp, avoiding the eyes and mucous membranes. Examine and treat household members and close contacts at the same time even if they aren't itchy, since symptoms take weeks to appear after a first infestation, and hot-wash bedding, towels and clothes."
+        }
+      ],
+      "keyPoint": "In an infant with scabies, apply permethrin 5% to the whole body including the scalp and face (avoiding eyes and mouth) and repeat after 7 days. Oral ivermectin can't be used under 15 kg, and household contacts are treated at the same time."
+    },
+    {
+      "id": "derm02-s02",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology",
+        "Genetics",
+        "Paediatrics"
+      ],
+      "subtopic": "Multiple café-au-lait macules",
+      "source": "Legius E et al. Revised diagnostic criteria for neurofibromatosis type 1 and Legius syndrome (Genet Med 2021); American Academy of Pediatrics: Health supervision for children with neurofibromatosis type 1 (2019)",
+      "stem": [
+        "Oscar Nguyen, 4, who attends kindergarten, is brought in by his mother, Thu, for his 4-year health check. She asks about his 'birthmarks', which first appeared when he was a baby and have slowly increased in number.",
+        "On his trunk and legs there are 5 flat, evenly coloured, light-brown patches, each 1 to 2 cm across, with smooth borders. One of his armpits is shown in the image; the other looks the same.",
+        "His height and weight are on the 25th centile, his blood pressure is normal for his age, and his development is on track. His spine is straight. Neither parent has similar skin marks."
+      ],
+      "images": [
+        {
+          "file": "derm02-s02-1.jpg",
+          "alt": "Photo of the skin of a child's armpit",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/7658-neurofibromatosis",
+          "caption": "Axillary freckling (Crowe sign) in neurofibromatosis type 1"
+        }
+      ],
+      "lead": "What is the MOST appropriate next step?",
+      "options": [
+        {
+          "text": "Arrange MRI of the brain and orbits",
+          "why": "Not needed: routine MRI to screen for optic pathway glioma is not recommended in children with NF1 who have no visual symptoms or signs. Imaging is guided by the specialist and by eye examination findings."
+        },
+        {
+          "text": "Reassure that fewer than 6 café-au-lait macules need no follow-up",
+          "why": "Common trap: counting the macules and missing the image. Five café-au-lait macules fall just short of the NF1 criterion of 6 or more, but freckling in both armpits is a separate NF1 criterion and is uncommon in children without it."
+        },
+        {
+          "text": "Refer for laser treatment of the brown patches",
+          "why": "Not the issue: cosmetic treatment of the macules does nothing for the underlying condition, and the colour often returns after laser."
+        },
+        {
+          "text": "Refer to a paediatrician for assessment and ongoing surveillance",
+          "correct": true,
+          "why": "Freckling in both axillae (image) is one of the NF1 diagnostic criteria (Legius 2021) and is uncommon in children without NF1. With 5 café-au-lait macules over 5 mm, one short of the second criterion and often still increasing at this age, NF1 (or the milder Legius syndrome) is likely even with no family history; about half of cases are new variants. Refer to a paediatrician (or a neurofibromatosis or genetics service) for assessment, an eye examination and NF1 genetic testing, since a pathogenic NF1 variant is itself a diagnostic criterion, and for regular surveillance of growth, blood pressure, development and learning, scoliosis and vision."
+        },
+        {
+          "text": "Refer to an ophthalmologist to look for Lisch nodules",
+          "why": "Correct but not enough: finding Lisch nodules or choroidal abnormalities would add a criterion, but they may not have appeared yet at 4 years, so a normal eye examination wouldn't exclude NF1. A paediatrician or genetics service can arrange the eye examination along with genetic testing and the surveillance he needs."
+        },
+        {
+          "text": "Review in 12 months and refer if he has 6 or more patches",
+          "why": "Common trap: applies the café-au-lait count alone and ignores the axillary freckling. Waiting delays diagnosis and surveillance for complications such as optic pathway glioma, which is most common in early childhood."
+        },
+        {
+          "text": "Take a punch biopsy of one patch",
+          "why": "Not needed: café-au-lait macules are diagnosed clinically, and histology doesn't distinguish NF1 from an isolated macule."
+        }
+      ],
+      "keyPoint": "Look in the armpits and groin of a child with café-au-lait macules. Skinfold freckling is an NF1 criterion in its own right, so a child with freckling and several café-au-lait macules needs referral to a paediatrician for assessment, genetic testing and surveillance, even with fewer than 6 macules."
+    },
+    {
+      "id": "derm02-s03",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology"
+      ],
+      "subtopic": "Fixed drug eruption",
+      "source": "Therapeutic Guidelines: Dermatology (cutaneous drug reactions); DermNet: fixed drug eruption",
+      "stem": [
+        "Ruby Ashworth, 26, a barista, asks about a mark on her lip (see image). Over the past 18 months she has had three episodes of a burning, swollen patch at exactly this spot, each of which blistered and then settled over about 10 days. All three began during a cold.",
+        "Between episodes the mark in the image stays. She takes no regular medicines. When she has a cold she takes paracetamol with pseudoephedrine tablets from the pharmacy. She has used the same plain petroleum jelly lip balm for years.",
+        "She is well. The rest of her skin, mouth, eyes and genitals are normal."
+      ],
+      "images": [
+        {
+          "file": "derm02-s03-1.jpg",
+          "alt": "Photo of a darker patch of skin on the lip",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/8104-fixed-drug-eruption",
+          "caption": "Hyperpigmentation on the lip after an acute fixed drug eruption has settled"
+        }
+      ],
+      "lead": "What is the MOST likely diagnosis?",
+      "options": [
+        {
+          "text": "Actinic cheilitis",
+          "why": "Chronic sun damage of the lower lip in older outdoor workers: a dry, scaly, pale vermilion with a blurred border. It doesn't cause episodes of blistering with a pigmented mark between them."
+        },
+        {
+          "text": "Allergic contact dermatitis",
+          "why": "Lip dermatitis from a balm, lipstick or toothpaste is itchy and scaly and usually involves the whole lip. It doesn't recur as one fixed patch, and her plain petroleum jelly is a low-risk product she has used for years."
+        },
+        {
+          "text": "Bullous impetigo",
+          "why": "Superficial staphylococcal blisters that leave a thin crust. They don't recur at one spot or leave grey-brown pigmentation."
+        },
+        {
+          "text": "Erythema multiforme",
+          "why": "Often follows herpes simplex and can recur, but causes multiple target lesions on the hands and limbs, sometimes with mouth erosions, not a single fixed patch that leaves pigment."
+        },
+        {
+          "text": "Fixed drug eruption",
+          "correct": true,
+          "why": "A round, dusky red-violet patch that burns, may blister, and recurs at exactly the same site with each exposure, leaving brown-grey pigmentation between attacks (image), is a fixed drug eruption. Therapeutic Guidelines lists the lips among typical sites, and pseudoephedrine, NSAIDs, sulfonamides, penicillins and tetracyclines among common causes. The link to her colds is the cold and flu tablet, not the virus. Advise her to avoid pseudoephedrine-containing products, record the reaction, and treat any flare with a topical corticosteroid. Re-exposure tends to cause faster and sometimes more widespread reactions."
+        },
+        {
+          "text": "Lichen planus",
+          "why": "Oral lichen planus causes white lacy streaks on the inside of the cheeks and can leave pigment, but it is a chronic condition, not discrete episodes of blistering at one spot."
+        },
+        {
+          "text": "Recurrent herpes labialis",
+          "why": "Common trap: episodes during colds fit cold sores, but herpes labialis is a cluster of small vesicles that crust and heal within about 10 days without leaving lasting pigment. A dusky patch that leaves a persistent brown-grey mark at the same spot points to a fixed drug eruption."
+        }
+      ],
+      "keyPoint": "A single dusky patch that recurs at the same site, sometimes blisters, and leaves brown-grey pigmentation between attacks is a fixed drug eruption. Look for a drug taken intermittently, such as pseudoephedrine, an NSAID or an antibiotic."
+    },
+    {
+      "id": "derm02-s04",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology",
+        "Infectious diseases"
+      ],
+      "subtopic": "Buruli ulcer",
+      "source": "Therapeutic Guidelines: Antibiotic (Mycobacterium ulcerans infection); Victorian Department of Health: Buruli ulcer health advisory (2024)",
+      "stem": [
+        "Helen Papadakis, 58, a retired teacher who lives in Essendon in Melbourne, has a sore on her arm (see image). It began 7 weeks ago as a lump she thought was an insect bite, then broke down into an ulcer that keeps enlarging. A 7-day course of cefalexin from another clinic made no difference.",
+        "She has hypertension, treated with candesartan 16 mg daily. She hasn't travelled outside Victoria this year.",
+        "She is afebrile and well, and there is no lymphadenopathy."
+      ],
+      "images": [
+        {
+          "file": "derm02-s04-1.jpg",
+          "alt": "Photo of an ulcer on an arm",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/2290-atypical-mycobacteria-infection",
+          "caption": "Mycobacterium ulcerans infection (Buruli ulcer) on the arm"
+        }
+      ],
+      "lead": "Which investigation is MOST likely to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Fungal culture of a skin biopsy",
+          "why": "Sporotrichosis can cause a nodule that ulcerates on the arm, usually after gardening or plant injury, with further nodules along the lymphatics. Nothing here suggests it, and Buruli ulcer is far more likely in Melbourne."
+        },
+        {
+          "text": "Interferon-gamma release assay",
+          "why": "Tests for tuberculosis infection. It doesn't detect Mycobacterium ulcerans and can't confirm the cause of an ulcer."
+        },
+        {
+          "text": "Mycobacterial culture of a swab from the ulcer",
+          "why": "Culture of M. ulcerans can take months and is less sensitive than PCR (Therapeutic Guidelines). It is requested with PCR, not instead of it."
+        },
+        {
+          "text": "Punch biopsy of the ulcer base for histology",
+          "why": "Correct only in another setting: biopsy or fine-needle aspiration is for a lesion that hasn't ulcerated, or when swab PCR is negative and suspicion stays high. With an ulcer present, a swab from beneath the undermined edge comes first."
+        },
+        {
+          "text": "Surface swab of the ulcer base for microscopy and culture",
+          "why": "Common trap: a routine wound swab grows skin flora or colonising bacteria, as the failed cefalexin course suggests. It won't detect M. ulcerans, and the base is the wrong place to sample."
+        },
+        {
+          "text": "Swab from beneath the ulcer edge for Mycobacterium ulcerans PCR",
+          "correct": true,
+          "why": "A lump that broke down over weeks into an enlarging ulcer with undermined edges (image), unresponsive to antibiotics, in a Victorian resident is Buruli ulcer until proven otherwise; it is no longer confined to coastal areas and now occurs in parts of metropolitan Melbourne. Therapeutic Guidelines: PCR of a swab from the undermined edge is more sensitive than culture. The Victorian Department of Health advises two swabs with visible material from beneath the undermined edge, for acid-fast staining, PCR and culture, with Buruli ulcer written on the request. It is notifiable within 5 days. Treatment is usually rifampicin plus clarithromycin (or a fluoroquinolone) for 8 weeks."
+        },
+        {
+          "text": "Venous duplex ultrasound of the arm",
+          "why": "Venous ulcers occur in the gaiter area of the legs with venous disease. An enlarging ulcer on the arm of a well woman doesn't fit."
+        }
+      ],
+      "keyPoint": "In Victoria, a painless lump or ulcer with undermined edges that keeps growing despite antibiotics is Buruli ulcer until proven otherwise. Swab beneath the undermined edge for M. ulcerans PCR and write the suspected diagnosis on the request."
+    },
+    {
+      "id": "derm02-s05",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology",
+        "Immunology"
+      ],
+      "subtopic": "Chronic spontaneous urticaria",
+      "source": "Therapeutic Guidelines: Dermatology (urticaria); ASCIA treatment guideline for chronic spontaneous urticaria (2020)",
+      "stem": [
+        "Priya Raman, 38, an accountant, has had itchy raised welts on her trunk and limbs on most days for 4 months. Each welt fades within a day without bruising, and twice her lips have swollen briefly. She can't link the episodes to any food, medicine, exercise, heat, cold or pressure.",
+        "Six weeks ago you started cetirizine 10 mg daily. The welts are now fewer and smaller but still appear most days, and she is scratching at work. She sleeps well. She takes no other medicines, including no aspirin, NSAIDs or codeine. She has never had throat tightness or difficulty breathing.",
+        "Her full blood count, CRP and TSH are normal."
+      ],
+      "lead": "What is the MOST appropriate next step?",
+      "options": [
+        {
+          "text": "Add famotidine 20 mg daily",
+          "why": "Correct only later: Therapeutic Guidelines suggests trying an H2-receptor antagonist while waiting for specialist referral, once higher-dose antihistamine and a leukotriene antagonist haven't worked. ASCIA notes the evidence is weak."
+        },
+        {
+          "text": "Add montelukast 10 mg daily",
+          "why": "Correct but premature: Therapeutic Guidelines adds a short trial of a leukotriene antagonist when a higher dose of the less-sedating antihistamine gives only a partial response. Her dose hasn't been increased yet."
+        },
+        {
+          "text": "Add promethazine 25 mg at night",
+          "why": "Not needed: a sedating antihistamine is only for urticaria that disturbs sleep, and only short-term. She sleeps well, and it adds sedation without better control of the welts."
+        },
+        {
+          "text": "Change to fexofenadine 180 mg daily",
+          "why": "Common trap: swapping to another less-sedating antihistamine at standard dose is less effective than increasing the dose of the one that has partly worked."
+        },
+        {
+          "text": "Increase cetirizine to 20 mg daily",
+          "correct": true,
+          "why": "Welts that last under 24 hours, on most days for more than 6 weeks, with occasional angioedema and no trigger, are chronic spontaneous urticaria. A less-sedating antihistamine is first line. When the standard dose gives only partial control, Therapeutic Guidelines increases the dose over 2 to 4 weeks, and ASCIA allows up to 4 times the standard dose (cetirizine up to 40 mg daily). If symptoms persist at the higher dose, add or change to montelukast, then refer for consideration of omalizumab."
+        },
+        {
+          "text": "Prednisolone 25 mg daily for 5 days",
+          "why": "Common trap: oral corticosteroids give short-lived relief with rebound. Therapeutic Guidelines advises avoiding them in chronic urticaria, and ASCIA keeps them for short-term rescue of severe flares."
+        },
+        {
+          "text": "Refer to an immunologist for omalizumab",
+          "why": "Correct but premature: omalizumab is for urticaria that persists despite up-dosed antihistamine; ASCIA recommends a trial of high-dose antihistamine with montelukast before applying for it."
+        },
+        {
+          "text": "Skin prick testing to common food allergens",
+          "why": "Not needed: Therapeutic Guidelines notes allergy testing is rarely useful in chronic urticaria, because an allergy is unlikely to be the cause."
+        }
+      ],
+      "keyPoint": "In chronic spontaneous urticaria that partly responds to a standard-dose less-sedating antihistamine, increase that antihistamine (up to 4 times the standard dose) before adding montelukast or referring for omalizumab. Avoid oral corticosteroids and allergy testing."
+    },
+    {
+      "id": "derm02-s06",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology",
+        "Oncology"
+      ],
+      "subtopic": "Actinic keratoses: field treatment",
+      "source": "Therapeutic Guidelines: Dermatology (actinic keratoses)",
+      "stem": [
+        "Barry Kowalski, 71, a retired wheat farmer, asks about rough spots on his forehead (see image). He has had liquid nitrogen to several of them over the years, but new ones keep appearing and they catch when he washes his face.",
+        "He has had two basal cell carcinomas excised from his back. He takes perindopril 5 mg daily and is not immunosuppressed. He now wears a hat and sunscreen.",
+        "None of the lesions is tender, thickened, ulcerated or growing quickly. The rest of his skin check shows solar lentigines only."
+      ],
+      "images": [
+        {
+          "file": "derm02-s06-1.jpg",
+          "alt": "Photo of a forehead with many small rough pink spots",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/8607-actinic-keratoses",
+          "caption": "Field change with multiple superficial actinic keratoses on the forehead"
+        }
+      ],
+      "lead": "What is the MOST appropriate treatment?",
+      "options": [
+        {
+          "text": "Cryotherapy to each lesion",
+          "why": "Common trap: liquid nitrogen is first line for a few actinic keratoses. With field change across the forehead and new lesions appearing, Therapeutic Guidelines suggests a topical field treatment, which also treats lesions not yet visible."
+        },
+        {
+          "text": "Excision of each lesion with a 2 mm margin",
+          "why": "Over-treatment: actinic keratoses are dysplasia, not cancer. Excision or biopsy is for a lesion suspicious of SCC (tender, thickened, ulcerated or growing), and he has none."
+        },
+        {
+          "text": "Fluorouracil 5% cream once or twice daily for 2 to 4 weeks",
+          "correct": true,
+          "why": "Multiple rough, scaly, pink lesions across sun-damaged forehead skin are actinic keratoses with field change. Therapeutic Guidelines: for extensive or multiple (field) lesions, consider a topical field treatment. Fluorouracil 5% cream once or twice daily for 2 to 4 weeks on the face (3 to 6 weeks on the limbs) is used most because of its lower cost and comparable efficacy. Warn him to expect redness, crusting and soreness lasting several weeks, and to stop once there is a moderate reaction. Biopsy any lesion that persists after the skin heals."
+        },
+        {
+          "text": "Fluorouracil 5% cream twice daily for 3 months",
+          "why": "Right drug, wrong duration: treatment runs for weeks and stops once there is a moderate inflammatory reaction. Three months of twice-daily use on the face would cause a severe reaction."
+        },
+        {
+          "text": "Imiquimod 5% cream at night 5 times a week for 6 weeks",
+          "why": "Right drug, wrong regimen: this is the superficial BCC regimen. For actinic keratoses, Therapeutic Guidelines uses imiquimod 3 times a week on non-consecutive days for 4 weeks."
+        },
+        {
+          "text": "Mometasone furoate 0.1% cream daily until clear",
+          "why": "Common trap: treats the scaly spots as dermatitis. A corticosteroid doesn't treat dysplasia and thins facial skin."
+        },
+        {
+          "text": "Nicotinamide 500 mg twice daily",
+          "why": "Not a treatment: nicotinamide reduces new keratinocyte cancers and actinic keratoses in high-risk people, but it doesn't clear existing field change."
+        },
+        {
+          "text": "Referral for photodynamic therapy",
+          "why": "Correct only in another setting: a specialist option if topical field treatment fails or isn't tolerated. Fluorouracil cream is the usual first choice in general practice."
+        }
+      ],
+      "keyPoint": "Treat a few actinic keratoses with cryotherapy, but field change with a topical field treatment such as fluorouracil 5% cream once or twice daily for 2 to 4 weeks on the face. Warn about the expected inflammation."
+    },
+    {
+      "id": "derm02-s07",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology"
+      ],
+      "subtopic": "Palmoplantar pustulosis",
+      "source": "AJGP Dermatology: Muir J. Trouble afoot: a review of common skin conditions of the feet and nails (2020); DermNet: palmoplantar pustulosis",
+      "stem": [
+        "Sharon Whitfield, 52, a school administrator, has had sore, peeling palms for 8 months (see image). The rash flares every few weeks and the skin cracks. Both palms and the soles of both feet are affected.",
+        "She has smoked 20 cigarettes a day since she was 18. Clotrimazole cream for 4 weeks made no difference. Scrapings from her palm last month showed no fungal elements on microscopy and no growth on culture.",
+        "She is well and afebrile. She has no rash elsewhere, her nails are normal, and she has no joint symptoms. She takes no medicines and hasn't started any new ones."
+      ],
+      "images": [
+        {
+          "file": "derm02-s07-1.jpg",
+          "alt": "Photo of a palm and fingers with yellow spots and brown marks",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/23991-palmoplantar-pustulosis",
+          "caption": "Palmoplantar pustulosis: pustules resolving to rusty brown macules"
+        }
+      ],
+      "lead": "What is the MOST likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute generalised exanthematous pustulosis",
+          "why": "A drug reaction with fever and hundreds of small pustules on red skin, starting on the face or in the flexures, within days of a new drug. She is well, takes no medicines, and has had palm and sole disease for months."
+        },
+        {
+          "text": "Dyshidrotic eczema (pompholyx)",
+          "why": "Common trap: pompholyx causes intensely itchy, deep-seated, clear vesicles on the palms and sides of the fingers, often with atopy or in hot weather. Yellow sterile pustules that dry to brown marks (image) in a heavy smoker point to palmoplantar pustulosis."
+        },
+        {
+          "text": "Hand, foot and mouth disease",
+          "why": "An acute viral illness, mostly in young children, with oval grey vesicles on the hands and feet and mouth ulcers that settle within about a week. Not recurrent crops over 8 months."
+        },
+        {
+          "text": "Inflammatory tinea manuum",
+          "why": "Inflammatory tinea can cause vesicles and pustules, but microscopy and culture of scrapings were negative and clotrimazole made no difference."
+        },
+        {
+          "text": "Keratoderma blennorrhagicum",
+          "why": "Pustular, crusted plaques on the soles and palms in reactive arthritis after a gut or chlamydial infection, with arthritis, urethritis or conjunctivitis. She has none of these."
+        },
+        {
+          "text": "Palmoplantar pustulosis",
+          "correct": true,
+          "why": "Recurrent crops of sterile yellow pustules on both palms and soles that dry to brown macules and peel (image) are palmoplantar pustulosis. It is strongly associated with smoking (up to 90% are current or former smokers) and with psoriasis elsewhere in up to a quarter (AJGP 2020). Negative fungal scrapings help exclude inflammatory tinea. Treat with a potent topical corticosteroid, with occlusion if needed, plus emollients and support to stop smoking. It is often prolonged and resistant; refer if it doesn't respond, as phototherapy, acitretin or immunosuppressants may be needed."
+        },
+        {
+          "text": "Scabies",
+          "why": "Itchy papules and burrows in the finger webs and wrists, worse at night, often with affected household contacts. It doesn't cause recurrent sterile pustules that dry to brown marks on the palms of an adult."
+        },
+        {
+          "text": "Secondary syphilis",
+          "why": "Copper-coloured, scaly macules and papules on the palms and soles with a widespread rash, mouth lesions and lymphadenopathy, not recurrent pustules."
+        }
+      ],
+      "keyPoint": "Recurrent crops of sterile yellow pustules on the palms and soles that turn into brown macules, in a smoker, are palmoplantar pustulosis. Exclude tinea with scrapings, then treat with a potent topical corticosteroid and help to stop smoking."
+    },
+    {
+      "id": "derm02-s08",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology"
+      ],
+      "subtopic": "Polymorphic light eruption",
+      "source": "Therapeutic Guidelines: Dermatology (polymorphic light eruption); DermNet: polymorphic light eruption (2022)",
+      "stem": [
+        "Jess O'Connell, 29, a nurse, has had an itchy rash on her upper arms since a sunny weekend at the beach 4 days ago (see image). The spots appeared on the evening of the first day. Something similar happened on her arms last spring and settled within 2 weeks.",
+        "She has an etonogestrel implant and takes no other medicines, and hasn't started anything new. She has no joint pain, mouth ulcers, hair loss or tiredness.",
+        "She is otherwise well. Her face and the backs of her hands are clear."
+      ],
+      "images": [
+        {
+          "file": "derm02-s08-1.jpg",
+          "alt": "Photo of an upper arm with an itchy-looking red bumpy rash",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/1789-polymorphic-light-eruption",
+          "caption": "Papulovesicular polymorphic light eruption on the arm"
+        }
+      ],
+      "lead": "In addition to broad-spectrum sun protection, what is the MOST appropriate treatment for this episode?",
+      "options": [
+        {
+          "text": "Betamethasone dipropionate 0.05% ointment twice daily",
+          "correct": true,
+          "why": "Itchy papules and vesicles on sun-exposed skin that appear hours after the first strong sun of spring and settle over days without scarring are polymorphic light eruption. Therapeutic Guidelines: for symptom relief, particularly when lesions are vesicular, use betamethasone dipropionate 0.05% (or mometasone furoate 0.1%) ointment twice daily, with broad-spectrum sun protection, since UVA is the usual trigger. A short course of oral corticosteroid is kept for severe episodes. Many patients tolerate the sun better as summer goes on; specialists can offer preventive phototherapy for severe recurrences."
+        },
+        {
+          "text": "Cetirizine 10 mg daily",
+          "why": "Common trap: this treats solar urticaria, where wheals appear within minutes of sun exposure and fade within hours. Her lesions appeared hours later and have lasted days."
+        },
+        {
+          "text": "Clotrimazole 1% cream twice daily",
+          "why": "Common trap: pityriasis versicolor becomes noticeable after sun exposure because the patches don't tan, but it causes scaly pale or brown patches on the trunk, not itchy spots appearing hours after sun."
+        },
+        {
+          "text": "Hydrocortisone 1% cream twice daily",
+          "why": "Right idea, wrong potency: a mild corticosteroid is too weak for an inflamed, itchy eruption on the arms."
+        },
+        {
+          "text": "Hydroxychloroquine 200 mg twice daily",
+          "why": "Correct only in another setting: antimalarials treat cutaneous lupus, and specialists occasionally use them to prevent severe recurrent light eruption. They act over weeks and don't treat an episode."
+        },
+        {
+          "text": "Prednisolone 25 mg daily for 5 days",
+          "why": "Correct only in another setting: Therapeutic Guidelines keeps a short course of oral corticosteroid for severe episodes. Hers is limited to the upper arms and can be treated topically."
+        }
+      ],
+      "keyPoint": "Polymorphic light eruption causes itchy papules or vesicles on sun-exposed skin hours after the first strong sun of spring. Treat with broad-spectrum sun protection and a potent topical corticosteroid, keeping oral corticosteroids for severe episodes."
+    },
+    {
+      "id": "derm02-s09",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology"
+      ],
+      "subtopic": "Pitted keratolysis",
+      "source": "Primary Care Dermatology Society: Pitted keratolysis (2024); DermNet: pitted keratolysis",
+      "stem": [
+        "Callum Fraser, 23, an apprentice electrician, is embarrassed by the smell of his feet. He wears steel-capped boots for 10 hours a day and his feet sweat heavily. The soles of his feet look like the image. They aren't itchy, but sometimes sting when he walks.",
+        "He is otherwise well and takes no medicines. Tolnaftate powder from the pharmacy hasn't helped.",
+        "The skin between his toes and his toenails are normal."
+      ],
+      "images": [
+        {
+          "file": "derm02-s09-1.jpg",
+          "alt": "Photo of the sole of a foot",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/2446-pitted-keratolysis",
+          "caption": "Pitted keratolysis on the sole"
+        }
+      ],
+      "lead": "What is the MOST appropriate treatment?",
+      "options": [
+        {
+          "text": "Clindamycin 1% solution topically twice daily",
+          "correct": true,
+          "why": "Clusters of small, punched-out pits on the weight-bearing sole, with heavy sweating and a strong odour, are pitted keratolysis, a superficial infection of the stratum corneum by Kytococcus or Corynebacterium species. Topical antibacterials such as clindamycin, erythromycin, fusidic acid or mupirocin usually clear it within a few weeks. Reduce sweating at the same time with an aluminium chloride antiperspirant, cotton or wool socks changed during the day, and rotating and drying his boots; otherwise it recurs."
+        },
+        {
+          "text": "Clotrimazole 1% cream twice daily",
+          "why": "Common trap: treats tinea pedis, which causes itchy scaling and maceration between the toes. His web spaces are normal and an antifungal powder hasn't helped; this is a bacterial infection."
+        },
+        {
+          "text": "Cryotherapy to the affected areas",
+          "why": "Common trap: a treatment for plantar warts, which are thick papules with black dots that interrupt the skin lines, not shallow pits."
+        },
+        {
+          "text": "Flucloxacillin 500 mg orally 6-hourly for 7 days",
+          "why": "Not needed: the infection is confined to the stratum corneum and responds to topical treatment, and there is no evidence that oral antibiotics are needed."
+        },
+        {
+          "text": "Salicylic acid 15% paint daily",
+          "why": "A keratolytic for warts and callus. It doesn't treat the infection and irritates the pitted skin."
+        },
+        {
+          "text": "Terbinafine 250 mg orally daily for 2 weeks",
+          "why": "Common trap: an oral antifungal for tinea of the nails or extensive tinea. This isn't a fungal infection."
+        },
+        {
+          "text": "Urea 20% cream twice daily",
+          "why": "Softens thick skin and cracked heels but doesn't treat the infection, and adds moisture to already sweaty feet."
+        }
+      ],
+      "keyPoint": "Shallow, crater-like pits on sweaty soles with marked odour are pitted keratolysis, a bacterial infection. Treat with a topical antibacterial such as clindamycin plus measures to reduce sweating."
+    },
+    {
+      "id": "derm02-s10",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology",
+        "Oncology"
+      ],
+      "subtopic": "Basal cell carcinoma on the nose",
+      "source": "Therapeutic Guidelines: Dermatology (basal cell carcinoma); AJGP Dermatology: Marking a surgical margin for excision of a keratinocyte cancer (2021)",
+      "stem": [
+        "Graham Tully, 58, a fit and active landscape gardener, returns for the result of a shave biopsy you took last week of a 7 mm pink, shiny papule with poorly defined edges on the left side of his nose, near the alar crease.",
+        "He has no other health problems and takes no medicines. He wants the treatment with the best chance of cure and is happy to travel for it."
+      ],
+      "tables": [
+        {
+          "caption": "Histopathology report",
+          "head": [
+            "Finding",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Diagnosis",
+              "Basal cell carcinoma, infiltrative subtype"
+            ],
+            [
+              "Margins",
+              "Tumour extends to the deep and peripheral margins"
+            ],
+            [
+              "Perineural invasion",
+              "Not seen"
+            ]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate management?",
+      "options": [
+        {
+          "text": "Cryotherapy with two freeze-thaw cycles",
+          "why": "Unsafe: cryotherapy suits small, well-defined superficial BCCs at low-risk sites. Therapeutic Guidelines says cryotherapy, topical treatments and curettage are not suitable for aggressive histological subtypes."
+        },
+        {
+          "text": "Curettage and cautery",
+          "why": "For well-demarcated superficial BCCs on the trunk and proximal limbs, not an infiltrative BCC on the nose."
+        },
+        {
+          "text": "Excision in the practice with a 3 mm margin",
+          "why": "Common trap: a 2 to 3 mm margin suits a small, well-defined, low-risk BCC. This one is infiltrative, poorly defined and on the nose, so standard excision risks incomplete removal and recurrence, and wider margins on the ala would need complex reconstruction."
+        },
+        {
+          "text": "Imiquimod 5% cream at night 5 times a week for 6 weeks",
+          "why": "The regimen for superficial BCC only. Topical treatment is unsuitable for infiltrative subtypes."
+        },
+        {
+          "text": "Referral for Mohs micrographic surgery",
+          "correct": true,
+          "why": "An infiltrative, poorly defined BCC on the nose has several high-risk features. Therapeutic Guidelines advises considering Mohs micrographic surgery for infiltrative, morphoeic or micronodular subtypes, for poorly defined tumours, and where tissue conservation matters (nose, around the eyes, lips, central face). Margins are checked layer by layer during surgery, giving a higher cure rate than standard excision while sparing tissue."
+        },
+        {
+          "text": "Referral for radiotherapy",
+          "why": "Correct only in another setting: Therapeutic Guidelines considers early referral for radiotherapy for elderly patients or those with several comorbidities, or when surgery is contraindicated. A fit 58-year-old does better with Mohs surgery, which has a higher cure rate and avoids late radiation skin changes."
+        },
+        {
+          "text": "Review in 6 months, as the biopsy may have removed it",
+          "why": "Unsafe delay: the tumour reaches the margins of the shave biopsy, and infiltrative BCC extends under clinically normal skin."
+        }
+      ],
+      "keyPoint": "An infiltrative, morphoeic, micronodular or poorly defined BCC, or one where tissue must be conserved (nose, eyelids, lips), should be referred for Mohs micrographic surgery rather than excised with standard margins or treated topically."
+    },
+    {
+      "id": "derm02-c01",
+      "format": "cdp",
+      "select": 3,
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology"
+      ],
+      "subtopic": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+      "source": "Therapeutic Guidelines: Dermatology (cutaneous drug reactions); DermNet: drug hypersensitivity syndrome",
+      "stem": [
+        "Daniel Reyes, 47, a bus driver, has had a fever and a spreading itchy rash for 3 days, and his face has swollen (see image). Five weeks ago a neurologist started carbamazepine 200 mg twice daily for trigeminal neuralgia, which has controlled the pain.",
+        "He has also taken atorvastatin 20 mg daily for 6 years. He has no soreness of his mouth, eyes or genitals and no blisters.",
+        "His temperature is 38.7 °C, heart rate 104/min and blood pressure 128/78 mmHg. A red rash covers most of his trunk and limbs. He has tender lymph nodes in his neck and both axillae. His mouth and conjunctivae are normal. His blood tests from this morning are below."
+      ],
+      "tables": [
+        {
+          "head": [
+            "Test",
+            "Result",
+            "Reference"
+          ],
+          "rows": [
+            [
+              "Haemoglobin",
+              "142 g/L",
+              "130–180"
+            ],
+            [
+              "White cell count",
+              "13.8 × 10⁹/L",
+              "4.0–11.0"
+            ],
+            [
+              "Eosinophils",
+              "2.3 × 10⁹/L",
+              "< 0.5"
+            ],
+            [
+              "ALT",
+              "284 U/L",
+              "< 40"
+            ],
+            [
+              "Creatinine",
+              "88 µmol/L",
+              "60–110"
+            ],
+            [
+              "CRP",
+              "64 mg/L",
+              "< 5"
+            ]
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "derm02-c01-1.jpg",
+          "alt": "Photo of a swollen, red face, eyelids and neck",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/25078-cutaneous-adverse-drug-reaction",
+          "caption": "Facial oedema in drug reaction with eosinophilia and systemic symptoms (DRESS)"
+        }
+      ],
+      "lead": "Which THREE actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Apply betamethasone valerate 0.02% cream to the rash up to 3 times daily",
+          "score": 0,
+          "why": "Correct only in another setting: Therapeutic Guidelines uses this for a mild but widespread drug rash managed in primary care. DRESS needs hospital care."
+        },
+        {
+          "text": "Arrange admission to hospital today",
+          "score": 1,
+          "why": "Therapeutic Guidelines: severe cutaneous adverse reactions, including DRESS, need hospital assessment and treatment. He has fever, liver involvement and marked eosinophilia. DRESS can be fatal, mostly through liver failure, and needs monitoring of the liver, kidneys, heart and lungs, usually with systemic corticosteroids."
+        },
+        {
+          "text": "Arrange patch testing to confirm the culprit drug",
+          "score": 0,
+          "why": "Correct but premature: any drug testing is done by a specialist months after recovery, if at all."
+        },
+        {
+          "text": "Cease carbamazepine",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: fever, facial oedema, a widespread rash, lymphadenopathy, eosinophilia over 1.5 × 10⁹/L and hepatitis 5 weeks after starting an aromatic anticonvulsant are DRESS. Therapeutic Guidelines lists carbamazepine among the common causes, with onset 1 to 8 weeks after starting. Stopping the drug immediately is the most important step; continuing it worsens organ damage."
+        },
+        {
+          "text": "Record carbamazepine as the cause of a severe drug reaction and advise him never to take it again",
+          "score": 1,
+          "why": "Re-exposure can cause a faster and more severe reaction. Record it as DRESS rather than just 'rash', tell Daniel and his neurologist, and flag related aromatic anticonvulsants (oxcarbazepine, phenytoin, phenobarbital) to avoid unless a specialist advises otherwise."
+        },
+        {
+          "text": "Request HLA-B*15:02 testing",
+          "score": 0,
+          "why": "Not needed: HLA-B*15:02 screening is done before starting carbamazepine in people of some Asian ancestries, to reduce the risk of SJS and TEN. It doesn't diagnose or change the management of a reaction that has already happened."
+        },
+        {
+          "text": "Start cetirizine 10 mg daily and review in 1 week",
+          "score": 0,
+          "why": "Unsafe delay: antihistamines relieve itch in mild drug rashes but do nothing for organ involvement."
+        },
+        {
+          "text": "Start prednisolone 50 mg daily and review him in the practice in 2 days",
+          "score": 0,
+          "why": "Unsafe: corticosteroids may be part of hospital treatment, but managing him as an outpatient misses the daily monitoring of liver function, blood counts and other organs that DRESS needs."
+        },
+        {
+          "text": "Switch to oxcarbazepine for the trigeminal neuralgia",
+          "score": 0,
+          "why": "Unsafe: oxcarbazepine is an aromatic anticonvulsant that Therapeutic Guidelines lists with carbamazepine as a cause of DRESS, and cross-reactivity is common. Another treatment for his neuralgia is a specialist decision after he recovers."
+        },
+        {
+          "text": "Take a punch biopsy of the rash in the practice",
+          "score": 0,
+          "why": "Not needed now: a biopsy can support the diagnosis in hospital but doesn't change today's actions."
+        }
+      ],
+      "keyPoint": "Fever, facial swelling, a widespread rash, lymphadenopathy, eosinophilia and abnormal liver tests 1 to 8 weeks after starting carbamazepine, allopurinol or another high-risk drug are DRESS. Stop the drug, admit the same day and record the reaction; don't switch to a related anticonvulsant."
+    },
+    {
+      "id": "derm02-c02",
+      "format": "cdp",
+      "select": 3,
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology",
+        "Ophthalmology",
+        "Paediatrics"
+      ],
+      "subtopic": "Infantile haemangioma near the eye",
+      "source": "American Academy of Pediatrics: Clinical practice guideline for the management of infantile hemangiomas (2019); Royal Children's Hospital Melbourne: Haemangioma (infantile) pre-referral guideline",
+      "stem": [
+        "Ava Mitchell, 4 weeks, is brought in by her mother, Kate, about a red mark beside her left eye (see image). It was a faint pink patch at 2 weeks of age and over the past 10 days has become redder, raised and larger.",
+        "Ava was born at 38 weeks by normal delivery, weighing 3.1 kg, and now weighs 3.9 kg. She is breastfeeding well and has no other skin marks.",
+        "She opens both eyes fully, and the mark is not bleeding or ulcerated. Her red reflexes are present and equal, and the rest of the examination is normal."
+      ],
+      "images": [
+        {
+          "file": "derm02-c02-1.jpg",
+          "alt": "Photo of a red mark on an infant's face beside the eye",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/cases/progressive-red-patch-near-the-eye-in-an-infant",
+          "caption": "Infantile haemangioma of the periorbital region"
+        }
+      ],
+      "lead": "Which THREE actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Arrange an MRI of the brain and orbits",
+          "score": 0,
+          "why": "Not needed now: imaging is a specialist decision, for example for a large segmental facial haemangioma that raises concern for PHACE syndrome or suspected spread into the orbit."
+        },
+        {
+          "text": "Arrange an ophthalmology assessment",
+          "score": 1,
+          "why": "A haemangioma beside the eye can cause astigmatism, ptosis or obstruction of vision, leading to amblyopia even while the eye still opens. An ophthalmologist checks refraction and vision alongside treatment of the haemangioma."
+        },
+        {
+          "text": "Arrange an ultrasound of the liver",
+          "score": 0,
+          "why": "Correct only in another setting: for an infant under 3 months with 5 or more skin haemangiomas, to look for liver haemangiomas (RCH). Ava has one."
+        },
+        {
+          "text": "Arrange an urgent referral to a paediatric dermatologist or vascular anomalies clinic",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: a haemangioma next to the eye is high-risk because it can cause permanent visual loss. The fastest growth happens in the first 1 to 3 months, so treatment must start early: the AAP guideline advises specialist review of high-risk haemangiomas as soon as possible, ideally by 1 month of age, and the RCH lists eyelid and periorbital haemangiomas among those that may need treatment, for which it advises considering urgent referral. Oral propranolol, started early, shrinks most haemangiomas."
+        },
+        {
+          "text": "Measure and photograph the mark today and send the photos with the referral",
+          "score": 1,
+          "why": "The RCH asks for the age of onset, location and size with any haemangioma referral. Photos let the specialist judge urgency and track growth."
+        },
+        {
+          "text": "Reassure that it will shrink by itself and review at 12 months",
+          "score": 0,
+          "why": "Unsafe delay: most haemangiomas need no treatment, but periocular ones are high-risk, and by 12 months the growth phase, and any damage to vision, is over."
+        },
+        {
+          "text": "Refer for pulsed dye laser treatment",
+          "score": 0,
+          "why": "Not first line for a growing haemangioma. Laser is mainly used later for residual redness or for ulceration."
+        },
+        {
+          "text": "Start oral propranolol in the practice",
+          "score": 0,
+          "why": "Correct but premature: propranolol is the treatment of choice, but it is started by doctors experienced in its use, after assessing heart rate, blood pressure, cardiorespiratory status, feeding and hypoglycaemia risk."
+        },
+        {
+          "text": "Start timolol 0.5% gel-forming drops twice daily and review in 3 months",
+          "score": 0,
+          "why": "Common trap: the RCH suggests topical timolol for small, flat facial haemangiomas, but it is not adequate for larger, raised, growing or high-risk lesions, and a 3-month review would miss the growth phase."
+        }
+      ],
+      "keyPoint": "An infantile haemangioma near the eye is high-risk for amblyopia. Refer urgently to a paediatric dermatologist (ideally seen by about 1 month of age) for early oral propranolol, arrange an ophthalmology assessment, and send measurements and photos with the referral."
+    },
+    {
+      "id": "derm02-c03",
+      "format": "cdp",
+      "select": 4,
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology",
+        "Emergency medicine"
+      ],
+      "subtopic": "Necrotising fasciitis in a rural hospital",
+      "source": "Therapeutic Guidelines: Antibiotic (necrotising skin and soft tissue infections; sepsis)",
+      "stem": [
+        "You are the GP on call at a small rural hospital, 2 hours by road from the regional surgical centre. Ken Wallace, 61, a sheep farmer, grazed his left shin on a fence 3 days ago. Since last night the leg has become extremely painful, far more than its appearance suggests. It now looks like the image.",
+        "He has type 2 diabetes (HbA1c 9.1% last month), treated with metformin 1 g twice daily and gliclazide MR 60 mg daily. His tetanus vaccination is up to date, and the wound hasn't been in water.",
+        "His temperature is 38.9 °C, heart rate 122/min, blood pressure 94/58 mmHg and respiratory rate 24/min. The leg is swollen and tender to the knee. His first results are below."
+      ],
+      "tables": [
+        {
+          "head": [
+            "Test",
+            "Result",
+            "Reference"
+          ],
+          "rows": [
+            [
+              "Lactate",
+              "4.2 mmol/L",
+              "< 2.0"
+            ],
+            [
+              "Glucose",
+              "19.6 mmol/L",
+              "4.0–7.8"
+            ],
+            [
+              "Sodium",
+              "130 mmol/L",
+              "135–145"
+            ],
+            [
+              "Creatinine",
+              "148 µmol/L",
+              "60–110"
+            ],
+            [
+              "White cell count",
+              "22.4 × 10⁹/L",
+              "4.0–11.0"
+            ],
+            [
+              "CRP",
+              "290 mg/L",
+              "< 5"
+            ]
+          ]
+        }
+      ],
+      "images": [
+        {
+          "file": "derm02-c03-1.jpg",
+          "alt": "Photo of a swollen, discoloured lower leg",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/3509",
+          "caption": "Necrotising fasciitis of the leg"
+        }
+      ],
+      "lead": "Which FOUR actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Arrange a CT of the leg before contacting the surgical team",
+          "score": 0,
+          "why": "Unsafe delay: CT may show gas or fluid along the fascia, but a normal scan doesn't exclude necrotising infection. Clinical suspicion is enough to involve the surgeons now."
+        },
+        {
+          "text": "Arrange an ultrasound of the leg to exclude deep vein thrombosis",
+          "score": 0,
+          "why": "Not the priority: a DVT doesn't cause fever, shock and skin necrosis, and the scan delays surgical care."
+        },
+        {
+          "text": "Calculate the LRINEC score to decide whether he needs a surgeon",
+          "score": 0,
+          "why": "Common trap: the LRINEC score has poor sensitivity, so a low score doesn't exclude necrotising infection. Pain out of proportion, skin changes and septic shock need surgical exploration whatever the score."
+        },
+        {
+          "text": "Give a 500 mL bolus of IV crystalloid and reassess",
+          "score": 1,
+          "why": "He is hypotensive and tachycardic with a lactate of 4.2 mmol/L, which suggests septic shock. Give fluid in boluses with reassessment while transfer is arranged."
+        },
+        {
+          "text": "Give flucloxacillin 2 g IV 6-hourly and elevate the leg",
+          "score": 0,
+          "why": "Common trap: the regimen for severe cellulitis. Necrotising infection needs broad cover, including clindamycin to suppress toxin production, and above all surgery."
+        },
+        {
+          "text": "Give meropenem 1 g, vancomycin 25 mg/kg (loading dose) and clindamycin 600 mg intravenously",
+          "score": 1,
+          "why": "Therapeutic Guidelines' empirical regimen for necrotising skin and soft tissue infection without water exposure: meropenem 1 g IV 8-hourly plus a vancomycin loading dose of 25 mg/kg (maximum 3 g) plus clindamycin 600 mg IV 8-hourly. Clindamycin suppresses toxin production. Give the first doses within the hour."
+        },
+        {
+          "text": "Mark the edge of the redness and review in 4 hours",
+          "score": 0,
+          "why": "Unsafe delay: necrotising fasciitis spreads along the fascia faster than the skin shows, and the risk of death rises with each hour before debridement."
+        },
+        {
+          "text": "Phone the regional surgical team now to arrange urgent retrieval for surgical exploration and debridement",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: pain out of proportion, the skin changes in the image, tenderness spreading to the knee and septic shock after a minor wound in a man with diabetes are a necrotising soft tissue infection. Therapeutic Guidelines: urgent surgical debridement, IV antibiotics and expert advice are essential, because antibiotics don't reach dead tissue. Call the surgeons and the retrieval service as soon as you suspect it rather than waiting for tests."
+        },
+        {
+          "text": "Take two sets of blood cultures, without delaying antibiotics",
+          "score": 1,
+          "why": "Therapeutic Guidelines advises two sets of blood cultures before antibiotics in sepsis, provided they don't delay treatment. Results guide directed therapy, for example benzylpenicillin plus clindamycin for group A streptococcus. Tissue taken at surgery is the best specimen."
+        }
+      ],
+      "keyPoint": "Pain out of proportion, tenderness beyond the visible skin changes, blistering or dusky skin and sepsis after a minor wound are necrotising fasciitis until proven otherwise. Call the surgeons and retrieval now, take blood cultures, resuscitate and give meropenem, vancomycin and clindamycin; don't wait for imaging or scores."
+    },
+    {
+      "id": "derm02-c04",
+      "format": "cdp",
+      "select": 4,
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Dermatology",
+        "Infectious diseases"
+      ],
+      "subtopic": "Tinea incognito",
+      "source": "AJGP Dermatology: Kovitwanichkanont T, Chong AH. Superficial fungal infections (2019); DermNet: tinea incognito",
+      "stem": [
+        "Tom Brennan, 44, a dairy farmer, has had a rash on his face for 10 weeks (see image). A doctor at another clinic diagnosed eczema and prescribed methylprednisolone aceponate 0.1% cream once daily, which he has used for 6 weeks. The itch eased at first, but the rash has kept spreading.",
+        "He is otherwise well and takes no other medicines. He doesn't know of a rash anywhere else.",
+        "He is afebrile. There is no crusting or pus."
+      ],
+      "images": [
+        {
+          "file": "derm02-c04-1.jpg",
+          "alt": "Photo of a red rash on the face",
+          "credit": "Image sourced from [DermNet](https://dermnetnz.org)",
+          "licence": "CC BY-NC-ND 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+          "source": "https://dermnetnz.org/imagedetail/9958-tinea-incognito",
+          "caption": "Tinea incognito of the face"
+        }
+      ],
+      "lead": "Which FOUR actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Cease the methylprednisolone aceponate",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: a rash that keeps spreading, with less scale and redness and a poorly defined edge, after weeks of a topical corticosteroid is tinea incognito: a dermatophyte infection whose features are masked by the steroid (AJGP 2019). Continuing the steroid lets the fungus spread and can drive it into the hair follicles (Majocchi granuloma)."
+        },
+        {
+          "text": "Change to clotrimazole with hydrocortisone cream",
+          "score": 0,
+          "why": "Common trap: a combination cream keeps the corticosteroid that caused the problem, and these creams are a common cause of tinea incognito."
+        },
+        {
+          "text": "Examine his feet, toenails and groin for a source of infection",
+          "score": 1,
+          "why": "AJGP advises a thorough skin examination for everyone with tinea, to find the extent of infection and reservoirs. Untreated tinea pedis or onychomycosis is a common source, and leaving it causes recurrence."
+        },
+        {
+          "text": "Increase to mometasone furoate 0.1% ointment",
+          "score": 0,
+          "why": "Unsafe: a more potent corticosteroid worsens the infection."
+        },
+        {
+          "text": "Look at the rash under a Wood's lamp",
+          "score": 0,
+          "why": "Not useful: the dermatophytes that cause tinea of the skin don't fluoresce. A Wood's lamp helps mainly with some scalp infections and with erythrasma."
+        },
+        {
+          "text": "Start oral prednisolone 25 mg daily for 5 days",
+          "score": 0,
+          "why": "Unsafe: a systemic corticosteroid worsens a fungal infection."
+        },
+        {
+          "text": "Start oral terbinafine 250 mg daily today, before any results",
+          "score": 0,
+          "why": "Correct but premature: AJGP advises against oral antifungal treatment without a confirmed diagnosis, because many conditions mimic tinea. If scrapings confirm extensive or follicular infection, oral terbinafine becomes appropriate."
+        },
+        {
+          "text": "Start terbinafine 1% cream once or twice daily after taking scrapings",
+          "score": 1,
+          "why": "AJGP: topical terbinafine 1% cream once or twice daily for 1 to 2 weeks is first-line for most tinea corporis. Starting it after the sample is taken doesn't spoil the result. Move to oral treatment if scrapings confirm extensive or follicular disease or it doesn't respond."
+        },
+        {
+          "text": "Swab the rash for bacterial culture",
+          "score": 0,
+          "why": "Not needed: there is no crusting or pus to suggest a secondary bacterial infection."
+        },
+        {
+          "text": "Take a punch biopsy for histology",
+          "score": 0,
+          "why": "Correct but premature: skin scrapings are simpler and usually diagnostic. Biopsy is for unclear cases, such as suspected deep follicular infection with negative scrapings."
+        },
+        {
+          "text": "Take skin scrapings from the edge for fungal microscopy and culture",
+          "score": 1,
+          "why": "Scrape the active edge with a blunt scalpel blade into a specimen container or folded black paper. Microscopy confirms fungal elements, and culture identifies the species (an animal species suggests a farm source), which takes several weeks."
+        }
+      ],
+      "keyPoint": "A rash that keeps spreading despite a topical corticosteroid may be tinea incognito. Stop the steroid, scrape the edge for microscopy and culture, start a topical antifungal, and look for a source on the feet, nails and groin."
+    }
+  ]
+}
