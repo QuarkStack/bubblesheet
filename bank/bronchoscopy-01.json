@@ -1,0 +1,703 @@
+{
+  "schema": 1,
+  "bank": {
+    "id": "bronchoscopy-01",
+    "title": "Bronchoscopy (Respiratory AT), set 1",
+    "description": "Respiratory Advanced Training level practice on introductory bronchoscopy: 7 SBA and 3 CDP items (the RACGP AKT to KFP ratio), about 21 minutes at full exam time (19 at working pace). Covers central airway obstruction, bronchial carcinoid, diffuse alveolar haemorrhage, EBUS staging order, pulmonary alveolar proteinosis, fever after lavage, sampling in suspected sarcoidosis, preparing for transbronchial biopsy, bleeding during biopsy and BAL technique in interstitial lung disease.",
+    "created": "2026-12-02",
+    "reviewBy": "2027-12-02",
+    "sources": [
+      "British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013)",
+      "Mahmood K et al. Management of central airway obstruction: CHEST clinical practice guideline (2025)",
+      "Baudin E et al. Lung and thymic carcinoids: ESMO Clinical Practice Guidelines (2021)",
+      "Lara AR, Schwarz MI. Diffuse alveolar hemorrhage. Chest 2010; Park MS. Diffuse alveolar hemorrhage. Tuberc Respir Dis 2013",
+      "Korevaar DA et al. ERS/ESGE/ESTS guidelines on endosonography for the diagnosis and staging of lung cancer (2026)",
+      "Endobronchial ultrasound-guided transbronchial needle aspiration for non-small cell lung cancer staging. Am J Respir Crit Care Med 2014",
+      "Trapnell BC et al. Pulmonary alveolar proteinosis. Nat Rev Dis Primers 2019; McCarthy C et al. Autoimmune pulmonary alveolar proteinosis. Am J Respir Crit Care Med 2022",
+      "Um SW et al. Prospective analysis of postbronchoscopy fever. Chest 2004",
+      "Crouser ED et al. Diagnosis and detection of sarcoidosis: ATS clinical practice guideline (2020)",
+      "Douketis JD et al. Perioperative management of antithrombotic therapy: ACCP clinical practice guideline (2022)",
+      "Bernasconi M et al. Iatrogenic bleeding during flexible bronchoscopy. ERJ Open Res 2017",
+      "Meyer KC et al. ATS clinical practice guideline: BAL cellular analysis in interstitial lung disease (2012)",
+      "Raghu G et al. Diagnosis of hypersensitivity pneumonitis in adults: ATS/JRS/ALAT clinical practice guideline (2020)"
+    ]
+  },
+  "questions": [
+    {
+      "id": "bron01-s01",
+      "format": "sba",
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory"
+      ],
+      "subtopic": "Central airway obstruction: where to bronchoscope",
+      "source": "Mahmood K et al. Management of central airway obstruction: an American College of Chest Physicians clinical practice guideline. Chest 2025; British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013)",
+      "stem": [
+        "Margaret Okafor, 64, a retired librarian, is admitted under the respiratory unit with 6 weeks of worsening breathlessness and noisy breathing. Two courses of prednisolone and a budesonide–formoterol inhaler from her GP did not help. She is now breathless walking across the ward and cannot lie flat because the noise and breathlessness get worse. She smoked 30 pack-years and stopped 10 years ago. She has hypertension treated with amlodipine 5 mg daily.",
+        "She is alert and speaking in full sentences. Her respiratory rate is 22/min, heart rate 98/min and SpO2 95% on room air. There is a harsh inspiratory and expiratory noise, loudest over the neck and worse when she lies back.",
+        "CT of the neck and chest shows a 2.4 cm intraluminal mass arising from the posterolateral wall of the mid-trachea, 4 cm above the carina, narrowing the lumen by about 75%. The airways beyond it and the lungs are clear, and there are no enlarged nodes. The bronchoscopy suite has a space on tomorrow morning's moderate sedation list. Theatre time with an anaesthetist and an interventional pulmonologist can be arranged within 24 hours."
+      ],
+      "lead": "What is the MOST appropriate next step?",
+      "options": [
+        {
+          "text": "Elective intubation in the intensive care unit, then flexible bronchoscopy through the tube",
+          "why": "Unsafe: a tube passed without seeing the lesion may not pass the narrowing, can shear the tumour and cause bleeding, or sit above it. Once she is paralysed, an unrelieved obstruction may become impossible to ventilate. Airway management is planned jointly in theatre with the rigid bronchoscope ready."
+        },
+        {
+          "text": "Endobronchial ultrasound-guided needle aspiration of the mass under moderate sedation",
+          "why": "Correct only in another setting: EBUS samples nodes and masses beside the airway. This tumour is inside the lumen, the EBUS scope is wider than a standard scope, and moderate sedation carries the same risks as the flexible option."
+        },
+        {
+          "text": "Flexible bronchoscopy on tomorrow's list under moderate sedation, to biopsy the mass",
+          "why": "Common trap: a routine list for a critical airway. Sedation reduces airway tone and respiratory drive, a flexible scope in a 75% stenosis occupies much of what lumen is left, and biopsy can cause bleeding or oedema that turns a narrowed airway into a lost one. A bronchoscopy suite has no way to rescue that. Do not push a flexible scope through a tight stenosis to see beyond it."
+        },
+        {
+          "text": "Percutaneous CT-guided core biopsy of the mass",
+          "why": "Not suitable: an intraluminal tracheal mass cannot be reached through the chest wall without crossing the airway, and a percutaneous biopsy does nothing to relieve the obstruction."
+        },
+        {
+          "text": "Rigid bronchoscopy under general anaesthesia in theatre, with debulking available",
+          "correct": true,
+          "why": "Symptomatic central airway obstruction (stridor, orthopnoea, most of the lumen lost) is assessed and biopsied where the airway can be secured and the obstruction relieved in the same procedure. A rigid bronchoscope ventilates through its barrel, cores out tumour, controls bleeding by tamponade and allows a stent, while giving generous tissue for diagnosis. CHEST (2025) suggests rigid over flexible bronchoscopy for therapeutic work in symptomatic CAO, and general anaesthesia or deep sedation over moderate sedation."
+        },
+        {
+          "text": "Spirometry with a flow–volume loop before deciding on bronchoscopy",
+          "why": "Not needed: CT already shows a fixed central obstruction and its size, so a flow–volume loop would not change the plan. Forced manoeuvres can also worsen symptoms in a critical stenosis, and the test delays treatment."
+        }
+      ],
+      "keyPoint": "Symptomatic central airway obstruction (stridor, orthopnoea, more than half the lumen lost) is assessed and biopsied in theatre under general anaesthesia with a rigid bronchoscope available, not on a routine list under moderate sedation. Never push a flexible scope through a tight stenosis."
+    },
+    {
+      "id": "bron01-s02",
+      "format": "sba",
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory",
+        "Oncology"
+      ],
+      "subtopic": "Bronchial carcinoid: definitive treatment",
+      "source": "Baudin E et al. Lung and thymic carcinoids: ESMO Clinical Practice Guidelines for diagnosis, treatment and follow-up. Ann Oncol 2021",
+      "stem": [
+        "Daniel Ferreira, 41, a physiotherapist who has never smoked, has had three episodes of right lower lobe pneumonia in 18 months and two episodes of streaky haemoptysis. He has no other illnesses and takes no regular medicines.",
+        "Bronchoscopy showed a smooth, round, cherry-red lesion at the carina between the middle lobe and lower lobe bronchi, almost occluding the lower lobe orifice. Two forceps biopsies were taken after topical adrenaline. There was moderate bleeding, which settled with cold saline.",
+        "Histology shows a typical carcinoid tumour (1 mitosis per 2 mm², no necrosis, Ki-67 1%). Contrast CT of the chest shows a 2.2 cm tumour with a larger component outside the bronchial wall than inside it, and bronchiectasis in the basal segments beyond it. Gallium-68 DOTATATE PET-CT shows uptake in the primary tumour only. His FEV1 is 92% predicted and DLCO 88% predicted."
+      ],
+      "lead": "What is the MOST appropriate definitive treatment?",
+      "options": [
+        {
+          "text": "Active surveillance with CT of the chest every 6 months",
+          "why": "Unsafe: although typical carcinoids grow slowly, this one is causing recurrent pneumonia and bleeding, and even typical carcinoids can spread to lymph nodes. A fit patient with localised disease should have curative treatment."
+        },
+        {
+          "text": "Bronchoscopic resection with snare and cryotherapy to the tumour base",
+          "why": "Common trap: endoscopic treatment for a carcinoid you can see. Bronchoscopic resection suits a small, purely intraluminal typical carcinoid in an expert centre, or a patient unfit for surgery. This tumour has an \"iceberg\" component outside the bronchial wall that no scope can reach, so it would recur, and the damaged basal segments would remain."
+        },
+        {
+          "text": "Long-acting octreotide every 4 weeks",
+          "why": "Correct only in another setting: somatostatin analogues slow growth and control hormone symptoms in advanced, unresectable disease. They do not cure localised disease."
+        },
+        {
+          "text": "Lutetium-177 DOTATATE therapy",
+          "why": "Correct only in another setting: peptide receptor radionuclide therapy is for progressive, metastatic carcinoid that takes up a somatostatin receptor tracer."
+        },
+        {
+          "text": "Stereotactic ablative radiotherapy",
+          "why": "Correct only in another setting: an option for a small peripheral carcinoid in someone who cannot have surgery. He is young with normal lung function, and high-dose radiotherapy beside the central airways carries more toxicity."
+        },
+        {
+          "text": "Surgical resection with systematic lymph node dissection",
+          "correct": true,
+          "why": "Surgery is the treatment of choice for a localised lung carcinoid in a fit patient (ESMO 2021). For a central tumour that means an anatomical resection, using a lung-sparing sleeve resection where possible, with systematic hilar and mediastinal node dissection, because nodal spread occurs in a minority of typical carcinoids and changes staging and follow-up. The extraluminal component and the bronchiectatic segments beyond it both point to resection rather than endoscopic treatment."
+        }
+      ],
+      "keyPoint": "A localised bronchial carcinoid in a fit patient is treated by surgical resection (sleeve resection where possible) with systematic lymph node dissection. Bronchoscopic resection is for small, purely intraluminal typical carcinoids in expert centres or for patients who cannot have surgery."
+    },
+    {
+      "id": "bron01-s03",
+      "format": "sba",
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory",
+        "Rheumatology",
+        "Young adult medicine"
+      ],
+      "subtopic": "Diffuse alveolar haemorrhage: reading the lavage",
+      "source": "Lara AR, Schwarz MI. Diffuse alveolar hemorrhage. Chest 2010; Park MS. Diffuse alveolar hemorrhage. Tuberc Respir Dis 2013",
+      "stem": [
+        "Aroha Ngata, 23, a retail assistant, has systemic lupus erythematosus. Class IV lupus nephritis was diagnosed 6 weeks ago. She takes prednisolone 40 mg daily, mycophenolate 1 g twice daily, hydroxychloroquine 200 mg twice daily and trimethoprim–sulfamethoxazole 160/800 mg three times a week.",
+        "Since yesterday morning, about 30 hours ago, she has had worsening breathlessness and a dry cough. She has not coughed up blood. Her temperature is 37.6 °C, respiratory rate 28/min, heart rate 112/min, blood pressure 138/84 mmHg and SpO2 88% on room air. Her JVP is not raised and she has no peripheral oedema. There are crackles in both mid-zones.",
+        "CT of the chest shows bilateral, mainly central ground-glass opacity and consolidation, sparing the lung periphery. A bedside echocardiogram shows normal left ventricular size and function. You perform bronchoscopy on high-flow oxygen. The airways look normal, and you lavage the lingula with three sequential 50 mL aliquots."
+      ],
+      "tables": [
+        {
+          "caption": "Blood tests",
+          "head": [
+            "Test",
+            "Result",
+            "Reference"
+          ],
+          "rows": [
+            [
+              "Haemoglobin",
+              "82 g/L (125 g/L 2 days ago)",
+              "115–160"
+            ],
+            [
+              "Platelets",
+              "162 × 10⁹/L",
+              "150–400"
+            ],
+            [
+              "INR",
+              "1.0",
+              "0.9–1.2"
+            ],
+            [
+              "Creatinine",
+              "104 µmol/L (102 µmol/L last week)",
+              "45–90"
+            ],
+            [
+              "CRP",
+              "14 mg/L",
+              "< 5"
+            ],
+            [
+              "Complement C3",
+              "0.41 g/L",
+              "0.90–1.80"
+            ],
+            [
+              "dsDNA antibodies",
+              "310 IU/mL",
+              "< 10"
+            ]
+          ]
+        },
+        {
+          "caption": "Lingula lavage",
+          "head": [
+            "Aliquot",
+            "Volume returned",
+            "Appearance"
+          ],
+          "rows": [
+            [
+              "1",
+              "18 mL",
+              "Pink"
+            ],
+            [
+              "2",
+              "22 mL",
+              "Red"
+            ],
+            [
+              "3",
+              "24 mL",
+              "Dark red"
+            ]
+          ]
+        },
+        {
+          "caption": "Lavage results",
+          "head": [
+            "Test",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Haemosiderin-laden macrophages (Perls stain)",
+              "4% of macrophages"
+            ],
+            [
+              "Gram stain",
+              "Many red cells, no organisms"
+            ],
+            [
+              "Pneumocystis jirovecii PCR",
+              "Pending"
+            ],
+            [
+              "Bacterial culture",
+              "Pending"
+            ]
+          ]
+        }
+      ],
+      "lead": "What is the MOST likely diagnosis?",
+      "options": [
+        {
+          "text": "Acute lupus pneumonitis",
+          "why": "Common trap: a diagnosis of exclusion in active lupus. It causes fever, cough and infiltrates, but it does not explain a haemoglobin fall of more than 40 g/L in 2 days or a lavage that gets bloodier with each aliquot."
+        },
+        {
+          "text": "Bacterial pneumonia",
+          "why": "Less likely: the CRP is only mildly raised, the Gram stain shows no organisms, and the CT is bilateral and central with peripheral sparing rather than lobar. Cultures are pending, and empirical cover while waiting is reasonable, but infection does not explain the falling haemoglobin or the lavage pattern."
+        },
+        {
+          "text": "Cardiogenic pulmonary oedema",
+          "why": "Unlikely: her JVP is not raised, she has no oedema and her left ventricle is normal. Fluid overload from nephritis can cause central opacities, but it does not drop the haemoglobin or redden successive aliquots."
+        },
+        {
+          "text": "Diffuse alveolar haemorrhage",
+          "correct": true,
+          "why": "Each aliquot came back bloodier than the last, so blood is coming from the alveoli throughout the lavaged area. Bleeding from airway trauma clears with each aliquot instead. Add a haemoglobin fall of 43 g/L, hypoxaemia and central ground glass, and this is diffuse alveolar haemorrhage, here most likely lupus capillaritis in a woman with active nephritis. Haemoptysis is absent in up to a third of patients. The low siderophage count does not argue against it: haemosiderin takes 48 to 72 hours to appear in macrophages, so lavage in the first day or two can show few. A siderophage count above 20% helps most in subacute or recurrent bleeding."
+        },
+        {
+          "text": "Pneumocystis jirovecii pneumonia",
+          "why": "Less likely: she takes trimethoprim–sulfamethoxazole prophylaxis, the illness came on over hours rather than days to weeks, and Pneumocystis does not make successive aliquots bloodier. The PCR is still worth waiting for."
+        }
+      ],
+      "keyPoint": "Successive BAL aliquots that come back progressively bloodier mean diffuse alveolar haemorrhage. Siderophages take 48 to 72 hours to appear, so a low count in the first day or two does not exclude it."
+    },
+    {
+      "id": "bron01-s04",
+      "format": "sba",
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory",
+        "Oncology"
+      ],
+      "subtopic": "EBUS staging: order of nodal sampling",
+      "source": "Korevaar DA et al. ERS/ESGE/ESTS clinical practice guidelines on endobronchial and oesophageal endosonography for the diagnosis and staging of lung cancer. Eur Respir J 2026; Endobronchial ultrasound-guided transbronchial needle aspiration for non-small cell lung cancer staging. Am J Respir Crit Care Med 2014; IASLC lymph node map",
+      "stem": [
+        "Graham Whitfield, 67, a retired electrician with a 45 pack-year smoking history, has a 3.8 cm spiculated mass in the right upper lobe. PET-CT shows an FDG-avid primary (SUVmax 14) and no distant disease. His FEV1 is 2.1 L (74% predicted) and the thoracic surgeons will consider resection if staging allows.",
+        "You are performing EBUS-TBNA for diagnosis and staging, using a single needle for the whole procedure. Rapid on-site evaluation is available. Your systematic EBUS survey finds the nodes below."
+      ],
+      "tables": [
+        {
+          "head": [
+            "Station",
+            "Short axis",
+            "PET uptake"
+          ],
+          "rows": [
+            [
+              "4L",
+              "7 mm",
+              "None"
+            ],
+            [
+              "4R",
+              "16 mm",
+              "SUVmax 6.1"
+            ],
+            [
+              "7",
+              "11 mm",
+              "SUVmax 3.0"
+            ],
+            [
+              "11R",
+              "13 mm",
+              "SUVmax 7.4"
+            ]
+          ]
+        }
+      ],
+      "lead": "In what order should these nodes be sampled?",
+      "options": [
+        {
+          "text": "4L, then 4R, then 7, then 11R",
+          "correct": true,
+          "why": "Sample from the highest N category downwards: N3, then N2, then N1, then the primary if still needed. For a right-sided tumour, 4L (left of the left tracheal border) is contralateral, so N3. 4R and 7 are ipsilateral mediastinal and subcarinal nodes, so N2. 11R is an interlobar node, so N1. Working the other way can carry malignant cells from a positive lower station into a higher one on the same needle, falsely upstaging him and perhaps denying him surgery. 4L is sampled despite its size and PET result, because systematic staging samples 4R, 4L and 7 whenever a node of 5 mm or more is seen. If rapid on-site evaluation shows cancer in a higher station, the lower ones may not be needed for staging."
+        },
+        {
+          "text": "4R, then 7, then 4L, then 11R",
+          "why": "Common trap: treating 4L as N2. For a right-sided tumour, nodes to the left of the left tracheal border are contralateral (N3), so 4L must come first."
+        },
+        {
+          "text": "4R, then 11R, then 7, then 4L",
+          "why": "Common trap: sampling in order of node size. Size does not set the order, N stage does. This sequence also passes through an N1 node before the N2 and N3 stations, risking false upstaging."
+        },
+        {
+          "text": "7, then 4R, then 4L, then 11R",
+          "why": "Common trap: starting at the subcarinal node because it is central. Station 7 is N2 for tumours on either side, and it must not come before the contralateral N3 station."
+        },
+        {
+          "text": "11R, then 4R, then 7, then 4L",
+          "why": "Common trap: sampling in order of PET uptake. Starting at the N1 node risks contaminating the needle and falsely upstaging every station sampled after it."
+        }
+      ],
+      "keyPoint": "In EBUS staging, sample N3 nodes first, then N2, then N1, so that a positive lower station cannot contaminate a higher one. For a right-sided tumour, 4L is N3 and 7 is N2."
+    },
+    {
+      "id": "bron01-s05",
+      "format": "sba",
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory"
+      ],
+      "subtopic": "Pulmonary alveolar proteinosis: finding the cause",
+      "source": "Trapnell BC et al. Pulmonary alveolar proteinosis. Nat Rev Dis Primers 2019; McCarthy C, Carey BC, Trapnell BC. Autoimmune pulmonary alveolar proteinosis. Am J Respir Crit Care Med 2022",
+      "stem": [
+        "Tomasz Nowak, 46, an accountant, has 8 months of progressive breathlessness on exertion and a mild dry cough. He has a 20 pack-year smoking history and still smokes. He has no dust, fume or chemical exposure at work or home, and takes no regular medicines.",
+        "His SpO2 is 93% at rest, falling to 85% after a 200 m walk. Chest examination is normal and he has no finger clubbing. CT shows bilateral geographic ground-glass opacity with smooth interlobular septal thickening, sharply marked off from normal lung.",
+        "Bronchoscopy shows normal airways. The lavage returns are opaque and milky and leave a pale sediment when they stand. Cytology shows abundant extracellular granular material that is PAS-positive, and large foamy macrophages. Bacterial, mycobacterial and fungal cultures are pending."
+      ],
+      "tables": [
+        {
+          "head": [
+            "Test",
+            "Result",
+            "Reference"
+          ],
+          "rows": [
+            [
+              "Haemoglobin",
+              "158 g/L",
+              "130–180"
+            ],
+            [
+              "White cells",
+              "7.4 × 10⁹/L",
+              "4.0–11.0"
+            ],
+            [
+              "Platelets",
+              "246 × 10⁹/L",
+              "150–400"
+            ],
+            [
+              "LDH",
+              "368 U/L",
+              "120–250"
+            ],
+            [
+              "FVC",
+              "81% predicted",
+              ""
+            ],
+            [
+              "DLCO",
+              "44% predicted",
+              ""
+            ]
+          ]
+        }
+      ],
+      "lead": "Which test is MOST likely to establish the cause and guide treatment?",
+      "options": [
+        {
+          "text": "Bone marrow aspirate and trephine",
+          "why": "Correct only in another setting: myelodysplasia and other myeloid diseases cause secondary PAP. His blood count is normal, and the autoantibody test comes first. Marrow is examined if that test is negative or the count is abnormal."
+        },
+        {
+          "text": "Serum GM-CSF autoantibody",
+          "correct": true,
+          "why": "The milky lavage with PAS-positive material and foamy macrophages shows PAP syndrome, so the question is the cause. About 90% of adult PAP is autoimmune: antibodies block GM-CSF, and alveolar macrophages can no longer clear surfactant. A raised serum GM-CSF autoantibody level is highly sensitive and specific, and with the lavage findings it confirms autoimmune PAP without a lung biopsy. It directs treatment: whole lung lavage for significant hypoxaemia, and inhaled GM-CSF (sargramostim or molgramostim), which improved gas transfer in randomised trials. A negative test turns the search to secondary PAP (myeloid disease, inhaled dusts, infection) and rarer hereditary forms."
+        },
+        {
+          "text": "Serum KL-6",
+          "why": "Not helpful: KL-6 rises in PAP and in other interstitial lung diseases and tracks severity, but it does not identify the cause."
+        },
+        {
+          "text": "Surfactant protein gene panel",
+          "why": "Correct only in another setting: disorders of surfactant production cause PAP mainly in neonates and children. These genes are tested only after autoimmune, secondary and GM-CSF receptor causes have been excluded."
+        },
+        {
+          "text": "Surgical lung biopsy",
+          "why": "Over-investigation: biopsy would show alveoli filled with PAS-positive material, which the lavage has already shown, and it cannot tell autoimmune from secondary PAP. It carries real risk in a patient who desaturates on walking."
+        }
+      ],
+      "keyPoint": "Milky BAL with PAS-positive material means PAP syndrome. Test serum GM-CSF autoantibodies next: autoimmune PAP is about 90% of adult cases, needs no lung biopsy, and is treated with whole lung lavage or inhaled GM-CSF."
+    },
+    {
+      "id": "bron01-s06",
+      "format": "sba",
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory"
+      ],
+      "subtopic": "Fever after bronchoalveolar lavage",
+      "source": "British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013); Um SW et al. Prospective analysis of clinical characteristics and risk factors of postbronchoscopy fever. Chest 2004",
+      "stem": [
+        "Leila Haddad, 58, a school principal, had bronchoscopy at 9 am for right middle lobe consolidation that has not cleared after 10 weeks and two courses of antibiotics. She has no other illnesses and takes no regular medicines.",
+        "Under moderate sedation the airways looked normal. You lavaged the middle lobe with four 50 mL aliquots of saline, recovering 85 mL, and took bronchial washings. No biopsies were taken. She stayed in the short-stay unit afterwards because she lives 3 hours away.",
+        "At 5:30 pm she feels tired and achy. Her temperature is 38.5 °C, heart rate 102/min, blood pressure 124/76 mmHg, respiratory rate 18/min and SpO2 96% on room air, the same as before the procedure. She has no rigors, chest pain, breathlessness or new cough. Her chest sounds as it did before, with a few crackles over the right middle lobe."
+      ],
+      "lead": "What is the MOST appropriate management?",
+      "options": [
+        {
+          "text": "Blood cultures, then intravenous ceftriaxone 1 g daily",
+          "why": "Common trap: treating a predictable inflammatory fever as sepsis. Bacteraemia after bronchoscopy is rare. Cultures and antibiotics are for someone who is unwell, has rigors or hypotension, or whose fever lasts beyond about 24 hours."
+        },
+        {
+          "text": "Chest X-ray before deciding on antibiotics",
+          "why": "Not needed: she has no new symptoms, signs or hypoxaemia, no biopsy was taken, so a pneumothorax is very unlikely, and the middle lobe is already known to be consolidated. A film would not change the plan."
+        },
+        {
+          "text": "CT pulmonary angiogram",
+          "why": "Not needed: a heart rate of 102/min matches the fever, her oxygen saturation is unchanged, and the timing fits fever after lavage, not pulmonary embolism."
+        },
+        {
+          "text": "Oral amoxicillin–clavulanate 875/125 mg twice daily for 5 days",
+          "why": "Common trap: antibiotics \"just in case\". They do not shorten post-bronchoscopy fever, they add side effects, and they may confuse the lavage cultures she is waiting for. BTS advises against antibiotics to prevent fever or pneumonia after bronchoscopy."
+        },
+        {
+          "text": "Paracetamol, with review in the morning or sooner if worse",
+          "correct": true,
+          "why": "This is post-bronchoscopy fever. In a prospective series it affected about 5% of patients, began a mean of about 9 hours after the procedure and settled within a day (mean 14 hours). Lavage is the main trigger, through cytokines released by alveolar macrophages, and saline left in the lung adds to it: she retained about 115 mL. She is otherwise well with unchanged oxygen saturation, so paracetamol and observation are enough. Reassess for infection if fever lasts beyond 24 hours, or if she develops rigors, hypotension, breathlessness or new chest signs. BTS advises giving patients written information about post-bronchoscopy fever."
+        }
+      ],
+      "keyPoint": "Fever a few hours after BAL is common, inflammatory and settles within about a day. If the patient is otherwise well, give paracetamol and review rather than antibiotics, and reassess if fever lasts beyond 24 hours or they become unwell."
+    },
+    {
+      "id": "bron01-s07",
+      "format": "sba",
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory"
+      ],
+      "subtopic": "Suspected sarcoidosis: which procedure",
+      "source": "Crouser ED et al. Diagnosis and detection of sarcoidosis: an official American Thoracic Society clinical practice guideline (2020)",
+      "stem": [
+        "Priya Raman, 34, a hospital pharmacist, has 4 months of dry cough, breathlessness climbing stairs and tiredness. She has no fever, rash, joint pain, eye symptoms, night sweats or weight loss. She has never smoked, has no birds or other relevant exposures, and takes no regular medicines.",
+        "Examination is normal, with no skin lesions and no palpable lymph nodes. CT of the chest shows symmetrical bilateral hilar and subcarinal lymphadenopathy (short axis up to 22 mm) and perilymphatic nodules along the bronchovascular bundles in the upper and mid zones. Her FVC is 79% predicted and DLCO 64% predicted. Serum ACE is raised and calcium is normal. An ophthalmologist finds no uveitis.",
+        "Given her symptoms and lung function, the respiratory team expects to recommend treatment and wants a tissue diagnosis first."
+      ],
+      "lead": "What is the MOST appropriate procedure to confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Bronchoalveolar lavage with a CD4:CD8 ratio",
+          "why": "Not diagnostic on its own: a ratio above about 3.5 supports sarcoidosis, but it is neither sensitive nor specific enough to replace tissue when treatment is planned. It can be added during the EBUS procedure."
+        },
+        {
+          "text": "Clinical and radiological follow-up without tissue sampling",
+          "why": "Common trap: the approach for a highly specific presentation such as Löfgren syndrome, lupus pernio or Heerfordt syndrome, or one option for asymptomatic bilateral hilar lymphadenopathy. She has symptoms, lung involvement and planned treatment, so tissue is needed to exclude mimics such as lymphoma, tuberculosis and lymphangitic cancer."
+        },
+        {
+          "text": "CT-guided core biopsy of a lung nodule",
+          "why": "Not suitable: perilymphatic micronodules are too small to target reliably, percutaneous biopsy carries a higher pneumothorax risk, and the enlarged nodes are within reach of EBUS."
+        },
+        {
+          "text": "EBUS-guided aspiration of the hilar and subcarinal nodes",
+          "correct": true,
+          "why": "She needs tissue: her disease is symptomatic with lung involvement and a reduced DLCO, treatment is planned, and she has none of the presentations specific enough to make biopsy unnecessary. ATS (2020) suggests EBUS-guided node sampling rather than mediastinoscopy as the first sampling procedure when tissue is needed: the nodes are large and reachable, the yield for non-necrotising granulomas is high, and it is a day procedure under sedation. Transbronchial or endobronchial biopsy can be added in the same session to raise the yield."
+        },
+        {
+          "text": "Fluoroscopic transbronchial lung biopsy without nodal sampling",
+          "why": "Common trap: older practice for stage II disease. When the nodes are this large, EBUS-TBNA gives a more consistent yield, and transbronchial biopsy alone adds bleeding and pneumothorax risk while leaving the most accessible tissue unsampled."
+        },
+        {
+          "text": "Mediastinoscopy with nodal biopsy",
+          "why": "Correct but premature: the most invasive option, needing general anaesthesia and a neck incision. It is kept for when EBUS sampling is non-diagnostic and doubt remains."
+        }
+      ],
+      "keyPoint": "When suspected sarcoidosis needs tissue (not Löfgren syndrome, lupus pernio or Heerfordt syndrome, and treatment is likely), sample enlarged mediastinal or hilar nodes by EBUS first. Mediastinoscopy is the fallback."
+    },
+    {
+      "id": "bron01-c01",
+      "format": "cdp",
+      "select": 4,
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory"
+      ],
+      "subtopic": "Preparing for day-case transbronchial biopsy",
+      "source": "British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013); Douketis JD et al. Perioperative management of antithrombotic therapy: an American College of Chest Physicians clinical practice guideline. Chest 2022",
+      "stem": [
+        "Kevin O'Brien, 72, a retired bus driver, sees you in the pre-procedure clinic. He is booked for day-case bronchoscopy with BAL and fluoroscopic transbronchial biopsy in 10 days, for bilateral upper-lobe nodular infiltrates on CT. You have explained the procedure and its risks, and he has consented.",
+        "He has atrial fibrillation (CHA₂DS₂-VA score 2, for age and hypertension, with no previous stroke or TIA) treated with warfarin, target INR 2 to 3. He has no valve disease. He has peripheral arterial disease treated with aspirin 100 mg daily, and asthma treated with budesonide–formoterol 200/6 micrograms two inhalations twice daily and salbutamol as needed, which he used twice last week. He also takes perindopril 5 mg daily and atorvastatin 40 mg daily, and has no allergies.",
+        "His INR last week was 2.4. He lives with his wife, who does not drive, and he plans to drive himself to and from the hospital, 40 minutes each way."
+      ],
+      "lead": "Which FOUR instructions are MOST appropriate?",
+      "options": [
+        {
+          "text": "Arrange for an adult to take him home, and advise no driving for 24 hours",
+          "score": 1,
+          "why": "Sedation impairs judgement and reaction time for longer than patients expect. BTS advises no driving, operating machinery or signing legal documents for 24 hours after sedation, and day-case sedation needs a responsible adult to take him home. His plan to drive himself must change before the day."
+        },
+        {
+          "text": "Bridge with enoxaparin 1.5 mg/kg daily from 3 days before until warfarin restarts",
+          "score": 0,
+          "why": "Common trap: bridging in atrial fibrillation. With a CHA₂DS₂-VA score of 2, no previous stroke and no mechanical valve, his risk of a clot over a few days off warfarin is low. In the BRIDGE trial, bridging did not reduce arterial thromboembolism and increased major bleeding, and ACCP (2022) advises against it."
+        },
+        {
+          "text": "Cease aspirin 7 days before the procedure",
+          "score": 0,
+          "why": "Common trap: low-dose aspirin on its own does not meaningfully increase bleeding after transbronchial biopsy, and BTS advises continuing it. Stopping it removes his protection against vascular events for no benefit. Clopidogrel, by contrast, is stopped 7 days before."
+        },
+        {
+          "text": "Cease warfarin 5 days before, and check his INR before the procedure",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: transbronchial biopsy on a therapeutic INR risks bleeding in the lung periphery that is hard to control. Stopping warfarin 5 days before lets the INR return to near normal, and a check the day before or on the morning confirms it. If it is still above about 1.5, low-dose oral vitamin K can be given the day before."
+        },
+        {
+          "text": "Fast from midnight, including clear fluids",
+          "score": 0,
+          "why": "Not needed: BTS advises no food for 4 hours and allows clear fluids up to 2 hours before the procedure. Longer fasting adds discomfort and dehydration without making sedation safer."
+        },
+        {
+          "text": "Give amoxicillin 2 g orally 1 hour before the procedure",
+          "score": 0,
+          "why": "Not needed: BTS advises against antibiotic prophylaxis before bronchoscopy to prevent endocarditis, fever or pneumonia, and he has no valve disease."
+        },
+        {
+          "text": "Give nebulised salbutamol before the procedure",
+          "score": 1,
+          "why": "BTS advises considering a nebulised bronchodilator before bronchoscopy in people with asthma. The scope, lidocaine and lavage fluid can all trigger bronchospasm, and he has needed his reliever this week. He should also take his usual budesonide–formoterol that morning."
+        },
+        {
+          "text": "Organise a chest X-ray 2 hours after the biopsy",
+          "score": 0,
+          "why": "Not needed routinely: BTS advises a chest X-ray after transbronchial biopsy when the patient has symptoms or a pneumothorax is suspected. Fluoroscopy at the end of the procedure and clear advice about symptoms to report are the usual safeguards."
+        },
+        {
+          "text": "Restart warfarin the evening after the procedure if bleeding has settled",
+          "score": 1,
+          "why": "ACCP (2022) advises resuming warfarin 12 to 24 hours after the procedure, usually that evening at his usual dose, once bleeding has stopped. Warfarin takes several days to bring the INR back into range, so an early restart adds little bleeding risk and shortens the time he is unprotected."
+        }
+      ],
+      "keyPoint": "Before transbronchial biopsy: stop warfarin 5 days before and check the INR, do not bridge low-risk atrial fibrillation, continue low-dose aspirin (stop clopidogrel 7 days before), give a bronchodilator in asthma, restart warfarin that evening, and make sure a sedated patient does not drive for 24 hours."
+    },
+    {
+      "id": "bron01-c02",
+      "format": "cdp",
+      "select": 4,
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory"
+      ],
+      "subtopic": "Bleeding during transbronchial biopsy",
+      "source": "British Thoracic Society guideline for diagnostic flexible bronchoscopy in adults (2013), management of bleeding; Bernasconi M et al. Iatrogenic bleeding during flexible bronchoscopy: risk factors, prophylactic measures and management. ERJ Open Res 2017",
+      "stem": [
+        "Ruth Campbell, 66, a retired nurse, is having day-case bronchoscopy for a 2.6 cm nodule in the posterior basal segment of the right lower lobe. She is under moderate sedation (midazolam 2 mg and fentanyl 50 micrograms), is not intubated, and is receiving oxygen at 2 L/min by nasal prongs. Her INR and platelet count were normal and she takes no antithrombotic drugs.",
+        "Under fluoroscopy you take a third forceps biopsy through the posterior basal segmental bronchus. As you withdraw the forceps, bright red blood wells up and fills the segment within seconds, and some is spilling into the basal trunk. The bronchoscope is still in the segmental bronchus. She is coughing. Her SpO2 has fallen from 97% to 90%, heart rate 108/min, blood pressure 156/88 mmHg. Your assistant asks what you need."
+      ],
+      "lead": "Which FOUR actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Advance the scope to wedge it firmly in the bleeding segmental bronchus",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: wedging the scope in the bleeding segment confines the blood there, tamponades the bleeding point and protects the rest of the lungs. The central airways hold only about 150 mL, so blood that escapes the segment can flood them quickly in a sedated patient. Stay wedged for several minutes to let clot form. BTS advises wedging the scope in the bleeding segmental bronchus."
+        },
+        {
+          "text": "Apply continuous suction through the working channel until the airway is clear",
+          "score": 0,
+          "why": "Common trap: continuous suction pulls forming clot off the bleeding point, spreads blood around the airway and collapses the segment. Use short bursts only, to see how much blood there is."
+        },
+        {
+          "text": "Ask for a balloon catheter to be prepared for tamponade if bleeding continues",
+          "score": 1,
+          "why": "If bleeding continues despite the wedge, positioning and cold saline, a balloon catheter passed through the working channel can tamponade and isolate the segment while clot forms (BTS). The next steps are an endobronchial blocker, intubation, or interventional radiology or surgery. Asking for the balloon now saves minutes later."
+        },
+        {
+          "text": "Give midazolam 1 mg intravenously to settle her coughing",
+          "score": 0,
+          "why": "Unsafe: coughing is how she clears blood from the airways the scope is not protecting. More sedation depresses her cough and breathing while she is desaturating."
+        },
+        {
+          "text": "Instil 5 to 10 mL aliquots of cold (4 °C) saline into the segment",
+          "score": 1,
+          "why": "Small aliquots of cold saline cause vasoconstriction, help clot form and add some tamponade. BTS lists 5 to 10 mL of 4 °C saline or 1:10,000 adrenaline. Expect cold saline to make a little blood look like a lot."
+        },
+        {
+          "text": "Instil 50 mL of room-temperature saline to wash out the blood",
+          "score": 0,
+          "why": "Unsafe: a large volume washes away forming clot, carries blood into more airways and worsens gas exchange. Saline for bleeding is given cold and in small aliquots."
+        },
+        {
+          "text": "Sit her upright so she can cough the blood out",
+          "score": 0,
+          "why": "Common trap: sitting up lets blood run down into the dependent lower lobes of both lungs. Positioning bleeding side down protects the other lung."
+        },
+        {
+          "text": "Turn her onto her right side",
+          "score": 1,
+          "why": "Lying her with the bleeding right lung down keeps the blood on that side and keeps the left lung uppermost and ventilating. BTS advises lying the patient on the side of the bleeding."
+        },
+        {
+          "text": "Withdraw the bronchoscope to the trachea to suction both main bronchi",
+          "score": 0,
+          "why": "Common trap: pulling back to look gives up the wedge, releases blood into the main bronchi and the other lung, and wastes the tamponade you already have."
+        }
+      ],
+      "keyPoint": "For bleeding during transbronchial biopsy: stay wedged in the segment, lie the patient bleeding side down, instil small aliquots of cold saline (or dilute adrenaline), and have a balloon ready. Do not withdraw the scope, suction continuously or deepen sedation."
+    },
+    {
+      "id": "bron01-c03",
+      "format": "cdp",
+      "select": 4,
+      "exams": [
+        "RACP"
+      ],
+      "topics": [
+        "Respiratory"
+      ],
+      "subtopic": "Bronchoalveolar lavage for interstitial lung disease",
+      "source": "Meyer KC et al. An official American Thoracic Society clinical practice guideline: the clinical utility of bronchoalveolar lavage cellular analysis in interstitial lung disease (2012); Raghu G et al. Diagnosis of hypersensitivity pneumonitis in adults: an official ATS/JRS/ALAT clinical practice guideline (2020)",
+      "stem": [
+        "Stephen Mitchell, 61, a cabinetmaker, has 9 months of progressive breathlessness on exertion and a dry cough. He has raced pigeons for 20 years. He is an ex-smoker of 10 pack-years and takes no regular medicines.",
+        "HRCT 3 weeks ago shows ground-glass opacity and centrilobular nodules in both upper lobes, most marked in the anterior segments, with mosaic attenuation and air trapping on expiration. Both lower lobes have subpleural reticulation, with honeycombing at the posterior bases. The middle lobe and lingula are largely spared.",
+        "The interstitial lung disease multidisciplinary meeting has asked for a BAL differential cell count to help decide between fibrotic hypersensitivity pneumonitis and another fibrotic lung disease. You are performing the lavage under moderate sedation. No biopsies are planned, and the cytology laboratory is in the same building."
+      ],
+      "lead": "Which FOUR steps are MOST appropriate for this lavage?",
+      "options": [
+        {
+          "text": "Discard the sample if less than 30% of the instilled volume returns",
+          "score": 0,
+          "why": "Common trap: 30% is the optimal return, not the minimum. ATS (2012) accepts a total return of 5% or more for cell counts, and needs only 5 mL of pooled fluid (10 to 20 mL is optimal). Some teaching calls 30% the minimum for an adequate sample, but the guideline treats it as optimal. A low return makes the differential less reliable and should be noted in the report, but the sample is still used."
+        },
+        {
+          "text": "Instil 100 to 300 mL of room-temperature saline in 3 to 5 aliquots",
+          "score": 1,
+          "why": "ATS (2012) recommends a total of 100 to 300 mL in 3 to 5 aliquots, so that the fluid samples the alveoli rather than just the bronchi."
+        },
+        {
+          "text": "Instil a single 20 mL aliquot to limit coughing",
+          "score": 0,
+          "why": "Common trap: a single small aliquot mainly samples the bronchi and gives a bronchial rather than alveolar cell profile. At least 100 mL in total is needed."
+        },
+        {
+          "text": "Lavage a subsegment of the anterior segment of the right upper lobe",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: the site is chosen from a recent HRCT, at the most active ground-glass or nodular change, not at a traditional site (ATS 2012). His anterior upper lobes have the densest ground glass and nodules, and an anterior segment drains well with the patient supine, which improves the return."
+        },
+        {
+          "text": "Lavage a subsegment of the middle lobe, the standard site",
+          "score": 0,
+          "why": "Common trap: the middle lobe and lingula are traditional sites because their returns are good, but his are largely spared. Lavage of uninvolved lung can give a normal or misleading differential."
+        },
+        {
+          "text": "Lavage a subsegment of the posterior basal segment, where the disease is most advanced",
+          "score": 0,
+          "why": "Common trap: the most fibrotic area is not the most informative. Honeycomb lung tends to give a poor return and a nonspecific differential, and a dependent posterior segment drains poorly in a supine patient."
+        },
+        {
+          "text": "Send the pooled fluid to the laboratory for processing within 1 hour",
+          "score": 1,
+          "why": "Cells deteriorate in saline. ATS (2012) asks for processing within 1 hour, or transport on ice at 4 °C if there will be a delay. The fluid should never be frozen."
+        },
+        {
+          "text": "Use suction below 100 mmHg, reducing it if the airway collapses",
+          "score": 1,
+          "why": "Strong suction collapses the airway, cuts the return and traumatises the mucosa, adding blood to the sample. ATS (2012) advises suction below 100 mmHg, adjusted to avoid visible airway collapse. Gentle hand-syringe or intermittent suction does the same job."
+        }
+      ],
+      "keyPoint": "For BAL cell counts in interstitial lung disease, choose the site from a recent HRCT (active ground glass or nodules, not honeycombing), instil 100 to 300 mL in 3 to 5 aliquots, use gentle suction (below 100 mmHg) and get the pooled fluid to the lab within an hour. A 30% return is optimal and 5% is the minimum."
+    }
+  ]
+}
