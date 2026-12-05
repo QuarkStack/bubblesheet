@@ -212,7 +212,7 @@ node scripts/private-bank.mjs decrypt bank/private/ct-lung-01.enc.json --key-fil
 | `ct.seg` | Keyed target: `RB1`–`RB10`, `LB1+2`, `LB3`–`LB10`. |
 | `ct.lesion` | `{ s, x, y, d, seed }`: centre slice (may be fractional), centre in image pixels, diameter in mm (4–60), integer seed for its shape and texture. |
 | `ct.start` | Optional slice shown first. Defaults to the lesion's centre slice. |
-| `ct.tier` | Optional note of the placement rules used (`standard` or `thin`). |
+| `ct.tier` | Optional note of the placement rules used: `standard`, `thin`, or `route` (bronchoscopic route questions: 15 to 30 mm nodules, edges at least 10 mm from the pleura, within reach of the segmental bronchus). |
 
 The slices themselves are JPEGs in the private answers repository (`ct/axial/001.jpg` onwards), fetched with the profile's token, so CT questions need a connected profile. The nodule is drawn in the browser. After answering, the viewer shows the segment colours, the nodule outline and (on request) landmarks.
 
