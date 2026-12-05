@@ -3,6 +3,7 @@
 // Usage:
 //   node scripts/build.mjs           validate, then build _site/ (fails on any error)
 //   node scripts/build.mjs --check   validate only
+//   node scripts/build.mjs --check-plain <file>   validate one plaintext private bank (kept outside the repo)
 // No dependencies: runs on any Node 18+.
 
 import fs from 'node:fs';
@@ -14,6 +15,8 @@ const BANK_DIR = path.join(ROOT, 'bank');
 const IMG_DIR = path.join(BANK_DIR, 'img');
 const OUT = path.join(ROOT, '_site');
 const CHECK_ONLY = process.argv.includes('--check');
+const PLAIN = process.argv.includes('--check-plain') ? process.argv[process.argv.indexOf('--check-plain') + 1] : null;
+const PRIV_DIR = path.join(BANK_DIR, 'private');
 
 const FORMATS = new Set(['sba', 'cdp']);
 const ID_RE = /^[a-z0-9][a-z0-9-]{1,60}$/;
@@ -82,6 +85,26 @@ function checkImages(q, where) {
   });
 }
 
+// ---- CT lesion questions (private banks only): the app draws the lesion on CT slices that
+// are fetched from the private answers repository. See "Private banks" in docs/QUESTION-SCHEMA.md.
+const CT_SEGS = new Set(['RB1', 'RB2', 'RB3', 'RB4', 'RB5', 'RB6', 'RB7', 'RB8', 'RB9', 'RB10', 'LB1+2', 'LB3', 'LB4', 'LB5', 'LB6', 'LB7', 'LB8', 'LB9', 'LB10']);
+const isNum = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
+function checkCt(q, where) {
+  const c = q.ct;
+  if (!PLAIN) return err(where, 'ct questions belong in an encrypted private bank, never in a public bank');
+  if (!c || typeof c !== 'object') return err(where, 'ct must be an object');
+  if (!isStr(c.atlas) || !ID_RE.test(c.atlas)) err(where, 'ct.atlas must name the encrypted CT atlas (its id)');
+  if (!CT_SEGS.has(c.seg)) err(where, 'ct.seg must be a segment code such as RB6 or LB1+2');
+  const l = c.lesion;
+  if (!l || typeof l !== 'object') return err(where, 'ct.lesion is required');
+  if (!isNum(l.s, 1, 2000)) err(where, 'ct.lesion.s (centre slice) must be a slice number');
+  if (!isNum(l.x, 0, 5000) || !isNum(l.y, 0, 5000)) err(where, 'ct.lesion.x and .y must be pixel positions');
+  if (!isNum(l.d, 4, 60)) err(where, 'ct.lesion.d (diameter, mm) must be 4-60');
+  if (!Number.isInteger(l.seed)) err(where, 'ct.lesion.seed must be an integer');
+  if (c.start !== undefined && !isNum(c.start, 1, 2000)) err(where, 'ct.start must be a slice number');
+  if (q.images !== undefined) err(where, 'a ct question shows the CT viewer, so it has no images');
+}
+
 function checkTable(t, where) {
   if (!t || typeof t !== 'object') return err(where, 'table must be an object');
   if (t.caption !== undefined && !isStr(t.caption)) err(where, 'caption must be a non-empty string');
@@ -114,6 +137,7 @@ function checkQuestion(q, where, seenIds) {
   if (q.reviewBy !== undefined && !isDate(q.reviewBy)) err(where, 'reviewBy must be YYYY-MM-DD');
   if (!Array.isArray(q.options)) return err(where, 'options must be an array');
   checkImages(q, where);
+  if (q.ct !== undefined) checkCt(q, where);
   const texts = new Set();
   q.options.forEach((o, i) => {
     const w = `${where} option ${i + 1}`;
@@ -157,6 +181,20 @@ function checkQuestion(q, where, seenIds) {
   }
 }
 
+function checkBank(data, where, seenIds, bankIds) {
+  if (data.schema !== 1) err(where, '"schema" must be 1');
+  const b = data.bank || {};
+  if (!isStr(b.id) || !ID_RE.test(b.id)) err(where, 'bank.id must be lowercase letters, digits and hyphens');
+  else if (bankIds.has(b.id)) err(where, `duplicate bank.id "${b.id}"`);
+  else bankIds.add(b.id);
+  if (!isStr(b.title)) err(where, 'bank.title is required');
+  if (b.created !== undefined && !isDate(b.created)) err(where, 'bank.created must be YYYY-MM-DD');
+  if (b.reviewBy !== undefined && !isDate(b.reviewBy)) err(where, 'bank.reviewBy must be YYYY-MM-DD');
+  if (!Array.isArray(data.questions) || !data.questions.length) { err(where, 'questions must be a non-empty array'); return false; }
+  data.questions.forEach((q, i) => checkQuestion(q, `${where} question ${i + 1}`, seenIds));
+  return true;
+}
+
 function loadBanks() {
   if (!fs.existsSync(BANK_DIR)) { err('bank/', 'folder is missing'); return []; }
   const files = fs.readdirSync(BANK_DIR).filter((f) => f.endsWith('.json') && f !== 'manifest.json').sort();
@@ -169,16 +207,8 @@ function loadBanks() {
     let data;
     try { data = JSON.parse(fs.readFileSync(path.join(BANK_DIR, file), 'utf8')); }
     catch (e) { err(where, `not valid JSON (${e.message})`); continue; }
-    if (data.schema !== 1) err(where, '"schema" must be 1');
+    if (!checkBank(data, where, seenIds, bankIds)) continue;
     const b = data.bank || {};
-    if (!isStr(b.id) || !ID_RE.test(b.id)) err(where, 'bank.id must be lowercase letters, digits and hyphens');
-    else if (bankIds.has(b.id)) err(where, `duplicate bank.id "${b.id}"`);
-    else bankIds.add(b.id);
-    if (!isStr(b.title)) err(where, 'bank.title is required');
-    if (b.created !== undefined && !isDate(b.created)) err(where, 'bank.created must be YYYY-MM-DD');
-    if (b.reviewBy !== undefined && !isDate(b.reviewBy)) err(where, 'bank.reviewBy must be YYYY-MM-DD');
-    if (!Array.isArray(data.questions) || !data.questions.length) { err(where, 'questions must be a non-empty array'); continue; }
-    data.questions.forEach((q, i) => checkQuestion(q, `${where} question ${i + 1}`, seenIds));
     const topics = [...new Set(data.questions.flatMap((q) => (Array.isArray(q.topics) ? q.topics : [])))].sort();
     banks.push({
       file,
@@ -190,7 +220,7 @@ function loadBanks() {
       topics,
     });
   }
-  return banks;
+  return { banks, seenIds, bankIds };
 }
 
 function copyDir(src, dest) {
@@ -203,7 +233,58 @@ function copyDir(src, dest) {
   }
 }
 
-const banks = loadBanks();
+// ---- private banks: bank/private/<id>.enc.json holds ciphertext only (scripts/private-bank.mjs).
+// The build can't read inside them; it checks the envelope and that nothing in the folder is plaintext.
+const B64U = /^[A-Za-z0-9_-]+$/;
+function loadPrivate() {
+  const out = [];
+  if (!fs.existsSync(PRIV_DIR)) return out;
+  const ids = new Set();
+  let keyIds = new Set();
+  for (const f of fs.readdirSync(PRIV_DIR).sort()) {
+    const where = `bank/private/${f}`;
+    if (f === 'keys.json') {
+      try {
+        const k = JSON.parse(fs.readFileSync(path.join(PRIV_DIR, f), 'utf8'));
+        if (!Array.isArray(k.recipients) || !k.recipients.every((r) => r && /^[A-Za-z0-9_-]{8}$/.test(r.kid) && B64U.test(r.x || '') && B64U.test(r.y || '') && !('d' in r))) err(where, 'recipients must be public keys {kid, x, y} only');
+        else keyIds = new Set(k.recipients.map((r) => r.kid));
+      } catch (e) { err(where, `not valid JSON (${e.message})`); }
+      continue;
+    }
+    if (f === 'README.md' || f.startsWith('.')) continue;
+    if (!f.endsWith('.enc.json')) { err(where, 'only encrypted files (*.enc.json) and keys.json belong here; never commit a plaintext bank'); continue; }
+    let e;
+    try { e = JSON.parse(fs.readFileSync(path.join(PRIV_DIR, f), 'utf8')); }
+    catch (x) { err(where, `not valid JSON (${x.message})`); continue; }
+    if ('questions' in e || 'bank' in e || 'masks' in e) { err(where, 'looks like plaintext; encrypt it with scripts/private-bank.mjs'); continue; }
+    if (e.schema !== 1 || !['bank', 'ct-atlas'].includes(e.kind)) err(where, 'schema must be 1 and kind "bank" or "ct-atlas"');
+    if (!isStr(e.id) || !ID_RE.test(e.id) || f !== `${e.id}.enc.json`) err(where, 'id must match the file name');
+    else if (ids.has(e.id)) err(where, `duplicate id "${e.id}"`);
+    else ids.add(e.id);
+    if (e.kind === 'bank' && !isStr(e.title)) err(where, 'an encrypted bank needs a title');
+    if (!B64U.test(e.iv || '') || !B64U.test(e.data || '')) err(where, 'iv and data must be base64url');
+    if (!Array.isArray(e.recipients) || !e.recipients.length || !e.recipients.every((r) => r && r.kid && r.rpk && r.epk && B64U.test(r.iv || '') && B64U.test(r.wk || ''))) err(where, 'recipients are missing or incomplete');
+    else if (keyIds.size && !e.recipients.some((r) => keyIds.has(r.kid))) warn(where, 'not encrypted to any key in keys.json');
+    out.push({ file: f, kind: e.kind, id: e.id, title: e.title || '', count: e.kind === 'bank' && Number.isInteger(e.count) ? e.count : undefined, kids: Array.isArray(e.recipients) ? e.recipients.map((r) => r && r.kid) : [] });
+  }
+  return out;
+}
+
+if (PLAIN) {
+  let data;
+  try { data = JSON.parse(fs.readFileSync(PLAIN, 'utf8')); } catch (e) { console.error(`ERROR    ${PLAIN}: ${e.message}`); process.exit(1); }
+  const pub = loadBanks();
+  checkBank(data, path.basename(PLAIN), pub.seenIds, pub.bankIds);
+  const mine = warnings.filter((w) => w.startsWith(path.basename(PLAIN)));
+  for (const w of mine) console.log(`warning  ${w}`);
+  const myErrors = errors.filter((x) => x.startsWith(path.basename(PLAIN)));
+  if (myErrors.length) { for (const x of myErrors) console.error(`ERROR    ${x}`); process.exit(1); }
+  console.log(`OK: ${path.basename(PLAIN)}, ${data.questions.length} question(s), ${mine.length} warning(s).`);
+  process.exit(0);
+}
+
+const { banks } = loadBanks();
+const privates = loadPrivate();
 if (fs.existsSync(IMG_DIR)) {
   for (const f of fs.readdirSync(IMG_DIR)) {
     if (f === 'README.md' || f.startsWith('.')) continue;
@@ -219,7 +300,7 @@ if (errors.length) {
   process.exit(1);
 }
 const total = banks.reduce((n, b) => n + b.count, 0);
-console.log(`OK: ${banks.length} bank(s), ${total} question(s)${held.size ? `, ${held.size} held back waiting for an image` : ''}, ${warnings.length} warning(s).`);
+console.log(`OK: ${banks.length} bank(s), ${total} question(s)${held.size ? `, ${held.size} held back waiting for an image` : ''}${privates.length ? `, ${privates.length} encrypted file(s)` : ''}, ${warnings.length} warning(s).`);
 if (CHECK_ONLY) process.exit(0);
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -252,6 +333,11 @@ if (usedImages.size) {
   fs.mkdirSync(path.join(OUT, 'bank', 'img'), { recursive: true });
   for (const f of usedImages) if (fs.existsSync(path.join(IMG_DIR, f))) fs.copyFileSync(path.join(IMG_DIR, f), path.join(OUT, 'bank', 'img', f));
 }
+if (privates.length) {
+  fs.mkdirSync(path.join(OUT, 'bank', 'private'), { recursive: true });
+  for (const p of privates) fs.copyFileSync(path.join(PRIV_DIR, p.file), path.join(OUT, 'bank', 'private', p.file));
+}
 const manifest = { generated: new Date().toISOString(), banks: published };
+if (privates.length) manifest.private = privates;
 fs.writeFileSync(path.join(OUT, 'bank', 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 console.log(`Built ${path.relative(ROOT, OUT)}/`);

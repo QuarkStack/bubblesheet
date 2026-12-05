@@ -5,3 +5,8 @@ Thumbs.db
 
 # Handoff notes are private (Claude project files only)
 *handoff*
+
+# Plaintext private banks and keys never belong here
+*.plain.json
+private-src/
+*private-bank-key*

@@ -186,6 +186,36 @@ The user uploads each file to `bank/img/`. Until a file is there, the build hold
 
 **What the build checks:** the file name and type, the size, the required fields, the licence wording, that links use https, images that no question uses, and warnings when `alt`, the `credit` text or a `credit` link's address shares a word with the answer, or when a `credit` link isn't a site's home page.
 
+## Private banks and CT questions
+
+Some banks must not be readable on the public site, for example CT questions built on a private scan. These are encrypted, and only people given the key can open them.
+
+**How it works**
+- `bank/private/<id>.enc.json` holds only ciphertext. A random content key encrypts the gzipped JSON with AES-256-GCM; that key is wrapped for each recipient key (P-256 ECDH, HKDF-SHA256, AES-GCM).
+- `bank/private/keys.json` lists the recipients' public keys. Never put a secret key in the repository.
+- In the app, **Settings**, then **Private question banks**: paste the key (`bsk1-…`) and tap **Unlock**. The key is saved on that device for every profile there, and the banks open in the browser.
+- The build refuses any file in `bank/private/` that isn't an encrypted envelope, and adds the encrypted files to the manifest.
+
+**Workflow** (run from the repository folder; keep every plaintext file and secret key outside the repository):
+```
+node scripts/private-bank.mjs keygen --out <file outside the repo> --label key-2   # once per recipient
+node scripts/private-bank.mjs encrypt <outside>/ct-lung-01.plain.json             # checks a bank, then writes bank/private/ct-lung-01.enc.json
+node scripts/private-bank.mjs decrypt bank/private/ct-lung-01.enc.json --key-file <file>
+```
+`encrypt` runs `node scripts/build.mjs --check-plain <file>` on banks first. After `keygen` adds a recipient, encrypt every private file again so the new key can open them. A plaintext private bank has the usual file shape.
+
+**CT questions** (private banks only; the build rejects `ct` in a public bank). The question has no `images`; instead:
+
+| Field | Notes |
+|---|---|
+| `ct.atlas` | ID of an encrypted CT atlas (`kind: "ct-atlas"`) in `bank/private/`: image path, size, scale, segment masks and landmarks. |
+| `ct.seg` | Keyed target: `RB1`–`RB10`, `LB1+2`, `LB3`–`LB10`. |
+| `ct.lesion` | `{ s, x, y, d, seed }`: centre slice (may be fractional), centre in image pixels, diameter in mm (4–60), integer seed for its shape and texture. |
+| `ct.start` | Optional slice shown first. Defaults to the lesion's centre slice. |
+| `ct.tier` | Optional note of the placement rules used (`standard` or `thin`). |
+
+The slices themselves are JPEGs in the private answers repository (`ct/axial/001.jpg` onwards), fetched with the profile's token, so CT questions need a connected profile. The nodule is drawn in the browser. After answering, the viewer shows the segment colours, the nodule outline and (on request) landmarks. CT questions only join a paper when their bank is chosen in **Build a paper**, from the CT card on the dashboard, by question ID, or in **Redo mistakes** and flagged papers.
+
 ## Minimal examples
 
 ```json

@@ -6,7 +6,7 @@
 'use strict';
 
 /* =========================================================== CONSTANTS */
-var APP_VERSION = '1.6.1';
+var APP_VERSION = '1.7.0';
 var API = 'https://api.github.com';
 var API_VERSION = '2022-11-28';
 // Paper style changes the names of the two formats only. Questions, scoring and timing are identical.
@@ -667,6 +667,31 @@ function lightCheck(q) {
   if (!Array.isArray(q.topics) || !q.topics.length) return 'missing topics';
   return '';
 }
+// Adds one bank's questions. Private banks (decrypted in the browser) come through here too.
+function addBankData(file, data, isPrivate) {
+  var b = data && data.bank; var qs = data && data.questions;
+  if (!b || !Array.isArray(qs)) { S.bankErrors.push(file + ': not a question bank'); return false; }
+  if (S.banks.some(function (x) { return x.id === b.id; })) return false;
+  var bank = { id: b.id, title: b.title || b.id, reviewBy: b.reviewBy || '', count: 0, file: file, private: !!isPrivate };
+  qs.forEach(function (q) {
+    var problem = lightCheck(q);
+    if (!problem && q.ct && !(q.ct.lesion && q.ct.atlas && q.ct.seg)) problem = 'incomplete CT details';
+    if (problem) { S.bankErrors.push(file + ' ' + ((q && q.id) || '?') + ': ' + problem); return; }
+    if (S.qs.has(q.id)) { S.bankErrors.push(file + ' ' + q.id + ': duplicate id, skipped'); return; }
+    q._bank = bank.id; q._bankTitle = bank.title; if (isPrivate) q._private = true;
+    q._hash = hash(q.format + '|' + q.options.map(function (o) { return o.text; }).join('|'));
+    q._reviewBy = q.reviewBy || bank.reviewBy || '';
+    if (q.format === 'cdp') q._max = q.options.reduce(function (n, o) { return n + (o.score > 0 ? o.score : 0); }, 0) || 1;
+    S.qs.set(q.id, q); S.qList.push(q); bank.count++;
+  });
+  S.banks.push(bank);
+  return true;
+}
+function refreshTopicLists() {
+  var topics = new Set(), exams = new Set();
+  S.qList.forEach(function (q) { q.topics.forEach(function (t) { topics.add(t); }); (q.exams || []).forEach(function (x) { exams.add(x); }); });
+  S.topics = Array.from(topics).sort(); S.exams = Array.from(exams).sort();
+}
 async function loadBank() {
   var manifest;
   try {
@@ -683,28 +708,506 @@ async function loadBank() {
       if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
     }).then(function (d) { return { file: f, data: d }; }, function (e) { return { file: f, err: e.message }; });
   }));
-  var topics = new Set(), exams = new Set();
   results.forEach(function (res) {
     if (res.err) { S.bankErrors.push(res.file + ': couldn’t load (' + res.err + ')'); return; }
-    var b = res.data && res.data.bank; var qs = res.data && res.data.questions;
-    if (!b || !Array.isArray(qs)) { S.bankErrors.push(res.file + ': not a question bank'); return; }
-    var bank = { id: b.id, title: b.title || b.id, reviewBy: b.reviewBy || '', count: 0, file: res.file };
-    qs.forEach(function (q) {
-      var problem = lightCheck(q);
-      if (problem) { S.bankErrors.push(res.file + ' ' + ((q && q.id) || '?') + ': ' + problem); return; }
-      if (S.qs.has(q.id)) { S.bankErrors.push(res.file + ' ' + q.id + ': duplicate id, skipped'); return; }
-      q._bank = bank.id; q._bankTitle = bank.title;
-      q._hash = hash(q.format + '|' + q.options.map(function (o) { return o.text; }).join('|'));
-      q._reviewBy = q.reviewBy || bank.reviewBy || '';
-      if (q.format === 'cdp') q._max = q.options.reduce(function (n, o) { return n + (o.score > 0 ? o.score : 0); }, 0) || 1;
-      S.qs.set(q.id, q); S.qList.push(q); bank.count++;
-      q.topics.forEach(function (t) { topics.add(t); });
-      (q.exams || []).forEach(function (x) { exams.add(x); });
-    });
-    S.banks.push(bank);
+    addBankData(res.file, res.data, false);
   });
-  S.topics = Array.from(topics).sort(); S.exams = Array.from(exams).sort();
+  PRIV.list = Array.isArray(manifest.private) ? manifest.private.filter(function (e) { return e && typeof e.file === 'string' && /^[a-z0-9-]+\.enc\.json$/.test(e.file); }) : [];
+  try { await loadPrivateBanks(); } catch (e) { /* a private bank that won't open stays locked; Settings says so */ }
+  refreshTopicLists();
   S.bankLoaded = true;
+}
+
+/* =========================================================== PRIVATE BANKS
+   Encrypted banks live in bank/private/<id>.enc.json (scripts/private-bank.mjs makes them), so the
+   public site holds only ciphertext. A key (bsk1-…) pasted in Settings is saved on this device for
+   every profile, and the banks it opens are decrypted in the browser and join the question list.
+   CT atlases (segment masks and landmarks for CT questions) are encrypted the same way. */
+var KEY_RE = /^bsk1-([A-Za-z0-9_-]{8})-([A-Za-z0-9_-]{43})$/;
+var PRIV = { list: [], opened: {}, envs: {}, ui: { msg: null, busy: false } };
+function savedKeys() { var k = LS.get('bs.keys', []); return Array.isArray(k) ? k.filter(function (s) { return typeof s === 'string' && KEY_RE.test(s); }) : []; }
+function keyKid(k) { var m = KEY_RE.exec(k); return m ? m[1] : ''; }
+function u8(s) { return new TextEncoder().encode(s); }
+function b64bytes(s) { // standard or URL-safe base64, no padding needed
+  s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+  var bin = atob(s); var b = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+  return b;
+}
+function canDecrypt() { return !!(window.crypto && crypto.subtle && window.DecompressionStream && window.isSecureContext); }
+async function openEnvelope(env, keyStr) {
+  var m = KEY_RE.exec(keyStr); if (!m) throw new Error('bad key');
+  var r = (env.recipients || []).find(function (x) { return x && x.kid === m[1]; }); if (!r) return null;
+  var cs = crypto.subtle, EC = { name: 'ECDH', namedCurve: 'P-256' };
+  var priv = await cs.importKey('jwk', { kty: 'EC', crv: 'P-256', x: r.rpk.x, y: r.rpk.y, d: m[2], ext: true }, EC, false, ['deriveBits']);
+  var epk = await cs.importKey('jwk', { kty: 'EC', crv: 'P-256', x: r.epk.x, y: r.epk.y, ext: true }, EC, false, []);
+  var shared = await cs.deriveBits({ name: 'ECDH', public: epk }, priv, 256);
+  var hk = await cs.importKey('raw', shared, 'HKDF', false, ['deriveBits']);
+  var kekBits = await cs.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: u8(r.kid), info: u8('bubblesheet private bank v1') }, hk, 256);
+  var kek = await cs.importKey('raw', kekBits, { name: 'AES-GCM' }, false, ['decrypt']);
+  var cek = await cs.decrypt({ name: 'AES-GCM', iv: b64bytes(r.iv), additionalData: u8(env.id) }, kek, b64bytes(r.wk));
+  var key = await cs.importKey('raw', cek, { name: 'AES-GCM' }, false, ['decrypt']);
+  var gz = await cs.decrypt({ name: 'AES-GCM', iv: b64bytes(env.iv), additionalData: u8(env.kind + ':' + env.id) }, key, b64bytes(env.data));
+  var text = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(text);
+}
+function fetchEnvelope(file) {
+  if (!PRIV.envs[file]) {
+    PRIV.envs[file] = fetch('bank/private/' + encodeURIComponent(file), { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+    });
+    PRIV.envs[file].catch(function () { delete PRIV.envs[file]; });
+  }
+  return PRIV.envs[file];
+}
+// The plaintext, or null when none of the keys belongs to this file. Throws when a key should fit but fails.
+async function openPrivate(entry, keys) {
+  var env = await fetchEnvelope(entry.file);
+  for (var i = 0; i < keys.length; i++) {
+    var kid = keyKid(keys[i]);
+    if ((env.recipients || []).some(function (r) { return r && r.kid === kid; })) return await openEnvelope(env, keys[i]);
+  }
+  return null;
+}
+function privateBanks() { return PRIV.list.filter(function (e) { return e.kind === 'bank'; }); }
+async function loadPrivateBanks() {
+  var keys = savedKeys(); if (!keys.length || !canDecrypt()) return 0;
+  var kids = keys.map(keyKid), n = 0;
+  var todo = privateBanks().filter(function (e) { return !PRIV.opened[e.id] && (e.kids || []).some(function (k) { return kids.indexOf(k) !== -1; }); });
+  await Promise.all(todo.map(function (e) {
+    return openPrivate(e, keys).then(function (data) {
+      if (data && addBankData(e.file, data, true)) { PRIV.opened[e.id] = true; n++; }
+    }, function () { S.bankErrors.push((e.title || e.id) + ': the saved key didn’t open it'); });
+  }));
+  if (n) refreshTopicLists();
+  return n;
+}
+async function unlockWithKey(str) {
+  var u = PRIV.ui; var k = String(str || '').replace(/\s+/g, '');
+  function done(ok, text) { u.busy = false; u.msg = { ok: ok, text: text }; rerender(); }
+  if (!KEY_RE.test(k)) return done(false, 'That isn’t a private-bank key. A key starts with bsk1- and is 57 characters long.');
+  if (!canDecrypt()) return done(false, 'This browser can’t open private banks. Update it, or try another browser.');
+  var kid = keyKid(k);
+  var mine = PRIV.list.filter(function (e) { return (e.kids || []).indexOf(kid) !== -1; });
+  if (!mine.length) return done(false, 'This key doesn’t belong to any private bank on this site.');
+  u.busy = true; u.msg = null; rerender();
+  try {
+    var test = await openPrivate(mine.find(function (e) { return e.kind === 'bank'; }) || mine[0], [k]);
+    if (!test) throw new Error('no');
+  } catch (e) { return done(false, 'That key didn’t open the private banks. Check that you copied all of it.'); }
+  var keys = savedKeys(); if (keys.indexOf(k) === -1) keys.push(k); LS.set('bs.keys', keys);
+  await loadPrivateBanks(); computeStats();
+  var names = privateBanks().filter(function (e) { return PRIV.opened[e.id]; }).map(function (e) { return e.title || e.id; });
+  done(true, 'Unlocked on this device: ' + (names.join('; ') || 'nothing new') + '.');
+}
+function privateCard() {
+  var list = privateBanks(); if (!list.length) return '';
+  var u = PRIV.ui, keys = savedKeys(), hasCt = S.qList.some(function (q) { return q.ct; });
+  var rows = list.map(function (e) {
+    var b = S.banks.find(function (x) { return x.id === e.id; });
+    return '<div class="list-row"><span class="main"><b>' + esc(e.title || e.id) + '</b><span>' + (b ? b.count + (b.count === 1 ? ' question' : ' questions') : 'Locked on this device') + '</span></span>' +
+      (b ? '<span class="badge good">Unlocked</span>' : '<span class="badge neutral">Locked</span>') + '</div>';
+  }).join('');
+  return '<div class="card stack" id="privateBanks"><h2>Private question banks</h2>' +
+    '<p class="small muted">These banks are encrypted on the public site. Paste the key you were given to open them on this device. Each device needs the key once.</p>' +
+    '<div class="list">' + rows + '</div>' +
+    '<div class="field"><label for="bankKey">Key</label><input class="input mono" id="bankKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="bsk1-…"></div>' +
+    '<div class="row">' + (canReadClipboard() ? '<button class="btn" data-act="key-clip">Paste key</button>' : '') +
+    '<button class="btn btn-primary" data-act="key-add"' + (u.busy ? ' disabled' : '') + '>' + (u.busy ? 'Opening…' : 'Unlock') + '</button></div>' +
+    (u.msg ? '<p class="small callout ' + (u.msg.ok ? 'good' : 'bad') + '" role="status">' + esc(u.msg.text) + '</p>' : '') +
+    (keys.length ? '<p class="tiny muted">' + keys.length + (keys.length === 1 ? ' key is' : ' keys are') + ' saved on this device, for every profile here. ' +
+      (S.ui.armed === 'keys' ? '<button class="btn btn-sm btn-danger" data-act="key-forget">Confirm: forget keys</button>' : '<button class="linkish" data-act="arm" data-v="keys">Forget saved keys</button>') + '</p>' : '') +
+    (hasCt ? '<p class="tiny muted">CT questions load their slices from the <span class="mono">ct/axial</span> folder of the answers repository, through this profile’s connection, and keep them on this device. <button class="linkish" data-act="ct-cache-clear">Clear saved CT slices</button></p>' : '') +
+    '</div>';
+}
+
+/* =========================================================== CT VIEWER
+   A question with a "ct" field (private banks only) shows a stack of axial CT slices with a lesion
+   drawn into them. The slices are JPEGs in the private answers repository (ct/axial/NNN.jpg),
+   fetched with the profile's token and kept in the browser's cache storage. The atlas (segment
+   masks and landmarks) is an encrypted file in bank/private/, opened with the same key as the bank.
+   After answering, the viewer can overlay the segments, the lesion outline and the landmarks. */
+var CT = {
+  atlas: {}, atlasP: {}, atlasErr: {}, views: {}, bmp: new Map(), inflight: {}, imgErr: {}, queue: [], active: 0,
+  mask: new Map(), ovl: new Map(), stopAll: '', BMP_MAX: 28, CACHE: 'bs-ct-1'
+};
+var CT_ORDER = ['RB1', 'RB2', 'RB3', 'RB4', 'RB5', 'RB6', 'RB7', 'RB8', 'RB9', 'RB10', 'LB1+2', 'LB3', 'LB4', 'LB5', 'LB6', 'LB8', 'LB9', 'LB10'];
+function lru(map, key, val, max, drop) {
+  if (map.has(key)) map.delete(key);
+  map.set(key, val);
+  while (map.size > max) { var k = map.keys().next().value; var old = map.get(k); map.delete(k); if (drop) drop(old); }
+}
+function ctAtlasEntry(id) { return PRIV.list.find(function (e) { return e.kind === 'ct-atlas' && e.id === id; }); }
+function ctEnsureAtlas(id) {
+  if (CT.atlas[id]) return Promise.resolve(CT.atlas[id]);
+  if (CT.atlasP[id]) return CT.atlasP[id];
+  delete CT.atlasErr[id];
+  CT.atlasP[id] = (async function () {
+    var entry = ctAtlasEntry(id);
+    if (!entry) throw new Error('The CT atlas for this question isn’t on the site yet.');
+    var a;
+    try { a = await openPrivate(entry, savedKeys()); } catch (e) { a = null; }
+    if (!a || a.kind !== 'ct-atlas') throw new Error('The saved key doesn’t open the CT atlas. Check Settings, Private question banks.');
+    var bySeg = {}; (a.segments || []).forEach(function (s) { bySeg[s.v] = s; s.rgb = [1, 3, 5].map(function (i) { return parseInt(s.color.slice(i, i + 2), 16); }); });
+    var lm = {};
+    (a.landmarks || []).forEach(function (l) {
+      (l.pts || []).forEach(function (p) { (lm[p[0]] = lm[p[0]] || []).push({ name: l.name, type: l.type, x: p[1], y: p[2], marked: (l.marked || []).indexOf(p[0]) !== -1 }); });
+    });
+    a.bySeg = bySeg; a.lmBySlice = lm;
+    CT.atlas[id] = a; return a;
+  })();
+  CT.atlasP[id].then(function () { delete CT.atlasP[id]; ctRedrawAll(); }, function (e) { CT.atlasErr[id] = e.message; delete CT.atlasP[id]; ctRedrawAll(); });
+  return CT.atlasP[id];
+}
+function ctMask(a, n) {
+  var key = a.id + ':' + n, m = CT.mask.get(key); if (m) return m;
+  m = new Uint8Array(a.w * a.h); var s = a.masks && a.masks.slices && a.masks.slices[n];
+  if (s) {
+    var b = b64bytes(s), i = 0, p = 0;
+    while (i < b.length) {
+      var v = b[i++], len = 0, shift = 0, x;
+      do { x = b[i++]; len += (x & 127) * Math.pow(2, shift); shift += 7; } while (x & 128);
+      if (v) m.fill(v, p, p + len);
+      p += len;
+    }
+  }
+  lru(CT.mask, key, m, 24); return m;
+}
+// Segment colours with white boundaries between segments, plus a label point for each segment.
+function ctOverlay(a, n) {
+  var key = a.id + ':' + n, o = CT.ovl.get(key); if (o) return o;
+  var m = ctMask(a, n), W = a.w, H = a.h, R = 2;
+  var c = document.createElement('canvas'); c.width = W; c.height = H;
+  var g = c.getContext('2d'), img = g.createImageData(W, H), d = img.data, sums = {};
+  for (var y = 0; y < H; y++) {
+    for (var x = 0; x < W; x++) {
+      var i = y * W + x, v = m[i]; if (!v) continue;
+      var seg = a.bySeg[v], rgb = seg ? seg.rgb : [255, 255, 255], j = i * 4, inner = false, outer = false;
+      for (var k = 1; k <= R && !inner; k++) {
+        var nb = [x + k < W ? m[i + k] : 0, x - k >= 0 ? m[i - k] : 0, y + k < H ? m[i + k * W] : 0, y - k >= 0 ? m[i - k * W] : 0];
+        for (var t = 0; t < 4; t++) { if (nb[t] !== v) { if (nb[t]) inner = true; else if (k === 1) outer = true; } }
+      }
+      if (inner) { d[j] = 255; d[j + 1] = 255; d[j + 2] = 255; d[j + 3] = 215; }
+      else if (outer) { d[j] = rgb[0]; d[j + 1] = rgb[1]; d[j + 2] = rgb[2]; d[j + 3] = 190; }
+      else { d[j] = rgb[0]; d[j + 1] = rgb[1]; d[j + 2] = rgb[2]; d[j + 3] = 92; }
+      var s = sums[v] || (sums[v] = [0, 0, 0]); s[0] += x; s[1] += y; s[2]++;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  // label each segment at its own pixel nearest the centroid, so C-shaped segments stay labelled inside
+  var best = {};
+  Object.keys(sums).forEach(function (v) { var s = sums[v]; best[v] = { cx: s[0] / s[2], cy: s[1] / s[2], n: s[2], d: Infinity, x: 0, y: 0 }; });
+  for (var yy = 0; yy < H; yy += 2) for (var xx = 0; xx < W; xx += 2) {
+    var vv = m[yy * W + xx]; if (!vv) continue; var b = best[vv];
+    var dd = (xx - b.cx) * (xx - b.cx) + (yy - b.cy) * (yy - b.cy); if (dd < b.d) { b.d = dd; b.x = xx; b.y = yy; }
+  }
+  o = { c: c, labels: Object.keys(best).filter(function (v) { return best[v].n > 1500 && a.bySeg[v]; }).map(function (v) { return { code: a.bySeg[v].code, x: best[v].x, y: best[v].y }; }) };
+  lru(CT.ovl, key, o, 10); return o;
+}
+function ctImgPath(a, n) { var im = a.images || {}; return (im.path || 'ct/axial/') + String(n).padStart(im.digits || 3, '0') + '.' + (im.ext || 'jpg'); }
+async function ctFetchBlob(path) {
+  var p = activeProfile();
+  if (p.local) throw SyncError('local', 'CT slices load from your private answers repository, so CT questions need a connected profile. Set one up in Settings.');
+  var cacheKey = location.origin + location.pathname + '__ct/' + p.owner + '/' + p.repo + '/' + path, store = null;
+  try { if (window.caches) { store = await caches.open(CT.CACHE); var hit = await store.match(cacheKey); if (hit) return await hit.blob(); } } catch (e) { store = null; }
+  var res = await gh(p, 'GET', '/contents/' + path.split('/').map(encodeURIComponent).join('/'), null, 'application/vnd.github.raw+json');
+  if (res.status === 404) throw SyncError('noimg', path + ' isn’t in your answers repository yet.');
+  if (!res.ok) throw await classify(res);
+  var blob = new Blob([await res.arrayBuffer()], { type: 'image/jpeg' });
+  if (store) { try { await store.put(cacheKey, new Response(blob, { headers: { 'Content-Type': 'image/jpeg' } })); } catch (e) { /* storage full: keep going */ } }
+  return blob;
+}
+function ctPrefetch(a, n) {
+  if (CT.stopAll) return;
+  var order = [n]; for (var k = 1; k <= 8; k++) order.push(n + k, n - k);
+  CT.queue = order.filter(function (m) {
+    var key = a.id + ':' + m; return m >= a.first && m <= a.last && !CT.bmp.has(key) && !CT.inflight[key] && !CT.imgErr[key];
+  }).map(function (m) { return { a: a, n: m }; });
+  ctPump();
+}
+function ctPump() { while (CT.active < 4 && CT.queue.length) ctStart(CT.queue.shift()); }
+function ctStart(job) {
+  var key = job.a.id + ':' + job.n; if (CT.inflight[key] || CT.bmp.has(key)) return;
+  CT.active++; CT.inflight[key] = true;
+  ctFetchBlob(ctImgPath(job.a, job.n)).then(function (blob) { return createImageBitmap(blob); }).then(function (bmp) {
+    lru(CT.bmp, key, bmp, CT.BMP_MAX, function (b) { if (b && b.close) b.close(); });
+  }, function (e) {
+    var msg = e && e.message ? e.message : 'Couldn’t load ' + ctImgPath(job.a, job.n) + '.';
+    if (e && (e.kind === 'local' || e.kind === 'auth' || e.kind === 'repo')) CT.stopAll = msg; // no point asking for every slice
+    else if (e && e.kind === 'offline') msg = 'No connection, and slice ' + job.n + ' isn’t saved on this device yet.';
+    if (!(e && e.kind === 'offline')) CT.imgErr[key] = msg; else setTimeout(function () { ctRedrawAll(); }, 8000);
+    CT.lastErr = { key: key, msg: msg };
+  }).then(function () { CT.active--; delete CT.inflight[key]; ctRedrawAll(); ctPump(); });
+}
+function ctViewKey(q) {
+  var v = S.view; var ctx = v.name === 'paper' && S.log.current ? S.log.current.id : v.name + '-' + (v.pid || v.qid || '');
+  return ctx + ':' + q.id;
+}
+function ctView(q) {
+  var k = ctViewKey(q);
+  return CT.views[k] || (CT.views[k] = { n: ctStartSlice(q), z: 1, tx: 0, ty: 0, ov: true, lm: false, full: false });
+}
+function ctStartSlice(q) { return Math.round(q.ct.start || q.ct.lesion.s); }
+function ctOf(el) { var root = el.closest('.ctv'); var q = root && S.qs.get(root.getAttribute('data-ct')); return q ? { root: root, q: q, v: ctView(q), a: CT.atlas[q.ct.atlas] } : null; }
+function ctHTML(q, c) {
+  var v = ctView(q), rev = !!c.revealed, n = v.n;
+  var legend = '';
+  if (rev) {
+    var right = /^RB/.test(q.ct.seg), a = CT.atlas[q.ct.atlas];
+    var segs = a ? a.segments.filter(function (s) { return /^RB/.test(s.code) === right; }) : [];
+    legend = segs.length ? '<div class="ctv-legend" aria-label="Segment colours">' + segs.map(function (s) {
+      return '<span' + (s.code === q.ct.seg ? ' class="is-key"' : '') + '><i style="background:' + esc(s.color) + '"></i>' + esc(s.code) + '</span>';
+    }).join('') + '</div>' : '';
+  }
+  return '<div class="ctv' + (v.full ? ' ctv-full' : '') + '" data-ct="' + esc(q.id) + '"' + (rev ? ' data-revealed="1"' : '') + '>' +
+    '<div class="ctv-stage" tabindex="0" role="img" aria-label="Axial CT slices. Scroll, drag up or down, or use the up and down arrow keys to change slice.">' +
+    '<canvas class="ctv-canvas" width="1027" height="798"></canvas><canvas class="ctv-ann" aria-hidden="true"></canvas><div class="ctv-msg" aria-live="polite"></div></div>' +
+    '<div class="ctv-bar"><button class="btn btn-sm ctv-step" data-act="ct-step" data-d="-1" aria-label="Previous slice, towards the head">▲</button>' +
+    '<input type="range" class="ctv-range" data-input="ct-slice" min="1" max="999" step="1" value="' + n + '" aria-label="Slice">' +
+    '<button class="btn btn-sm ctv-step" data-act="ct-step" data-d="1" aria-label="Next slice, towards the feet">▼</button><span class="ctv-pos mono"><span class="ctv-wide">Slice </span>' + n + '</span></div>' +
+    '<div class="ctv-tools"><button class="btn btn-sm" data-act="ct-home">Back to start</button>' +
+    (rev ? '<button class="btn btn-sm" data-act="ct-ov" aria-pressed="' + v.ov + '">Segments</button><button class="btn btn-sm" data-act="ct-lm" aria-pressed="' + v.lm + '">Landmarks</button>' : '') +
+    '<button class="btn btn-sm" data-act="ct-full">' + (v.full ? 'Close full screen' : 'Full screen') + '</button></div>' + legend +
+    '<p class="tiny muted ctv-hint">Scroll, or drag up and down on the image, to move through the slices. Double-tap or double-click to zoom; pinch, or Shift-drag, to move around.</p></div>';
+}
+function ctMsg(root, text) { var m = root.querySelector('.ctv-msg'); if (m && m.textContent !== text) m.textContent = text; }
+function ctRedrawAll() { app.querySelectorAll('.ctv').forEach(ctRequestDraw); }
+function ctRequestDraw(root) {
+  if (root._raf) return;
+  root._raf = requestAnimationFrame(function () { root._raf = 0; ctDraw(root); });
+}
+function ctFit(root, a) {
+  var stage = root.querySelector('.ctv-stage');
+  if (!root.classList.contains('ctv-full')) { stage.style.width = ''; stage.style.height = ''; return; }
+  var used = 0; Array.prototype.forEach.call(root.children, function (ch) { if (ch !== stage) used += ch.offsetHeight + 8; });
+  var cs = getComputedStyle(root);
+  var W = root.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  var H = root.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - used;
+  var s = Math.max(0.1, Math.min(W / a.w, H / a.h));
+  stage.style.width = Math.floor(a.w * s) + 'px'; stage.style.height = Math.floor(a.h * s) + 'px';
+}
+function ctApplyZoom(root, v) {
+  var cv = root.querySelector('.ctv-canvas'); if (!cv) return;
+  cv.style.transform = v.z > 1.001 ? 'translate(' + v.tx + 'px,' + v.ty + 'px) scale(' + v.z + ')' : '';
+}
+function ctClampPan(root, v) {
+  var st = root.querySelector('.ctv-stage'), W = st.clientWidth, H = st.clientHeight;
+  v.tx = clamp(v.tx, W * (1 - v.z), 0); v.ty = clamp(v.ty, H * (1 - v.z), 0);
+}
+function ctDraw(root) {
+  if (!root.isConnected) return;
+  var q = S.qs.get(root.getAttribute('data-ct')); if (!q) return;
+  var v = ctView(q), a = CT.atlas[q.ct.atlas];
+  var pos = root.querySelector('.ctv-pos'), rng = root.querySelector('.ctv-range');
+  if (!a) {
+    if (CT.atlasErr[q.ct.atlas]) ctMsg(root, CT.atlasErr[q.ct.atlas]);
+    else { ctMsg(root, 'Opening the CT atlas…'); ctEnsureAtlas(q.ct.atlas); }
+    return;
+  }
+  v.n = clamp(v.n, a.first, a.last);
+  if (rng) { rng.min = a.first; rng.max = a.last; if (+rng.value !== v.n) rng.value = v.n; }
+  if (pos) { var pt = '<span class="ctv-wide">Slice </span>' + v.n + ' / ' + a.last + (v.z > 1.01 ? '<span class="ctv-wide"> · ' + v.z.toFixed(1) + '×</span>' : ''); if (pos.innerHTML !== pt) pos.innerHTML = pt; }
+  var cv = root.querySelector('.ctv-canvas'), stage = root.querySelector('.ctv-stage');
+  if (cv.width !== a.w || cv.height !== a.h) { cv.width = a.w; cv.height = a.h; root._bkey = null; }
+  stage.style.aspectRatio = a.w + ' / ' + a.h;
+  ctFit(root, a); ctApplyZoom(root, v);
+  var key = a.id + ':' + v.n, bmp = CT.bmp.get(key);
+  ctPrefetch(a, v.n);
+  var rev = root.hasAttribute('data-revealed');
+  if (!bmp) {
+    if (CT.stopAll) ctMsg(root, CT.stopAll);
+    else if (CT.imgErr[key]) ctMsg(root, CT.imgErr[key]);
+    else ctMsg(root, 'Loading slice ' + v.n + '…');
+    if (root._bkey == null) { var g0 = cv.getContext('2d'); g0.fillStyle = '#000'; g0.fillRect(0, 0, cv.width, cv.height); root._bkey = ''; }
+    ctAnnotate(root, a, q, v, false);
+    return;
+  }
+  lru(CT.bmp, key, bmp, CT.BMP_MAX, function (b) { if (b && b.close) b.close(); });
+  ctMsg(root, '');
+  var bkey = v.n + '|' + (rev && v.ov ? 1 : 0);
+  if (root._bkey !== bkey) { // the slice itself: image, nodule, segment colours (skipped when only zoom or pan changed)
+    var g = cv.getContext('2d');
+    g.drawImage(bmp, 0, 0);
+    ctLesion(g, a, q.ct.lesion, v.n);
+    if (rev && v.ov) g.drawImage(ctOverlay(a, v.n).c, 0, 0);
+    root._bkey = bkey;
+  }
+  ctAnnotate(root, a, q, v, rev);
+}
+// Labels, the nodule outline and landmarks, drawn at screen resolution over the (zoomed) slice so they stay sharp.
+function ctAnnotate(root, a, q, v, rev) {
+  var ac = root.querySelector('.ctv-ann'), stage = root.querySelector('.ctv-stage'); if (!ac || !stage) return;
+  var W = stage.clientWidth, H = stage.clientHeight, dpr = Math.min(3, window.devicePixelRatio || 1);
+  var cw = Math.max(1, Math.round(W * dpr)), ch = Math.max(1, Math.round(H * dpr));
+  if (ac.width !== cw || ac.height !== ch) { ac.width = cw; ac.height = ch; }
+  var g = ac.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cw, ch);
+  if (!rev || !W) return;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var s = W / a.w * v.z, font = getComputedStyle(document.body).fontFamily;
+  function X(x) { return v.tx + x * s; }
+  function Y(y) { return v.ty + y * s; }
+  g.textBaseline = 'middle'; g.lineJoin = 'round';
+  var L = q.ct.lesion, R = L.d / 2, dz = (v.n - L.s) * a.slicemm;
+  var rr = Math.abs(dz) < R ? Math.sqrt(R * R - dz * dz) / a.pxmm * s + 4 : 0, lx = X(L.x), ly = Y(L.y);
+  if (v.ov) {
+    g.font = '600 ' + (W < 500 ? 11 : 12.5) + 'px ' + font; g.textAlign = 'center';
+    ctOverlay(a, v.n).labels.forEach(function (l) {
+      var x = X(l.x), y = Y(l.y);
+      if (rr && Math.abs(x - lx) < rr + 18 && Math.abs(y - ly) < rr + 10) y = ly - rr - 10; // keep the label off the nodule
+      g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(l.code, x, y); g.fillStyle = '#fff'; g.fillText(l.code, x, y);
+    });
+  }
+  if (rr) {
+    g.save(); g.setLineDash([5, 4]); g.lineWidth = 1.8; g.strokeStyle = '#ffb020';
+    g.beginPath(); g.arc(lx, ly, rr, 0, Math.PI * 2); g.stroke(); g.restore();
+  }
+  if (v.lm) {
+    g.font = '500 ' + (W < 500 ? 10 : 11) + 'px ' + font; g.textAlign = 'left';
+    (a.lmBySlice[v.n] || []).forEach(function (l) {
+      var x = X(l.x), y = Y(l.y), r = 3.5, col = l.type === 'artery' ? '#ff6b63' : l.type === 'vein' ? '#6db3ff' : l.type === 'bronchus' ? '#ffffff' : '#ffd166';
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+      if (l.type === 'bronchus') { g.lineWidth = 1.8; g.strokeStyle = col; g.stroke(); } else { g.fillStyle = col; g.fill(); }
+      g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(l.name, x + r + 3, y); g.fillStyle = col; g.fillText(l.name, x + r + 3, y);
+    });
+  }
+}
+function ctRand(seed) { // mulberry32
+  var t = seed >>> 0;
+  return function () { t = (t + 0x6D2B79F5) >>> 0; var r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+}
+function ctHash(a, b, c) { var h = Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
+// Draws the lesion into one slice: a solid, mildly lobulated soft-tissue nodule with a soft edge.
+// Its radius depends on the distance from the centre slice, so it grows and shrinks as you scroll.
+function ctLesion(g, a, L, n) {
+  var R = L.d / 2, px = a.pxmm, dz = (n - L.s) * a.slicemm, Rmax = R * 1.2;
+  if (Math.abs(dz) >= Rmax) return;
+  var r = ctRand(L.seed), a1 = 0.04 + r() * 0.05, a2 = 0.02 + r() * 0.03, a3 = r() * 0.05, p1 = r() * 6.283, p2 = r() * 6.283, p3 = r() * 6.283;
+  var T = (a.grey && a.grey.lesion) || 182, N = (a.grey && a.grey.noise) || 7, edge = 0.5;
+  var span = Math.ceil(Rmax / px) + 2;
+  var x0 = Math.max(0, Math.floor(L.x - span)), y0 = Math.max(0, Math.floor(L.y - span));
+  var x1 = Math.min(a.w, Math.ceil(L.x + span)), y1 = Math.min(a.h, Math.ceil(L.y + span));
+  if (x1 <= x0 || y1 <= y0) return;
+  var img = g.getImageData(x0, y0, x1 - x0, y1 - y0), d = img.data, w = x1 - x0;
+  for (var yy = y0; yy < y1; yy++) {
+    for (var xx = x0; xx < x1; xx++) {
+      var mx = (xx + 0.5 - L.x) * px, my = (yy + 0.5 - L.y) * px, rho2 = mx * mx + my * my, rho = Math.sqrt(rho2 + dz * dz);
+      if (rho > Rmax) continue;
+      var th = Math.atan2(my, mx), el = Math.atan2(dz, Math.sqrt(rho2) || 1e-6);
+      var Rt = R * (1 + a1 * Math.sin(3 * th + p1) * Math.cos(el) + a2 * Math.sin(5 * th + p2 + 2 * el) + a3 * Math.sin(2 * el + p3));
+      var al = clamp((Rt - rho) / (2 * edge) + 0.5, 0, 1); if (al <= 0) continue;
+      var noise = ((ctHash(xx >> 1, yy >> 1, n * 7 + L.seed) - 0.5) * 1.2 + (ctHash(xx, yy, n + L.seed) - 0.5) * 0.8) * 2 * N;
+      var j = ((yy - y0) * w + (xx - x0)) * 4, bg = d[j];
+      var out = bg + (T + noise - bg) * al;
+      d[j] = d[j + 1] = d[j + 2] = out;
+    }
+  }
+  g.putImageData(img, x0, y0);
+}
+function ctSetSlice(root, n) {
+  var q = S.qs.get(root.getAttribute('data-ct')); if (!q) return;
+  var v = ctView(q), a = CT.atlas[q.ct.atlas];
+  v.n = a ? clamp(Math.round(n), a.first, a.last) : Math.round(n);
+  ctRequestDraw(root);
+}
+function ctZoomAt(root, v, px, py, z) { // px, py: point in stage pixels that stays put
+  var u = (px - v.tx) / v.z, w = (py - v.ty) / v.z;
+  v.z = clamp(z, 1, 6); v.tx = px - u * v.z; v.ty = py - w * v.z;
+  if (v.z <= 1.001) { v.z = 1; v.tx = 0; v.ty = 0; }
+  ctClampPan(root, v); ctRequestDraw(root);
+}
+function ctBind(root) {
+  var stage = root.querySelector('.ctv-stage'); if (!stage || stage._ct) return; stage._ct = true;
+  var ptrs = new Map(), drag = null, wheelAcc = 0, lastTap = { t: 0, x: 0, y: 0 };
+  function view() { var q = S.qs.get(root.getAttribute('data-ct')); return q ? ctView(q) : null; }
+  function local(e) { var r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  stage.addEventListener('wheel', function (e) {
+    var v = view(); if (!v) return; e.preventDefault();
+    if (e.ctrlKey) { var p = local(e); ctZoomAt(root, v, p.x, p.y, v.z * Math.exp(-e.deltaY * 0.01)); return; } // trackpad pinch
+    var dy = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
+    if (Math.abs(dy) >= 50) { ctSetSlice(root, v.n + (dy > 0 ? 1 : -1)); wheelAcc = 0; return; } // one mouse notch, one slice
+    wheelAcc += dy;
+    while (wheelAcc >= 30) { wheelAcc -= 30; ctSetSlice(root, v.n + 1); }
+    while (wheelAcc <= -30) { wheelAcc += 30; ctSetSlice(root, v.n - 1); }
+  }, { passive: false });
+  stage.addEventListener('pointerdown', function (e) {
+    var v = view(); if (!v || (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1)) return;
+    e.preventDefault(); stage.focus({ preventScroll: true });
+    try { stage.setPointerCapture(e.pointerId); } catch (x) {}
+    ptrs.set(e.pointerId, local(e));
+    if (ptrs.size === 1) drag = { mode: e.button === 1 || e.shiftKey ? 'pan' : 'slice', p0: local(e), n0: v.n, tx0: v.tx, ty0: v.ty, moved: false, touch: e.pointerType === 'touch' };
+    else if (ptrs.size === 2) {
+      var pts = Array.from(ptrs.values());
+      drag = { mode: 'pinch', d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1, c0: { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }, z0: v.z, tx0: v.tx, ty0: v.ty, moved: true };
+    }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!ptrs.has(e.pointerId) || !drag) return;
+    var v = view(); if (!v) return; var p = local(e); ptrs.set(e.pointerId, p);
+    if (drag.mode === 'slice') {
+      var dy = p.y - drag.p0.y; if (Math.abs(dy) > 4 || Math.abs(p.x - drag.p0.x) > 6) drag.moved = true;
+      var step = drag.touch ? 12 : 8; ctSetSlice(root, drag.n0 + Math.trunc(dy / step));
+    } else if (drag.mode === 'pan') {
+      drag.moved = true; v.tx = drag.tx0 + (p.x - drag.p0.x); v.ty = drag.ty0 + (p.y - drag.p0.y); ctClampPan(root, v); ctApplyZoom(root, v); ctRequestDraw(root);
+    } else if (drag.mode === 'pinch' && ptrs.size >= 2) {
+      var pts = Array.from(ptrs.values()), d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), c = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      var z = clamp(drag.z0 * d / drag.d0, 1, 6), u = (drag.c0.x - drag.tx0) / drag.z0, w = (drag.c0.y - drag.ty0) / drag.z0;
+      v.z = z; v.tx = c.x - u * z; v.ty = c.y - w * z; if (z <= 1.001) { v.z = 1; v.tx = 0; v.ty = 0; }
+      ctClampPan(root, v); ctApplyZoom(root, v); ctRequestDraw(root);
+    }
+  });
+  function up(e) {
+    if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
+    var v = view();
+    if (drag && drag.mode === 'slice' && !drag.moved && v && e.type === 'pointerup') {
+      var p = local(e), now = Date.now();
+      if (now - lastTap.t < 330 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 28) { ctZoomAt(root, v, p.x, p.y, v.z > 1.01 ? 1 : 2.5); lastTap.t = 0; }
+      else lastTap = { t: now, x: p.x, y: p.y };
+    }
+    drag = ptrs.size ? { mode: 'none' } : null;
+  }
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  stage.addEventListener('keydown', function (e) {
+    var v = view(); if (!v) return;
+    var k = e.key, d = k === 'ArrowDown' || k === 'PageDown' ? 1 : k === 'ArrowUp' || k === 'PageUp' ? -1 : 0;
+    if (d) { e.preventDefault(); ctSetSlice(root, v.n + d); }
+    else if (k === 'Home') { e.preventDefault(); var q = S.qs.get(root.getAttribute('data-ct')); ctSetSlice(root, ctStartSlice(q)); }
+  });
+}
+function ctMountAll() {
+  var any = false;
+  app.querySelectorAll('.ctv').forEach(function (root) {
+    var q = S.qs.get(root.getAttribute('data-ct')); if (!q) return;
+    any = any || root.classList.contains('ctv-full');
+    ctBind(root); ctDraw(root);
+  });
+  document.body.classList.toggle('ct-full-open', any);
+}
+function ctCloseFull() {
+  var root = app.querySelector('.ctv-full'); if (!root) return false;
+  var q = S.qs.get(root.getAttribute('data-ct')); if (q) { var v = ctView(q); v.full = false; v.z = 1; v.tx = 0; v.ty = 0; }
+  rerender(); return true;
+}
+function ctSegStats() {
+  var by = {};
+  S.qList.forEach(function (q) {
+    if (!q.ct) return; var r = by[q.ct.seg] || (by[q.ct.seg] = { n: 0, seen: 0, sum: 0 }); r.n++;
+    var s = S.stats.get(q.id); if (s) { r.seen++; r.sum += clamp(s.last.frac, 0, 1); }
+  });
+  return by;
+}
+function ctHomeCard() {
+  var cts = S.qList.filter(function (q) { return q.ct; }); if (!cts.length) return '';
+  var by = ctSegStats(), seen = cts.filter(function (q) { return S.stats.has(q.id); }).length, n = Math.min(10, cts.length);
+  var tiles = CT_ORDER.map(function (code) {
+    var r = by[code], acc = r && r.seen ? r.sum / r.seen : null;
+    return '<span class="ct-seg ' + (r ? fillClass(acc) : 'none') + '" title="' + esc(code + ': ' + (r ? (acc == null ? 'not answered yet' : pct(acc) + '% on ' + r.seen + ' of ' + r.n) : 'no questions yet')) + '"><b>' + esc(code) + '</b><span>' + (acc == null ? (r ? 'new' : '–') : pct(acc) + '%') + '</span></span>';
+  }).join('');
+  return '<div class="card stack span2 ct-card"><div class="card-head" style="margin:0"><h2>CT lung anatomy</h2><span class="eyebrow">' + cts.length + (cts.length === 1 ? ' question' : ' questions') + ' · ' + seen + ' answered</span></div>' +
+    '<div class="ct-segs" role="list" aria-label="Your latest score by segment">' + tiles + '</div>' +
+    '<div class="pop-anchor"><div class="row"><button class="btn btn-primary grow" data-act="ct-start">Start ' + n + ' CT question' + (n === 1 ? '' : 's') + '</button>' +
+    '<button class="btn grow" data-act="ct-build">Choose in Build a paper</button></div>' + discardPop('ct-start', '25%') + '</div>' +
+    '<p class="tiny muted">Tutor mode, with unseen and missed questions first. Each tile shows your latest score on that segment’s questions.</p></div>';
 }
 
 /* =========================================================== SCORING + STATS */
@@ -763,8 +1266,10 @@ function baseFilter(q, b) {
   if (b.banks.length && b.banks.indexOf(q._bank) === -1) return false;
   return true;
 }
+// CT questions are sat on their own: they join a paper only when their bank is chosen (or b.withCt).
 function pool(b) {
   return S.qList.filter(function (q) {
+    if (q.ct && !b.withCt && b.banks.indexOf(q._bank) === -1) return false;
     if (!baseFilter(q, b)) return false;
     if (!b.status.length) return true;
     return b.status.some(function (k) { return matchesStatus(q, k, b); });
@@ -906,6 +1411,7 @@ function route() {
   else if (['home', 'build', 'paper', 'history', 'notes', 'prefs', 'welcome', 'device'].indexOf(name) === -1) v = { name: 'home' };
   if (S.firstRun && (v.name === 'home' || v.name === 'device')) v = { name: 'welcome' };
   S.view = v; S.ui.sheet = null; S.ui.ulPending = null; S.ui.armed = null; S.ui.confirm = null; S.ui.share = null; S.ui.code.msg = null; closeZoom();
+  Object.keys(CT.views).forEach(function (k) { var cv = CT.views[k]; if (cv.full) { cv.full = false; cv.z = 1; cv.tx = 0; cv.ty = 0; } });
   if (v.name !== 'prefs') S.ui.focusLink = false;
 }
 
@@ -928,6 +1434,7 @@ function afterRender() {
   if (S.ui.slide) { var card = app.querySelector('.qcard'); if (card) card.classList.add(S.ui.slide > 0 ? 'slide-next' : 'slide-prev'); S.ui.slide = 0; }
   updateUlFloat();
   placeTip();
+  ctMountAll();
   if (UPDATE.ready) setTimeout(reloadIfIdle, 0);
   var spot = S.view.name === 'prefs' && app.querySelector('.spotlight');
   if (spot && !spot.dataset.shown) { spot.dataset.shown = '1'; setTimeout(function () { spot.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
@@ -1079,6 +1586,7 @@ VIEWS.home = function () {
     '<button class="btn grow" data-act="quick" data-k="mistakes"' + (mistakes ? '' : ' disabled') + '>Redo mistakes' + (mistakes ? ' (' + mistakes + ')' : '') + '</button></div>' +
     discardPop('quick-quick15', '25%') + discardPop('quick-mistakes', '75%') + '</div>' +
     '<p class="tiny muted">Quick 15 minutes mixes both formats and puts unseen questions first. Redo mistakes opens your incorrect and partly correct questions in tutor mode.</p></div>');
+  out.push(ctHomeCard());
 
   var ts = topicStats().sort(function (a, b) {
     if (a.acc == null && b.acc == null) return a.topic.localeCompare(b.topic);
@@ -1211,7 +1719,7 @@ function qCard(q, c) {
     '<button class="icon-btn" data-act="flag" aria-pressed="' + isFlagged(q.id) + '" aria-label="' + (isFlagged(q.id) ? 'Unflag question' : 'Flag question') + '" title="Flag to revisit">' + I.flag + '</button></div>';
   if (c.attempt && c.attempt.h && c.attempt.h !== q._hash) h += '<p class="callout warn edited">This question has been edited since you answered it, so your marked choices may not line up.</p>';
   h += '<div class="stem selectable">' + q.stem.map(function (p, i) { return '<p>' + ulHTML('s' + i, p, ul['s' + i]) + '</p>'; }).join('') + '</div>';
-  h += imagesHTML(q, c.revealed);
+  h += q.ct ? ctHTML(q, c) : imagesHTML(q, c.revealed);
   (q.tables || []).forEach(function (t, ti) {
     h += '<div class="tbl-wrap selectable"><table class="res">' + (t.caption ? '<caption>' + esc(t.caption) + '</caption>' : '') +
       '<thead><tr>' + t.head.map(function (x) { return '<th scope="col">' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -1495,7 +2003,7 @@ VIEWS.prefs = function () {
     '<p class="small muted">Question banks: ' + S.banks.map(function (b) { return esc(b.title) + ' (' + b.count + ')'; }).join('; ') + '.</p>' +
     (S.bankErrors.length ? '<div class="callout warn small">' + S.bankErrors.map(esc).join('<br>') + '</div>' : '') +
     '<p class="tiny muted">Bubblesheet ' + APP_VERSION + '</p></div>';
-  return topbar('Settings', 'home') + '<main class="wrap narrow"><div class="stack-lg">' + profileCard + themeCard + profilesCard + addCard + dataCard + '</div></main>';
+  return topbar('Settings', 'home') + '<main class="wrap narrow"><div class="stack-lg">' + profileCard + themeCard + profilesCard + addCard + privateCard() + dataCard + '</div></main>';
 };
 function field(id, label, type) {
   return '<div class="field"><label for="' + id + '">' + label + '</label><input class="input" id="' + id + '" type="' + type + '" autocomplete="off" autocapitalize="off" spellcheck="false"></div>';
@@ -1589,8 +2097,8 @@ function pick(i, el) {
 function quick(kind, val) {
   var b = Object.assign({}, DEFAULT_BUILDER, { status: [], topics: [], exams: [], banks: [], style: S.builder.style });
   if (kind === 'quick15') { b.minutes = 15; buildFromBuilder(b); return; }
-  if (kind === 'mistakes') { b.status = ['incorrect', 'partial']; b.by = 'number'; b.mode = 'tutor'; b.nSba = 150; b.nCdp = 70; }
-  if (kind === 'flagged') { b.status = ['flagged']; b.by = 'number'; b.mode = 'tutor'; b.nSba = 150; b.nCdp = 70; }
+  if (kind === 'mistakes') { b.status = ['incorrect', 'partial']; b.by = 'number'; b.mode = 'tutor'; b.nSba = 150; b.nCdp = 70; b.withCt = true; }
+  if (kind === 'flagged') { b.status = ['flagged']; b.by = 'number'; b.mode = 'tutor'; b.nSba = 150; b.nCdp = 70; b.withCt = true; }
   if (kind === 'stale') { S.builder = Object.assign({}, S.builder, { status: ['stale'], staleDays: 30 }); saveBuilder(); go('build'); return; }
   if (kind === 'topic') { S.builder = Object.assign({}, S.builder, { topics: [val], status: [] }); saveBuilder(); go('build'); return; }
   var list = pool(b);
@@ -1665,7 +2173,7 @@ app.addEventListener('touchstart', function (e) {
   if (e.touches.length !== 1 || (S.view.name !== 'paper' && S.view.name !== 'review') || S.ui.sheet) return;
   var t = e.touches[0];
   if (t.clientX < 24 || t.clientX > window.innerWidth - 24) return;
-  if (e.target.closest('textarea, input, .bottombar, .topbar, .sheet-back, .paused-cover, .ul-float, .tip-layer')) return;
+  if (e.target.closest('textarea, input, .bottombar, .topbar, .sheet-back, .paused-cover, .ul-float, .tip-layer, .ctv-stage, .ctv-bar, .ctv-full')) return;
   var tw = e.target.closest('.tbl-wrap'); if (tw && tw.scrollWidth > tw.clientWidth + 2) return; // a wide table scrolls instead
   swipe = { x: t.clientX, y: t.clientY, t: Date.now() };
 }, { passive: true });
@@ -1791,7 +2299,40 @@ var ACT = {
     LS.del(logKey(pid)); LS.del(metaKey(pid)); LS.del('bs.builder.' + pid); S.ui.armed = null; rerender(); toast('Profile removed from this device');
   },
   'create-profile': createProfileFromForm,
-  download: downloadData
+  download: downloadData,
+  'key-add': function () { var el = document.getElementById('bankKey'); unlockWithKey(el ? el.value : ''); },
+  'key-clip': function () {
+    navigator.clipboard.readText().then(function (t) {
+      var el = document.getElementById('bankKey'); if (el) el.value = String(t || '').trim();
+      unlockWithKey(t);
+    }, function () { PRIV.ui.msg = { ok: false, text: 'This device didn’t allow pasting. Press and hold the Key box, tap Paste, then tap Unlock.' }; rerender(); });
+  },
+  'key-forget': function () {
+    LS.set('bs.keys', []); S.ui.armed = null;
+    PRIV.ui.msg = { ok: true, text: 'Keys forgotten on this device. Private questions disappear the next time Bubblesheet opens.' }; rerender();
+  },
+  'ct-cache-clear': function () {
+    CT.bmp.forEach(function (b) { if (b && b.close) b.close(); }); CT.bmp.clear(); CT.imgErr = {}; CT.stopAll = '';
+    (window.caches ? caches.delete(CT.CACHE) : Promise.resolve()).then(function () { toast('Saved CT slices cleared from this device'); }, function () { toast('Couldn’t clear the saved slices'); });
+  },
+  'ct-step': function (el) { var c = ctOf(el); if (c) ctSetSlice(c.root, c.v.n + (+el.getAttribute('data-d'))); },
+  'ct-home': function (el) { var c = ctOf(el); if (!c) return; c.v.z = 1; c.v.tx = 0; c.v.ty = 0; ctSetSlice(c.root, ctStartSlice(c.q)); },
+  'ct-ov': function (el) { var c = ctOf(el); if (!c) return; c.v.ov = !c.v.ov; el.setAttribute('aria-pressed', String(c.v.ov)); ctRequestDraw(c.root); },
+  'ct-lm': function (el) { var c = ctOf(el); if (!c) return; c.v.lm = !c.v.lm; el.setAttribute('aria-pressed', String(c.v.lm)); ctRequestDraw(c.root); },
+  'ct-full': function (el) {
+    var c = ctOf(el); if (!c) return; c.v.full = !c.v.full; c.v.z = 1; c.v.tx = 0; c.v.ty = 0; rerender();
+    var st = app.querySelector('.ctv[data-ct="' + c.q.id + '"] .ctv-stage'); if (st) st.focus({ preventScroll: true });
+  },
+  'ct-start': function () {
+    guardNewPaper('ct-start', function () {
+      var list = S.qList.filter(function (q) { return q.ct; }); if (!list.length) return;
+      createPaper(pickQuestions(list, Math.min(10, list.length), 'unseen'), 'tutor', 'working', 'CT lung anatomy', S.builder.style);
+    });
+  },
+  'ct-build': function () {
+    var ids = []; S.qList.forEach(function (q) { if (q.ct && ids.indexOf(q._bank) === -1) ids.push(q._bank); });
+    S.builder = Object.assign({}, S.builder, { banks: ids, topics: [], status: [], useIds: false }); saveBuilder(); go('build');
+  }
 };
 
 app.addEventListener('click', function (e) {
@@ -1817,6 +2358,7 @@ app.addEventListener('input', function (e) {
   }
   if (t.getAttribute('data-input') === 'code') S.ui.code.val = t.value;
   if (t.getAttribute('data-input') === 'ids') { S.builder.ids = t.value.slice(0, 4000); saveBuilder(); var bs = document.getElementById('buildSummary'); if (bs) bs.innerHTML = builderSummary(); }
+  if (t.getAttribute('data-input') === 'ct-slice') { var cr = ctOf(t); if (cr) ctSetSlice(cr.root, +t.value); }
   if (t.hasAttribute('data-note')) saveNote(t);
 });
 var saveNote = debounce(function (t) {
@@ -1829,6 +2371,7 @@ document.addEventListener('selectionchange', onSelection);
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') {
     if (S.ui.zoom) { closeZoom(); return; }
+    if (ctCloseFull()) return;
     if (S.ui.tip) { ACT['tip-close'](); return; }
     if (S.ui.confirm) { S.ui.confirm = null; rerender(); return; }
     if (S.ui.share) { S.ui.share = null; rerender(); return; }
@@ -1860,7 +2403,7 @@ setInterval(function () {
 /* =========================================================== BOOT */
 window.addEventListener('hashchange', function () { S.ui.hold = null; route(); render(true); });
 window.addEventListener('online', function () { if (isRemote()) syncNow(); });
-window.addEventListener('resize', placeTip);
+window.addEventListener('resize', function () { placeTip(); ctRedrawAll(); });
 window.addEventListener('pageshow', function (e) { if (e.persisted) onReturn(); });
 document.addEventListener('fullscreenchange', function () { setTimeout(placeTip, 60); });
 document.addEventListener('visibilitychange', function () {

@@ -42,6 +42,10 @@ Bubblesheet is a static quiz app published to GitHub Pages from `main`. Most req
    - The private references file, if there is one, for the user to upload.
    - The questions the user should check by hand: every question with an image (with the image list from "Images" in `docs/QUESTION-SCHEMA.md`), and any you're unsure about. Give them as IDs separated by commas, ready to paste into **Build a paper**, then **Specific questions**.
 
+## Private banks
+
+Encrypted banks (including CT questions) are described under "Private banks and CT questions" in `docs/QUESTION-SCHEMA.md`. Keep plaintext private banks and secret keys outside this repository; only `bank/private/*.enc.json` and `bank/private/keys.json` (public keys) are committed.
+
 ## Never
 
 - Change the `id` of a published question, or reorder, insert or delete its options. Saved answers depend on both. To change a question's meaning, add a new question.

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "recipients": [
+    {
+      "kid": "uRE_m5Sy",
+      "label": "key-1",
+      "x": "gCM_xAu_P0esL5WKrpSo_fSMd7hN3Stl69oh0wI4Sb8",
+      "y": "iFBrLw4Ms0yPV94E3rDaOSTozebQLQaImv6f-Wn6s2M",
+      "added": "2026-12-05"
+    }
+  ]
+}
