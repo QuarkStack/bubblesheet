@@ -214,7 +214,18 @@ node scripts/private-bank.mjs decrypt bank/private/ct-lung-01.enc.json --key-fil
 | `ct.start` | Optional slice shown first. Defaults to the lesion's centre slice. |
 | `ct.tier` | Optional note of the placement rules used (`standard` or `thin`). |
 
-The slices themselves are JPEGs in the private answers repository (`ct/axial/001.jpg` onwards), fetched with the profile's token, so CT questions need a connected profile. The nodule is drawn in the browser. After answering, the viewer shows the segment colours, the nodule outline and (on request) landmarks. CT questions only join a paper when their bank is chosen in **Build a paper**, from the CT card on the dashboard, by question ID, or in **Redo mistakes** and flagged papers.
+The slices themselves are JPEGs in the private answers repository (`ct/axial/001.jpg` onwards), fetched with the profile's token, so CT questions need a connected profile. The nodule is drawn in the browser. After answering, the viewer shows the segment colours, the nodule outline and (on request) landmarks.
+
+**Sagittal view (optional).** The viewer has **Axial**, **Sagittal** and **Both** buttons, on the question and after answering; the choice is remembered on the device. Sagittal planes are pre-rendered JPEGs in the private answers repository at `ct/sagittal/`, named `x0256.jpg` (the axial image column the plane passes through, four digits), with an `index.json` beside them:
+
+```json
+{ "schema": 1, "plane": "sagittal", "w": 798, "h": 839, "xs": [96, 100, 104], "step": 4, "name": "x{x:04d}.jpg", "built": "2026-12-05T10:00:00+11:00" }
+```
+
+- Make both the JPEGs and `index.json` with `ct_to_jpeg.py sagittal <folder>` from the segment editor's "Plain CT only" sagittal export (`sagittal_plain/sagittal_x0256.png`): front of the chest on the left, head at the top, one plane per listed column, the full slice range top to bottom.
+- `w` must equal the axial image height (front to back) and `h` covers slices `first` to `last` of the atlas evenly; the app maps rows to slices with `(n - first + 0.5) × h / slices`.
+- The nodule, segment colours and landmarks on the sagittal view come from the same atlas (masks are resampled in the browser), so the atlas needs no change. An atlas may override the location with `images.sagittal: { "path": "ct/sagittal/", "index": "index.json" }`.
+- `built` changes the browser cache key, so a re-uploaded set replaces the old one. Without `index.json` the Sagittal button shows a message instead of images. CT questions only join a paper when their bank is chosen in **Build a paper**, from the CT card on the dashboard, by question ID, or in **Redo mistakes** and flagged papers.
 
 ## Minimal examples
 

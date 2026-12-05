@@ -6,7 +6,7 @@
 'use strict';
 
 /* =========================================================== CONSTANTS */
-var APP_VERSION = '1.7.0';
+var APP_VERSION = '1.8.0';
 var API = 'https://api.github.com';
 var API_VERSION = '2022-11-28';
 // Paper style changes the names of the two formats only. Questions, scoring and timing are identical.
@@ -829,9 +829,10 @@ function privateCard() {
    After answering, the viewer can overlay the segments, the lesion outline and the landmarks. */
 var CT = {
   atlas: {}, atlasP: {}, atlasErr: {}, views: {}, bmp: new Map(), inflight: {}, imgErr: {}, queue: [], active: 0,
-  mask: new Map(), ovl: new Map(), stopAll: '', BMP_MAX: 28, CACHE: 'bs-ct-1'
+  mask: new Map(), ovl: new Map(), rle: new Map(), sag: {}, sagP: {}, sagErr: {}, stopAll: '', BMP_MAX: 36, CACHE: 'bs-ct-1'
 };
 var CT_ORDER = ['RB1', 'RB2', 'RB3', 'RB4', 'RB5', 'RB6', 'RB7', 'RB8', 'RB9', 'RB10', 'LB1+2', 'LB3', 'LB4', 'LB5', 'LB6', 'LB8', 'LB9', 'LB10'];
+var CT_MODES = [['ax', 'Axial'], ['sag', 'Sagittal'], ['both', 'Both']];
 function lru(map, key, val, max, drop) {
   if (map.has(key)) map.delete(key);
   map.set(key, val);
@@ -849,35 +850,53 @@ function ctEnsureAtlas(id) {
     try { a = await openPrivate(entry, savedKeys()); } catch (e) { a = null; }
     if (!a || a.kind !== 'ct-atlas') throw new Error('The saved key doesn’t open the CT atlas. Check Settings, Private question banks.');
     var bySeg = {}; (a.segments || []).forEach(function (s) { bySeg[s.v] = s; s.rgb = [1, 3, 5].map(function (i) { return parseInt(s.color.slice(i, i + 2), 16); }); });
-    var lm = {};
+    var lm = {}, all = [];
     (a.landmarks || []).forEach(function (l) {
-      (l.pts || []).forEach(function (p) { (lm[p[0]] = lm[p[0]] || []).push({ name: l.name, type: l.type, x: p[1], y: p[2], marked: (l.marked || []).indexOf(p[0]) !== -1 }); });
+      (l.pts || []).forEach(function (p) {
+        var o = { name: l.name, type: l.type, n: p[0], x: p[1], y: p[2] };
+        (lm[p[0]] = lm[p[0]] || []).push(o); all.push(o);
+      });
     });
-    a.bySeg = bySeg; a.lmBySlice = lm;
+    a.bySeg = bySeg; a.lmBySlice = lm; a.lmAll = all;
     CT.atlas[id] = a; return a;
   })();
   CT.atlasP[id].then(function () { delete CT.atlasP[id]; ctRedrawAll(); }, function (e) { CT.atlasErr[id] = e.message; delete CT.atlasP[id]; ctRedrawAll(); });
   return CT.atlasP[id];
 }
+// Segment masks: one run-length string per axial slice (value byte, then LEB128 run length).
+function ctRle(a, n) {
+  var key = a.id + ':' + n, b = CT.rle.get(key); if (b) return b;
+  var s = a.masks && a.masks.slices && a.masks.slices[n];
+  b = s ? b64bytes(s) : new Uint8Array(0); CT.rle.set(key, b); return b;
+}
 function ctMask(a, n) {
   var key = a.id + ':' + n, m = CT.mask.get(key); if (m) return m;
-  m = new Uint8Array(a.w * a.h); var s = a.masks && a.masks.slices && a.masks.slices[n];
-  if (s) {
-    var b = b64bytes(s), i = 0, p = 0;
-    while (i < b.length) {
-      var v = b[i++], len = 0, shift = 0, x;
-      do { x = b[i++]; len += (x & 127) * Math.pow(2, shift); shift += 7; } while (x & 128);
-      if (v) m.fill(v, p, p + len);
-      p += len;
-    }
+  m = new Uint8Array(a.w * a.h); var b = ctRle(a, n), i = 0, p = 0;
+  while (i < b.length) {
+    var v = b[i++], len = 0, shift = 0, x;
+    do { x = b[i++]; len += (x & 127) * Math.pow(2, shift); shift += 7; } while (x & 128);
+    if (v) m.fill(v, p, p + len);
+    p += len;
   }
   lru(CT.mask, key, m, 24); return m;
 }
-// Segment colours with white boundaries between segments, plus a label point for each segment.
-function ctOverlay(a, n) {
-  var key = a.id + ':' + n, o = CT.ovl.get(key); if (o) return o;
-  var m = ctMask(a, n), W = a.w, H = a.h, R = 2;
-  var c = document.createElement('canvas'); c.width = W; c.height = H;
+// One column (x) of an axial slice's mask, read straight from the runs without decoding the slice.
+function ctMaskColumn(a, n, x) {
+  var W = a.w, H = a.h, col = new Uint8Array(H), b = ctRle(a, n), i = 0, p = 0;
+  while (i < b.length) {
+    var v = b[i++], len = 0, shift = 0, c;
+    do { c = b[i++]; len += (c & 127) * Math.pow(2, shift); shift += 7; } while (c & 128);
+    if (v) {
+      var y0 = Math.max(0, Math.ceil((p - x) / W)), y1 = Math.min(H - 1, Math.floor((p + len - 1 - x) / W));
+      for (var y = y0; y <= y1; y++) col[y] = v;
+    }
+    p += len;
+  }
+  return col;
+}
+// Paints a label image: segment colours, white boundaries between segments, and a label point for each segment.
+function ctPaint(a, m, W, H) {
+  var R = 2, c = document.createElement('canvas'); c.width = W; c.height = H;
   var g = c.getContext('2d'), img = g.createImageData(W, H), d = img.data, sums = {};
   for (var y = 0; y < H; y++) {
     for (var x = 0; x < W; x++) {
@@ -901,56 +920,124 @@ function ctOverlay(a, n) {
     var vv = m[yy * W + xx]; if (!vv) continue; var b = best[vv];
     var dd = (xx - b.cx) * (xx - b.cx) + (yy - b.cy) * (yy - b.cy); if (dd < b.d) { b.d = dd; b.x = xx; b.y = yy; }
   }
-  o = { c: c, labels: Object.keys(best).filter(function (v) { return best[v].n > 1500 && a.bySeg[v]; }).map(function (v) { return { code: a.bySeg[v].code, x: best[v].x, y: best[v].y }; }) };
-  lru(CT.ovl, key, o, 10); return o;
+  return { c: c, labels: Object.keys(best).filter(function (v) { return best[v].n > 1500 && a.bySeg[v]; }).map(function (v) { return { code: a.bySeg[v].code, x: best[v].x, y: best[v].y }; }) };
+}
+function ctOverlay(a, n) {
+  var key = a.id + ':' + n, o = CT.ovl.get(key); if (o) return o;
+  o = ctPaint(a, ctMask(a, n), a.w, a.h); lru(CT.ovl, key, o, 10); return o;
+}
+// The sagittal plane at axial column x, as a label image the size of the sagittal JPEG.
+function ctSagOverlay(a, si, x) {
+  var key = a.id + ':s:' + x, o = CT.ovl.get(key); if (o) return o;
+  var W = si.w, H = si.h, R = a.last - a.first + 1, cols = [], m = new Uint8Array(W * H);
+  for (var r = 0; r < R; r++) cols.push(ctMaskColumn(a, a.first + r, x));
+  for (var v = 0; v < H; v++) {
+    var col = cols[Math.min(R - 1, Math.floor(v * R / H))], o2 = v * W;
+    for (var u = 0; u < W; u++) m[o2 + u] = col[Math.min(a.h - 1, Math.floor(u * a.h / W))];
+  }
+  o = ctPaint(a, m, W, H); lru(CT.ovl, key, o, 10); return o;
 }
 function ctImgPath(a, n) { var im = a.images || {}; return (im.path || 'ct/axial/') + String(n).padStart(im.digits || 3, '0') + '.' + (im.ext || 'jpg'); }
-async function ctFetchBlob(path) {
+function ctSagCfg(a) { var s = a.images && a.images.sagittal; return { path: (s && s.path) || 'ct/sagittal/', index: (s && s.index) || 'index.json' }; }
+function ctSagPath(a, si, x) { return ctSagCfg(a).path + String(si.name || 'x{x:04d}.jpg').replace('{x:04d}', String(x).padStart(4, '0')); }
+// A file from the private answers repository. Images are kept in the browser's cache storage (ver
+// changes the cache key when a set is replaced); fresh files go to the network first.
+async function ctFetch(path, opts) {
+  opts = opts || {};
   var p = activeProfile();
   if (p.local) throw SyncError('local', 'CT slices load from your private answers repository, so CT questions need a connected profile. Set one up in Settings.');
-  var cacheKey = location.origin + location.pathname + '__ct/' + p.owner + '/' + p.repo + '/' + path, store = null;
-  try { if (window.caches) { store = await caches.open(CT.CACHE); var hit = await store.match(cacheKey); if (hit) return await hit.blob(); } } catch (e) { store = null; }
-  var res = await gh(p, 'GET', '/contents/' + path.split('/').map(encodeURIComponent).join('/'), null, 'application/vnd.github.raw+json');
+  var cacheKey = location.origin + location.pathname + '__ct/' + p.owner + '/' + p.repo + '/' + path + (opts.ver ? '?v=' + encodeURIComponent(opts.ver) : ''), store = null, hit = null;
+  try { if (window.caches) { store = await caches.open(CT.CACHE); hit = await store.match(cacheKey); if (hit && !opts.fresh) return await hit.blob(); } } catch (e) { store = null; }
+  var res;
+  try { res = await gh(p, 'GET', '/contents/' + path.split('/').map(encodeURIComponent).join('/'), null, 'application/vnd.github.raw+json'); }
+  catch (e) { if (hit) return await hit.blob(); throw e; }
   if (res.status === 404) throw SyncError('noimg', path + ' isn’t in your answers repository yet.');
-  if (!res.ok) throw await classify(res);
-  var blob = new Blob([await res.arrayBuffer()], { type: 'image/jpeg' });
-  if (store) { try { await store.put(cacheKey, new Response(blob, { headers: { 'Content-Type': 'image/jpeg' } })); } catch (e) { /* storage full: keep going */ } }
+  if (!res.ok) { if (hit) return await hit.blob(); throw await classify(res); }
+  var blob = new Blob([await res.arrayBuffer()], { type: opts.type || 'image/jpeg' });
+  if (store) { try { await store.put(cacheKey, new Response(blob, { headers: { 'Content-Type': opts.type || 'image/jpeg' } })); } catch (e) { /* storage full: keep going */ } }
   return blob;
 }
-function ctPrefetch(a, n) {
+// ct/sagittal/index.json, written by ct_to_jpeg.py: { w, h, xs: [plane columns], name, built }.
+function ctSagIndex(a) {
+  var id = a.id; if (CT.sag[id]) return CT.sag[id];
+  if (CT.sagP[id] || CT.sagErr[id] || CT.stopAll) return null;
+  var cfg = ctSagCfg(a);
+  CT.sagP[id] = ctFetch(cfg.path + cfg.index, { fresh: true, type: 'application/json' }).then(function (b) { return b.text(); }).then(function (t) {
+    var j = JSON.parse(t);
+    if (!j || !(j.w > 0) || !(j.h > 0) || !Array.isArray(j.xs) || !j.xs.length) throw new Error('bad index');
+    j.xs = j.xs.filter(function (x) { return x >= 0 && x < a.w; }).sort(function (p, q) { return p - q; });
+    CT.sag[id] = j;
+  }).catch(function (e) {
+    CT.sagErr[id] = e && e.kind === 'noimg' ? 'No sagittal images yet. Upload them to ct/sagittal/ in your answers repository, with the index.json that ct_to_jpeg.py makes.'
+      : e && e.kind === 'offline' ? 'No connection, and the sagittal images aren’t saved on this device yet.'
+      : e && e.kind ? e.message : 'ct/sagittal/index.json couldn’t be read. Run ct_to_jpeg.py sagittal again and upload its index.json.';
+    if (e && e.kind === 'offline') setTimeout(function () { delete CT.sagErr[id]; ctRedrawAll(); }, 8000);
+  }).then(function () { delete CT.sagP[id]; ctRedrawAll(); });
+  return null;
+}
+function ctQueue(jobs) {
   if (CT.stopAll) return;
-  var order = [n]; for (var k = 1; k <= 8; k++) order.push(n + k, n - k);
-  CT.queue = order.filter(function (m) {
-    var key = a.id + ':' + m; return m >= a.first && m <= a.last && !CT.bmp.has(key) && !CT.inflight[key] && !CT.imgErr[key];
-  }).map(function (m) { return { a: a, n: m }; });
+  CT.queue = jobs.filter(function (j) { return !CT.bmp.has(j.key) && !CT.inflight[j.key] && !CT.imgErr[j.key]; });
   ctPump();
+}
+function ctAxJobs(a, n) {
+  var out = [], order = [n]; for (var k = 1; k <= 8; k++) order.push(n + k, n - k);
+  order.forEach(function (m) { if (m >= a.first && m <= a.last) out.push({ key: a.id + ':' + m, path: ctImgPath(a, m), what: 'slice ' + m }); });
+  return out;
+}
+function ctSagJobs(a, si, i) {
+  var out = [], order = [i]; for (var k = 1; k <= 4; k++) order.push(i + k, i - k);
+  order.forEach(function (m) { if (m >= 0 && m < si.xs.length) out.push({ key: a.id + ':s:' + si.xs[m], path: ctSagPath(a, si, si.xs[m]), ver: si.built || '', what: 'sagittal plane ' + (m + 1) }); });
+  return out;
 }
 function ctPump() { while (CT.active < 4 && CT.queue.length) ctStart(CT.queue.shift()); }
 function ctStart(job) {
-  var key = job.a.id + ':' + job.n; if (CT.inflight[key] || CT.bmp.has(key)) return;
+  var key = job.key; if (CT.inflight[key] || CT.bmp.has(key)) return;
   CT.active++; CT.inflight[key] = true;
-  ctFetchBlob(ctImgPath(job.a, job.n)).then(function (blob) { return createImageBitmap(blob); }).then(function (bmp) {
+  ctFetch(job.path, { ver: job.ver }).then(function (blob) { return createImageBitmap(blob); }).then(function (bmp) {
     lru(CT.bmp, key, bmp, CT.BMP_MAX, function (b) { if (b && b.close) b.close(); });
   }, function (e) {
-    var msg = e && e.message ? e.message : 'Couldn’t load ' + ctImgPath(job.a, job.n) + '.';
+    var msg = e && e.message ? e.message : 'Couldn’t load ' + job.path + '.';
     if (e && (e.kind === 'local' || e.kind === 'auth' || e.kind === 'repo')) CT.stopAll = msg; // no point asking for every slice
-    else if (e && e.kind === 'offline') msg = 'No connection, and slice ' + job.n + ' isn’t saved on this device yet.';
+    else if (e && e.kind === 'offline') msg = 'No connection, and ' + job.what + ' isn’t saved on this device yet.';
     if (!(e && e.kind === 'offline')) CT.imgErr[key] = msg; else setTimeout(function () { ctRedrawAll(); }, 8000);
-    CT.lastErr = { key: key, msg: msg };
   }).then(function () { CT.active--; delete CT.inflight[key]; ctRedrawAll(); ctPump(); });
 }
 function ctViewKey(q) {
   var v = S.view; var ctx = v.name === 'paper' && S.log.current ? S.log.current.id : v.name + '-' + (v.pid || v.qid || '');
   return ctx + ':' + q.id;
 }
+function ctModePref() { var m = LS.get('bs.ct.mode', 'ax'); return m === 'sag' || m === 'both' ? m : 'ax'; }
 function ctView(q) {
   var k = ctViewKey(q);
-  return CT.views[k] || (CT.views[k] = { n: ctStartSlice(q), z: 1, tx: 0, ty: 0, ov: true, lm: false, full: false });
+  return CT.views[k] || (CT.views[k] = { n: ctStartSlice(q), si: null, mode: ctModePref(), ax: { z: 1, tx: 0, ty: 0 }, sag: { z: 1, tx: 0, ty: 0 }, ov: true, lm: false, full: false });
 }
+function ctResetZoom(v) { v.ax = { z: 1, tx: 0, ty: 0 }; v.sag = { z: 1, tx: 0, ty: 0 }; }
 function ctStartSlice(q) { return Math.round(q.ct.start || q.ct.lesion.s); }
-function ctOf(el) { var root = el.closest('.ctv'); var q = root && S.qs.get(root.getAttribute('data-ct')); return q ? { root: root, q: q, v: ctView(q), a: CT.atlas[q.ct.atlas] } : null; }
+function ctStartPlane(q, si) { // the plane nearest the nodule's centre
+  var best = 0; si.xs.forEach(function (x, i) { if (Math.abs(x - q.ct.lesion.x) < Math.abs(si.xs[best] - q.ct.lesion.x)) best = i; });
+  return best;
+}
+function ctOf(el) {
+  var root = el.closest('.ctv'); var q = root && S.qs.get(root.getAttribute('data-ct')); if (!q) return null;
+  var pane = el.closest('.ctv-pane');
+  return { root: root, q: q, v: ctView(q), a: CT.atlas[q.ct.atlas], k: pane ? pane.getAttribute('data-k') : 'ax' };
+}
+function ctPaneHTML(k, v, hidden) {
+  var ax = k === 'ax';
+  return '<div class="ctv-pane" data-k="' + k + '"' + (hidden ? ' hidden' : '') + '>' +
+    '<div class="ctv-stage" tabindex="0" role="img" aria-label="' + (ax ? 'Axial CT slices. Scroll, drag up or down, or use the up and down arrow keys to change slice.' : 'Sagittal CT planes, front of the chest on the left. Scroll, drag up or down, or use the up and down arrow keys to move between the patient’s right and left.') + '">' +
+    '<canvas class="ctv-canvas" width="' + (ax ? 1027 : 798) + '" height="' + (ax ? 798 : 839) + '"></canvas><canvas class="ctv-ann" aria-hidden="true"></canvas><div class="ctv-msg" aria-live="polite"></div></div>' +
+    '<div class="ctv-bar">' +
+    (ax ? '<button class="btn btn-sm ctv-step" data-act="ct-step" data-d="-1" aria-label="Previous slice, towards the head">▲</button>'
+        : '<button class="btn btn-sm ctv-step" data-act="ct-step" data-d="-1" aria-label="Move the plane towards the patient’s right">◀</button>') +
+    '<input type="range" class="ctv-range" data-input="' + (ax ? 'ct-slice' : 'ct-plane') + '" min="' + (ax ? 1 : 0) + '" max="999" step="1" value="' + (ax ? v.n : v.si || 0) + '" aria-label="' + (ax ? 'Slice' : 'Sagittal plane') + '">' +
+    (ax ? '<button class="btn btn-sm ctv-step" data-act="ct-step" data-d="1" aria-label="Next slice, towards the feet">▼</button>'
+        : '<button class="btn btn-sm ctv-step" data-act="ct-step" data-d="1" aria-label="Move the plane towards the patient’s left">▶</button>') +
+    '<span class="ctv-pos mono"></span></div></div>';
+}
 function ctHTML(q, c) {
-  var v = ctView(q), rev = !!c.revealed, n = v.n;
+  var v = ctView(q), rev = !!c.revealed;
   var legend = '';
   if (rev) {
     var right = /^RB/.test(q.ct.seg), a = CT.atlas[q.ct.atlas];
@@ -960,115 +1047,225 @@ function ctHTML(q, c) {
     }).join('') + '</div>' : '';
   }
   return '<div class="ctv' + (v.full ? ' ctv-full' : '') + '" data-ct="' + esc(q.id) + '"' + (rev ? ' data-revealed="1"' : '') + '>' +
-    '<div class="ctv-stage" tabindex="0" role="img" aria-label="Axial CT slices. Scroll, drag up or down, or use the up and down arrow keys to change slice.">' +
-    '<canvas class="ctv-canvas" width="1027" height="798"></canvas><canvas class="ctv-ann" aria-hidden="true"></canvas><div class="ctv-msg" aria-live="polite"></div></div>' +
-    '<div class="ctv-bar"><button class="btn btn-sm ctv-step" data-act="ct-step" data-d="-1" aria-label="Previous slice, towards the head">▲</button>' +
-    '<input type="range" class="ctv-range" data-input="ct-slice" min="1" max="999" step="1" value="' + n + '" aria-label="Slice">' +
-    '<button class="btn btn-sm ctv-step" data-act="ct-step" data-d="1" aria-label="Next slice, towards the feet">▼</button><span class="ctv-pos mono"><span class="ctv-wide">Slice </span>' + n + '</span></div>' +
-    '<div class="ctv-tools"><button class="btn btn-sm" data-act="ct-home">Back to start</button>' +
+    '<div class="ctv-views" data-mode="' + v.mode + '">' + ctPaneHTML('ax', v, v.mode === 'sag') + ctPaneHTML('sag', v, v.mode === 'ax') + '</div>' +
+    '<div class="ctv-tools"><div class="seg ctv-modes" role="group" aria-label="Views">' + CT_MODES.map(function (m) {
+      return '<button data-act="ct-mode" data-v="' + m[0] + '" aria-pressed="' + (v.mode === m[0]) + '">' + m[1] + '</button>';
+    }).join('') + '</div>' +
+    '<button class="btn btn-sm" data-act="ct-home">Back to start</button>' +
     (rev ? '<button class="btn btn-sm" data-act="ct-ov" aria-pressed="' + v.ov + '">Segments</button><button class="btn btn-sm" data-act="ct-lm" aria-pressed="' + v.lm + '">Landmarks</button>' : '') +
     '<button class="btn btn-sm" data-act="ct-full">' + (v.full ? 'Close full screen' : 'Full screen') + '</button></div>' + legend +
-    '<p class="tiny muted ctv-hint">Scroll, or drag up and down on the image, to move through the slices. Double-tap or double-click to zoom; pinch, or Shift-drag, to move around.</p></div>';
+    '<p class="tiny muted ctv-hint">Scroll, or drag up and down on an image, to move through it. Double-tap or double-click to zoom; pinch, or Shift-drag, to move around.' +
+    (v.mode === 'both' ? ' The dashed blue lines show where each view cuts the other.' : '') + '</p></div>';
 }
-function ctMsg(root, text) { var m = root.querySelector('.ctv-msg'); if (m && m.textContent !== text) m.textContent = text; }
+function ctMsg(pane, text) { var m = pane.querySelector('.ctv-msg'); if (m && m.textContent !== text) m.textContent = text; }
 function ctRedrawAll() { app.querySelectorAll('.ctv').forEach(ctRequestDraw); }
 function ctRequestDraw(root) {
   if (root._raf) return;
   root._raf = requestAnimationFrame(function () { root._raf = 0; ctDraw(root); });
 }
-function ctFit(root, a) {
-  var stage = root.querySelector('.ctv-stage');
-  if (!root.classList.contains('ctv-full')) { stage.style.width = ''; stage.style.height = ''; return; }
-  var used = 0; Array.prototype.forEach.call(root.children, function (ch) { if (ch !== stage) used += ch.offsetHeight + 8; });
+function ctPanes(root) {
+  var out = {}; root.querySelectorAll('.ctv-pane').forEach(function (p) { if (!p.hidden) out[p.getAttribute('data-k')] = p; }); return out;
+}
+// Sizes the stages: side by side for "Both" when there is room, and filling the screen in full screen.
+function ctLayout(root, a, si, v, panes) {
+  var views = root.querySelector('.ctv-views'), dims = [];
+  if (panes.ax) dims.push({ p: panes.ax, w: a.w, h: a.h });
+  if (panes.sag) dims.push({ p: panes.sag, w: si ? si.w : 798, h: si ? si.h : 839 });
+  dims.forEach(function (d) { d.st = d.p.querySelector('.ctv-stage'); d.r = d.w / d.h; d.st.style.aspectRatio = d.w + ' / ' + d.h; });
+  var full = root.classList.contains('ctv-full'), two = dims.length === 2;
+  if (!full) {
+    var side = two && root.clientWidth >= 600;
+    views.classList.toggle('side', side);
+    views.style.gridTemplateColumns = side ? dims[0].r.toFixed(3) + 'fr ' + dims[1].r.toFixed(3) + 'fr' : '';
+    dims.forEach(function (d) { d.st.style.width = ''; d.st.style.height = ''; });
+    return;
+  }
+  var used = 0; Array.prototype.forEach.call(root.children, function (ch) { if (ch !== views) used += ch.offsetHeight + 8; });
+  var bar = (dims[0].p.querySelector('.ctv-bar').offsetHeight || 40) + 8, gap = 10;
   var cs = getComputedStyle(root);
   var W = root.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   var H = root.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - used;
-  var s = Math.max(0.1, Math.min(W / a.w, H / a.h));
-  stage.style.width = Math.floor(a.w * s) + 'px'; stage.style.height = Math.floor(a.h * s) + 'px';
+  var sideOn = false;
+  if (!two) { var s = Math.max(0.05, Math.min(W / dims[0].w, (H - bar) / dims[0].h)); dims[0].sw = dims[0].w * s; dims[0].sh = dims[0].h * s; }
+  else {
+    var hSide = Math.min(H - bar, (W - gap) / (dims[0].r + dims[1].r));                 // same height, side by side
+    var wStack = Math.min(W, (H - 2 * bar - gap) / (1 / dims[0].r + 1 / dims[1].r));    // same width, one above the other
+    sideOn = hSide * (dims[0].r + dims[1].r) * hSide >= wStack * wStack * (1 / dims[0].r + 1 / dims[1].r);
+    dims.forEach(function (d) { if (sideOn) { d.sh = hSide; d.sw = hSide * d.r; } else { d.sw = wStack; d.sh = wStack / d.r; } });
+  }
+  views.classList.toggle('side', sideOn);
+  views.style.gridTemplateColumns = sideOn ? Math.floor(dims[0].sw) + 'px ' + Math.floor(dims[1].sw) + 'px' : '';
+  dims.forEach(function (d) { d.st.style.width = Math.max(10, Math.floor(d.sw)) + 'px'; d.st.style.height = Math.max(10, Math.floor(d.sh)) + 'px'; });
 }
-function ctApplyZoom(root, v) {
-  var cv = root.querySelector('.ctv-canvas'); if (!cv) return;
-  cv.style.transform = v.z > 1.001 ? 'translate(' + v.tx + 'px,' + v.ty + 'px) scale(' + v.z + ')' : '';
+function ctApplyZoom(pane, zs) {
+  var cv = pane.querySelector('.ctv-canvas'); if (!cv) return;
+  cv.style.transform = zs.z > 1.001 ? 'translate(' + zs.tx + 'px,' + zs.ty + 'px) scale(' + zs.z + ')' : '';
 }
-function ctClampPan(root, v) {
-  var st = root.querySelector('.ctv-stage'), W = st.clientWidth, H = st.clientHeight;
-  v.tx = clamp(v.tx, W * (1 - v.z), 0); v.ty = clamp(v.ty, H * (1 - v.z), 0);
+function ctClampPan(pane, zs) {
+  var st = pane.querySelector('.ctv-stage'), W = st.clientWidth, H = st.clientHeight;
+  zs.tx = clamp(zs.tx, W * (1 - zs.z), 0); zs.ty = clamp(zs.ty, H * (1 - zs.z), 0);
 }
+function ctSetPos(pane, html) { var pos = pane.querySelector('.ctv-pos'); if (pos && pos.innerHTML !== html) pos.innerHTML = html; }
 function ctDraw(root) {
   if (!root.isConnected) return;
   var q = S.qs.get(root.getAttribute('data-ct')); if (!q) return;
-  var v = ctView(q), a = CT.atlas[q.ct.atlas];
-  var pos = root.querySelector('.ctv-pos'), rng = root.querySelector('.ctv-range');
+  var v = ctView(q), a = CT.atlas[q.ct.atlas], panes = ctPanes(root);
   if (!a) {
-    if (CT.atlasErr[q.ct.atlas]) ctMsg(root, CT.atlasErr[q.ct.atlas]);
-    else { ctMsg(root, 'Opening the CT atlas…'); ctEnsureAtlas(q.ct.atlas); }
+    Object.keys(panes).forEach(function (k) {
+      if (CT.atlasErr[q.ct.atlas]) ctMsg(panes[k], CT.atlasErr[q.ct.atlas]);
+      else ctMsg(panes[k], 'Opening the CT atlas…');
+    });
+    if (!CT.atlasErr[q.ct.atlas]) ctEnsureAtlas(q.ct.atlas);
     return;
   }
+  var si = panes.sag || panes.ax && v.mode !== 'ax' ? ctSagIndex(a) : null;
+  if (si && v.si == null) v.si = ctStartPlane(q, si);
+  if (si) v.si = clamp(v.si, 0, si.xs.length - 1);
   v.n = clamp(v.n, a.first, a.last);
+  ctLayout(root, a, si, v, panes);
+  var rev = root.hasAttribute('data-revealed'), jobs = [];
+  if (panes.ax) { jobs = jobs.concat(ctAxJobs(a, v.n)); ctDrawAx(root, panes.ax, a, q, v, si, rev); }
+  if (panes.sag) {
+    if (si) jobs = jobs.concat(ctSagJobs(a, si, v.si));
+    ctDrawSag(root, panes.sag, a, q, v, si, rev);
+  }
+  ctQueue(jobs);
+}
+function ctBase(pane, w, h) { // the image canvas, cleared to black the first time
+  var cv = pane.querySelector('.ctv-canvas');
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; pane._bkey = null; }
+  if (pane._bkey == null) { var g0 = cv.getContext('2d'); g0.fillStyle = '#000'; g0.fillRect(0, 0, w, h); pane._bkey = ''; }
+  return cv;
+}
+function ctDrawAx(root, pane, a, q, v, si, rev) {
+  var rng = pane.querySelector('.ctv-range');
   if (rng) { rng.min = a.first; rng.max = a.last; if (+rng.value !== v.n) rng.value = v.n; }
-  if (pos) { var pt = '<span class="ctv-wide">Slice </span>' + v.n + ' / ' + a.last + (v.z > 1.01 ? '<span class="ctv-wide"> · ' + v.z.toFixed(1) + '×</span>' : ''); if (pos.innerHTML !== pt) pos.innerHTML = pt; }
-  var cv = root.querySelector('.ctv-canvas'), stage = root.querySelector('.ctv-stage');
-  if (cv.width !== a.w || cv.height !== a.h) { cv.width = a.w; cv.height = a.h; root._bkey = null; }
-  stage.style.aspectRatio = a.w + ' / ' + a.h;
-  ctFit(root, a); ctApplyZoom(root, v);
+  ctSetPos(pane, '<span class="ctv-wide">Slice </span>' + v.n + ' / ' + a.last + (v.ax.z > 1.01 ? '<span class="ctv-wide"> · ' + v.ax.z.toFixed(1) + '×</span>' : ''));
+  var cv = ctBase(pane, a.w, a.h); ctApplyZoom(pane, v.ax);
   var key = a.id + ':' + v.n, bmp = CT.bmp.get(key);
-  ctPrefetch(a, v.n);
-  var rev = root.hasAttribute('data-revealed');
   if (!bmp) {
-    if (CT.stopAll) ctMsg(root, CT.stopAll);
-    else if (CT.imgErr[key]) ctMsg(root, CT.imgErr[key]);
-    else ctMsg(root, 'Loading slice ' + v.n + '…');
-    if (root._bkey == null) { var g0 = cv.getContext('2d'); g0.fillStyle = '#000'; g0.fillRect(0, 0, cv.width, cv.height); root._bkey = ''; }
-    ctAnnotate(root, a, q, v, false);
+    ctMsg(pane, CT.stopAll || CT.imgErr[key] || 'Loading slice ' + v.n + '…');
+    ctAnnAx(pane, a, q, v, si, false);
     return;
   }
   lru(CT.bmp, key, bmp, CT.BMP_MAX, function (b) { if (b && b.close) b.close(); });
-  ctMsg(root, '');
+  ctMsg(pane, '');
   var bkey = v.n + '|' + (rev && v.ov ? 1 : 0);
-  if (root._bkey !== bkey) { // the slice itself: image, nodule, segment colours (skipped when only zoom or pan changed)
+  if (pane._bkey !== bkey) { // the slice itself: image, nodule, segment colours (skipped when only zoom or pan changed)
     var g = cv.getContext('2d');
     g.drawImage(bmp, 0, 0);
     ctLesion(g, a, q.ct.lesion, v.n);
     if (rev && v.ov) g.drawImage(ctOverlay(a, v.n).c, 0, 0);
-    root._bkey = bkey;
+    pane._bkey = bkey;
   }
-  ctAnnotate(root, a, q, v, rev);
+  ctAnnAx(pane, a, q, v, si, rev);
 }
-// Labels, the nodule outline and landmarks, drawn at screen resolution over the (zoomed) slice so they stay sharp.
-function ctAnnotate(root, a, q, v, rev) {
-  var ac = root.querySelector('.ctv-ann'), stage = root.querySelector('.ctv-stage'); if (!ac || !stage) return;
+function ctDrawSag(root, pane, a, q, v, si, rev) {
+  if (!si) {
+    ctMsg(pane, CT.stopAll || CT.sagErr[a.id] || 'Loading the sagittal planes…');
+    ctSetPos(pane, '');
+    return;
+  }
+  var x = si.xs[v.si], rng = pane.querySelector('.ctv-range');
+  if (rng) { rng.min = 0; rng.max = si.xs.length - 1; if (+rng.value !== v.si) rng.value = v.si; }
+  ctSetPos(pane, '<span class="ctv-wide">Plane </span>' + (v.si + 1) + ' / ' + si.xs.length + (v.sag.z > 1.01 ? '<span class="ctv-wide"> · ' + v.sag.z.toFixed(1) + '×</span>' : ''));
+  var cv = ctBase(pane, si.w, si.h); ctApplyZoom(pane, v.sag);
+  var key = a.id + ':s:' + x, bmp = CT.bmp.get(key);
+  if (!bmp) {
+    ctMsg(pane, CT.stopAll || CT.imgErr[key] || 'Loading sagittal plane ' + (v.si + 1) + '…');
+    ctAnnSag(pane, a, q, v, si, false);
+    return;
+  }
+  lru(CT.bmp, key, bmp, CT.BMP_MAX, function (b) { if (b && b.close) b.close(); });
+  ctMsg(pane, '');
+  var bkey = x + '|' + (rev && v.ov ? 1 : 0);
+  if (pane._bkey !== bkey) {
+    var g = cv.getContext('2d');
+    g.drawImage(bmp, 0, 0, si.w, si.h);
+    ctLesionSag(g, a, si, q.ct.lesion, x);
+    if (rev && v.ov) g.drawImage(ctSagOverlay(a, si, x).c, 0, 0);
+    pane._bkey = bkey;
+  }
+  ctAnnSag(pane, a, q, v, si, rev);
+}
+// The annotation layer: screen resolution, over the zoomed image, so labels and lines stay sharp.
+function ctAnnStart(pane, zs, imgW) {
+  var ac = pane.querySelector('.ctv-ann'), stage = pane.querySelector('.ctv-stage'); if (!ac || !stage) return null;
   var W = stage.clientWidth, H = stage.clientHeight, dpr = Math.min(3, window.devicePixelRatio || 1);
   var cw = Math.max(1, Math.round(W * dpr)), ch = Math.max(1, Math.round(H * dpr));
   if (ac.width !== cw || ac.height !== ch) { ac.width = cw; ac.height = ch; }
   var g = ac.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cw, ch);
-  if (!rev || !W) return;
-  g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  var s = W / a.w * v.z, font = getComputedStyle(document.body).fontFamily;
-  function X(x) { return v.tx + x * s; }
-  function Y(y) { return v.ty + y * s; }
-  g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (!W) return null;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.textBaseline = 'middle'; g.lineJoin = 'round';
+  var s = W / imgW * zs.z;
+  return { g: g, W: W, H: H, s: s, X: function (x) { return zs.tx + x * s; }, Y: function (y) { return zs.ty + y * s; }, font: getComputedStyle(document.body).fontFamily };
+}
+function ctRefLine(t, x1, y1, x2, y2) {
+  var g = t.g; g.save(); g.setLineDash([6, 5]); g.lineWidth = 1.4; g.strokeStyle = 'rgba(88, 196, 255, .85)';
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore();
+}
+function ctLabels(t, labels, avoid) {
+  var g = t.g; g.font = '600 ' + (t.W < 500 ? 11 : 12.5) + 'px ' + t.font; g.textAlign = 'center';
+  labels.forEach(function (l) {
+    var x = t.X(l.x), y = t.Y(l.y);
+    if (avoid && Math.abs(x - avoid.x) < avoid.rx + 18 && Math.abs(y - avoid.y) < avoid.ry + 10) y = avoid.y - avoid.ry - 10; // keep the label off the nodule
+    g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(l.code, x, y); g.fillStyle = '#fff'; g.fillText(l.code, x, y);
+  });
+}
+function ctOutline(t, o) {
+  var g = t.g; g.save(); g.setLineDash([5, 4]); g.lineWidth = 1.8; g.strokeStyle = '#ffb020';
+  g.beginPath(); g.ellipse(o.x, o.y, o.rx, o.ry, 0, 0, Math.PI * 2); g.stroke(); g.restore();
+}
+function ctMarks(t, list) {
+  var g = t.g; g.font = '500 ' + (t.W < 500 ? 10 : 11) + 'px ' + t.font; g.textAlign = 'left';
+  list.forEach(function (l) {
+    var x = l.sx, y = l.sy, r = 3.5, col = l.type === 'artery' ? '#ff6b63' : l.type === 'vein' ? '#6db3ff' : l.type === 'bronchus' ? '#ffffff' : '#ffd166';
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    if (l.type === 'bronchus') { g.lineWidth = 1.8; g.strokeStyle = col; g.stroke(); } else { g.fillStyle = col; g.fill(); }
+    g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(l.name, x + r + 3, y); g.fillStyle = col; g.fillText(l.name, x + r + 3, y);
+  });
+}
+function ctAnnAx(pane, a, q, v, si, rev) {
+  var t = ctAnnStart(pane, v.ax, a.w); if (!t) return;
+  if (si && v.mode === 'both') { var px = t.X(si.xs[v.si] + 0.5); ctRefLine(t, px, 0, px, t.H); }
+  if (!rev) return;
   var L = q.ct.lesion, R = L.d / 2, dz = (v.n - L.s) * a.slicemm;
-  var rr = Math.abs(dz) < R ? Math.sqrt(R * R - dz * dz) / a.pxmm * s + 4 : 0, lx = X(L.x), ly = Y(L.y);
-  if (v.ov) {
-    g.font = '600 ' + (W < 500 ? 11 : 12.5) + 'px ' + font; g.textAlign = 'center';
-    ctOverlay(a, v.n).labels.forEach(function (l) {
-      var x = X(l.x), y = Y(l.y);
-      if (rr && Math.abs(x - lx) < rr + 18 && Math.abs(y - ly) < rr + 10) y = ly - rr - 10; // keep the label off the nodule
-      g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(l.code, x, y); g.fillStyle = '#fff'; g.fillText(l.code, x, y);
-    });
+  var rr = Math.abs(dz) < R ? Math.sqrt(R * R - dz * dz) / a.pxmm * t.s + 4 : 0;
+  var o = rr ? { x: t.X(L.x), y: t.Y(L.y), rx: rr, ry: rr } : null;
+  if (v.ov) ctLabels(t, ctOverlay(a, v.n).labels, o);
+  if (o) ctOutline(t, o);
+  if (v.lm) ctMarks(t, (a.lmBySlice[v.n] || []).map(function (l) { return { name: l.name, type: l.type, sx: t.X(l.x), sy: t.Y(l.y) }; }));
+}
+function ctSagRow(a, si, n) { return (n - a.first + 0.5) * si.h / (a.last - a.first + 1); } // sagittal pixel row at the centre of axial slice n
+function ctAnnSag(pane, a, q, v, si, rev) {
+  var t = ctAnnStart(pane, v.sag, si.w); if (!t) return;
+  var ky = si.w / a.h; // sagittal pixels per axial pixel, front to back
+  if (v.mode === 'both') { var py = t.Y(ctSagRow(a, si, v.n)); ctRefLine(t, 0, py, t.W, py); }
+  if (!rev) return;
+  var x = si.xs[v.si], L = q.ct.lesion, R = L.d / 2, dx = (x + 0.5 - L.x) * a.pxmm, o = null;
+  if (Math.abs(dx) < R) {
+    var rmm = Math.sqrt(R * R - dx * dx), rowsPerMm = si.h / (a.last - a.first + 1) / a.slicemm;
+    o = { x: t.X(L.y * ky), y: t.Y(ctSagRow(a, si, L.s)), rx: rmm / a.pxmm * ky * t.s + 4, ry: rmm * rowsPerMm * t.s + 4 };
   }
-  if (rr) {
-    g.save(); g.setLineDash([5, 4]); g.lineWidth = 1.8; g.strokeStyle = '#ffb020';
-    g.beginPath(); g.arc(lx, ly, rr, 0, Math.PI * 2); g.stroke(); g.restore();
-  }
-  if (v.lm) {
-    g.font = '500 ' + (W < 500 ? 10 : 11) + 'px ' + font; g.textAlign = 'left';
-    (a.lmBySlice[v.n] || []).forEach(function (l) {
-      var x = X(l.x), y = Y(l.y), r = 3.5, col = l.type === 'artery' ? '#ff6b63' : l.type === 'vein' ? '#6db3ff' : l.type === 'bronchus' ? '#ffffff' : '#ffd166';
-      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
-      if (l.type === 'bronchus') { g.lineWidth = 1.8; g.strokeStyle = col; g.stroke(); } else { g.fillStyle = col; g.fill(); }
-      g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(l.name, x + r + 3, y); g.fillStyle = col; g.fillText(l.name, x + r + 3, y);
+  if (v.ov) ctLabels(t, ctSagOverlay(a, si, x).labels, o);
+  if (o) ctOutline(t, o);
+  if (v.lm) { // a track crossing the plane runs over several slices: draw it as a line, labelled once
+    var half = Math.max(2, (si.step || 4) / 2), tracks = {};
+    a.lmAll.forEach(function (l) { if (Math.abs(l.x - x) <= half) (tracks[l.name] = tracks[l.name] || []).push(l); });
+    var labels = [], g = t.g;
+    Object.keys(tracks).forEach(function (name) {
+      var pts = tracks[name].slice().sort(function (p, r) { return p.n - r.n; }), l0 = pts[0];
+      var col = l0.type === 'artery' ? '#ff6b63' : l0.type === 'vein' ? '#6db3ff' : l0.type === 'bronchus' ? '#ffffff' : '#ffd166';
+      g.save(); g.lineWidth = 2; g.lineCap = 'round'; g.strokeStyle = col; g.globalAlpha = 0.8; g.beginPath();
+      pts.forEach(function (p, i) {
+        var sx = t.X(p.y * ky), sy = t.Y(ctSagRow(a, si, p.n));
+        if (i && p.n - pts[i - 1].n <= 2) g.lineTo(sx, sy); else g.moveTo(sx, sy);
+      });
+      g.stroke(); g.restore();
+      var m = pts[Math.floor(pts.length / 2)];
+      labels.push({ name: name, type: l0.type, sx: t.X(m.y * ky), sy: t.Y(ctSagRow(a, si, m.n)) });
     });
+    ctMarks(t, labels);
   }
 }
 function ctRand(seed) { // mulberry32
@@ -1076,13 +1273,19 @@ function ctRand(seed) { // mulberry32
   return function () { t = (t + 0x6D2B79F5) >>> 0; var r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
 }
 function ctHash(a, b, c) { var h = Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
-// Draws the lesion into one slice: a solid, mildly lobulated soft-tissue nodule with a soft edge.
-// Its radius depends on the distance from the centre slice, so it grows and shrinks as you scroll.
+// The nodule is one 3D shape: a mildly lobulated sphere. Both views sample the same shape.
+function ctShape(L) { var r = ctRand(L.seed); return { a1: 0.04 + r() * 0.05, a2: 0.02 + r() * 0.03, a3: r() * 0.05, p1: r() * 6.283, p2: r() * 6.283, p3: r() * 6.283 }; }
+function ctAlpha(L, sh, mx, my, dz) { // 0 outside the nodule, 1 inside, soft over about 1 mm at the edge
+  var R = L.d / 2, rho2 = mx * mx + my * my, rho = Math.sqrt(rho2 + dz * dz);
+  if (rho > R * 1.2) return 0;
+  var th = Math.atan2(my, mx), el = Math.atan2(dz, Math.sqrt(rho2) || 1e-6);
+  var Rt = R * (1 + sh.a1 * Math.sin(3 * th + sh.p1) * Math.cos(el) + sh.a2 * Math.sin(5 * th + sh.p2 + 2 * el) + sh.a3 * Math.sin(2 * el + sh.p3));
+  return clamp(Rt - rho + 0.5, 0, 1);
+}
 function ctLesion(g, a, L, n) {
   var R = L.d / 2, px = a.pxmm, dz = (n - L.s) * a.slicemm, Rmax = R * 1.2;
   if (Math.abs(dz) >= Rmax) return;
-  var r = ctRand(L.seed), a1 = 0.04 + r() * 0.05, a2 = 0.02 + r() * 0.03, a3 = r() * 0.05, p1 = r() * 6.283, p2 = r() * 6.283, p3 = r() * 6.283;
-  var T = (a.grey && a.grey.lesion) || 182, N = (a.grey && a.grey.noise) || 7, edge = 0.5;
+  var sh = ctShape(L), T = (a.grey && a.grey.lesion) || 182, N = (a.grey && a.grey.noise) || 7;
   var span = Math.ceil(Rmax / px) + 2;
   var x0 = Math.max(0, Math.floor(L.x - span)), y0 = Math.max(0, Math.floor(L.y - span));
   var x1 = Math.min(a.w, Math.ceil(L.x + span)), y1 = Math.min(a.h, Math.ceil(L.y + span));
@@ -1090,18 +1293,34 @@ function ctLesion(g, a, L, n) {
   var img = g.getImageData(x0, y0, x1 - x0, y1 - y0), d = img.data, w = x1 - x0;
   for (var yy = y0; yy < y1; yy++) {
     for (var xx = x0; xx < x1; xx++) {
-      var mx = (xx + 0.5 - L.x) * px, my = (yy + 0.5 - L.y) * px, rho2 = mx * mx + my * my, rho = Math.sqrt(rho2 + dz * dz);
-      if (rho > Rmax) continue;
-      var th = Math.atan2(my, mx), el = Math.atan2(dz, Math.sqrt(rho2) || 1e-6);
-      var Rt = R * (1 + a1 * Math.sin(3 * th + p1) * Math.cos(el) + a2 * Math.sin(5 * th + p2 + 2 * el) + a3 * Math.sin(2 * el + p3));
-      var al = clamp((Rt - rho) / (2 * edge) + 0.5, 0, 1); if (al <= 0) continue;
+      var al = ctAlpha(L, sh, (xx + 0.5 - L.x) * px, (yy + 0.5 - L.y) * px, dz); if (al <= 0) continue;
       var noise = ((ctHash(xx >> 1, yy >> 1, n * 7 + L.seed) - 0.5) * 1.2 + (ctHash(xx, yy, n + L.seed) - 0.5) * 0.8) * 2 * N;
       var j = ((yy - y0) * w + (xx - x0)) * 4, bg = d[j];
-      var out = bg + (T + noise - bg) * al;
-      d[j] = d[j + 1] = d[j + 2] = out;
+      d[j] = d[j + 1] = d[j + 2] = bg + (T + noise - bg) * al;
     }
   }
   g.putImageData(img, x0, y0);
+}
+function ctLesionSag(g, a, si, L, x) {
+  var R = L.d / 2, px = a.pxmm, mx = (x + 0.5 - L.x) * px, Rmax = R * 1.2;
+  if (Math.abs(mx) >= Rmax) return;
+  var sh = ctShape(L), T = (a.grey && a.grey.lesion) || 182, N = (a.grey && a.grey.noise) || 7;
+  var ky = si.w / a.h, rows = si.h / (a.last - a.first + 1); // sagittal px per axial px; sagittal rows per slice
+  var cu = L.y * ky, cv = ctSagRow(a, si, L.s), su = Math.ceil(Rmax / px * ky) + 2, sv = Math.ceil(Rmax / a.slicemm * rows) + 2;
+  var u0 = Math.max(0, Math.floor(cu - su)), v0 = Math.max(0, Math.floor(cv - sv));
+  var u1 = Math.min(si.w, Math.ceil(cu + su)), v1 = Math.min(si.h, Math.ceil(cv + sv));
+  if (u1 <= u0 || v1 <= v0) return;
+  var img = g.getImageData(u0, v0, u1 - u0, v1 - v0), d = img.data, w = u1 - u0;
+  for (var vv = v0; vv < v1; vv++) {
+    var n = a.first + (vv + 0.5) / rows - 0.5, dz = (n - L.s) * a.slicemm;
+    for (var uu = u0; uu < u1; uu++) {
+      var al = ctAlpha(L, sh, mx, ((uu + 0.5) / ky - L.y) * px, dz); if (al <= 0) continue;
+      var noise = ((ctHash(uu >> 1, vv >> 1, x * 7 + L.seed) - 0.5) * 1.2 + (ctHash(uu, vv, x + L.seed) - 0.5) * 0.8) * 2 * N;
+      var j = ((vv - v0) * w + (uu - u0)) * 4, bg = d[j];
+      d[j] = d[j + 1] = d[j + 2] = bg + (T + noise - bg) * al;
+    }
+  }
+  g.putImageData(img, u0, v0);
 }
 function ctSetSlice(root, n) {
   var q = S.qs.get(root.getAttribute('data-ct')); if (!q) return;
@@ -1109,58 +1328,71 @@ function ctSetSlice(root, n) {
   v.n = a ? clamp(Math.round(n), a.first, a.last) : Math.round(n);
   ctRequestDraw(root);
 }
-function ctZoomAt(root, v, px, py, z) { // px, py: point in stage pixels that stays put
-  var u = (px - v.tx) / v.z, w = (py - v.ty) / v.z;
-  v.z = clamp(z, 1, 6); v.tx = px - u * v.z; v.ty = py - w * v.z;
-  if (v.z <= 1.001) { v.z = 1; v.tx = 0; v.ty = 0; }
-  ctClampPan(root, v); ctRequestDraw(root);
+function ctSetPlane(root, i) {
+  var q = S.qs.get(root.getAttribute('data-ct')); if (!q) return;
+  var v = ctView(q), a = CT.atlas[q.ct.atlas], si = a && CT.sag[a.id]; if (!si) return;
+  v.si = clamp(Math.round(i), 0, si.xs.length - 1);
+  ctRequestDraw(root);
 }
-function ctBind(root) {
-  var stage = root.querySelector('.ctv-stage'); if (!stage || stage._ct) return; stage._ct = true;
-  var ptrs = new Map(), drag = null, wheelAcc = 0, lastTap = { t: 0, x: 0, y: 0 };
+function ctStep(root, k, d) {
+  var q = S.qs.get(root.getAttribute('data-ct')); if (!q) return;
+  var v = ctView(q); if (k === 'sag') ctSetPlane(root, (v.si || 0) + d); else ctSetSlice(root, v.n + d);
+}
+function ctZoomAt(root, pane, zs, px, py, z) { // px, py: point in stage pixels that stays put
+  var u = (px - zs.tx) / zs.z, w = (py - zs.ty) / zs.z;
+  zs.z = clamp(z, 1, 6); zs.tx = px - u * zs.z; zs.ty = py - w * zs.z;
+  if (zs.z <= 1.001) { zs.z = 1; zs.tx = 0; zs.ty = 0; }
+  ctClampPan(pane, zs); ctRequestDraw(root);
+}
+function ctBind(root, pane) {
+  var stage = pane.querySelector('.ctv-stage'); if (!stage || stage._ct) return; stage._ct = true;
+  var k = pane.getAttribute('data-k'), ptrs = new Map(), drag = null, wheelAcc = 0, lastTap = { t: 0, x: 0, y: 0 };
   function view() { var q = S.qs.get(root.getAttribute('data-ct')); return q ? ctView(q) : null; }
+  function zs(v) { return k === 'sag' ? v.sag : v.ax; }
+  function pos(v) { return k === 'sag' ? v.si || 0 : v.n; }
+  function go(n) { if (k === 'sag') ctSetPlane(root, n); else ctSetSlice(root, n); }
   function local(e) { var r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   stage.addEventListener('wheel', function (e) {
     var v = view(); if (!v) return; e.preventDefault();
-    if (e.ctrlKey) { var p = local(e); ctZoomAt(root, v, p.x, p.y, v.z * Math.exp(-e.deltaY * 0.01)); return; } // trackpad pinch
+    if (e.ctrlKey) { var p = local(e); ctZoomAt(root, pane, zs(v), p.x, p.y, zs(v).z * Math.exp(-e.deltaY * 0.01)); return; } // trackpad pinch
     var dy = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
-    if (Math.abs(dy) >= 50) { ctSetSlice(root, v.n + (dy > 0 ? 1 : -1)); wheelAcc = 0; return; } // one mouse notch, one slice
+    if (Math.abs(dy) >= 50) { go(pos(v) + (dy > 0 ? 1 : -1)); wheelAcc = 0; return; } // one mouse notch, one step
     wheelAcc += dy;
-    while (wheelAcc >= 30) { wheelAcc -= 30; ctSetSlice(root, v.n + 1); }
-    while (wheelAcc <= -30) { wheelAcc += 30; ctSetSlice(root, v.n - 1); }
+    while (wheelAcc >= 30) { wheelAcc -= 30; go(pos(v) + 1); }
+    while (wheelAcc <= -30) { wheelAcc += 30; go(pos(v) - 1); }
   }, { passive: false });
   stage.addEventListener('pointerdown', function (e) {
     var v = view(); if (!v || (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1)) return;
     e.preventDefault(); stage.focus({ preventScroll: true });
     try { stage.setPointerCapture(e.pointerId); } catch (x) {}
-    ptrs.set(e.pointerId, local(e));
-    if (ptrs.size === 1) drag = { mode: e.button === 1 || e.shiftKey ? 'pan' : 'slice', p0: local(e), n0: v.n, tx0: v.tx, ty0: v.ty, moved: false, touch: e.pointerType === 'touch' };
+    ptrs.set(e.pointerId, local(e)); var z = zs(v);
+    if (ptrs.size === 1) drag = { mode: e.button === 1 || e.shiftKey ? 'pan' : 'step', p0: local(e), n0: pos(v), tx0: z.tx, ty0: z.ty, moved: false, touch: e.pointerType === 'touch' };
     else if (ptrs.size === 2) {
       var pts = Array.from(ptrs.values());
-      drag = { mode: 'pinch', d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1, c0: { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }, z0: v.z, tx0: v.tx, ty0: v.ty, moved: true };
+      drag = { mode: 'pinch', d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1, c0: { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }, z0: z.z, tx0: z.tx, ty0: z.ty, moved: true };
     }
   });
   stage.addEventListener('pointermove', function (e) {
     if (!ptrs.has(e.pointerId) || !drag) return;
-    var v = view(); if (!v) return; var p = local(e); ptrs.set(e.pointerId, p);
-    if (drag.mode === 'slice') {
+    var v = view(); if (!v) return; var p = local(e), z = zs(v); ptrs.set(e.pointerId, p);
+    if (drag.mode === 'step') {
       var dy = p.y - drag.p0.y; if (Math.abs(dy) > 4 || Math.abs(p.x - drag.p0.x) > 6) drag.moved = true;
-      var step = drag.touch ? 12 : 8; ctSetSlice(root, drag.n0 + Math.trunc(dy / step));
+      go(drag.n0 + Math.trunc(dy / (drag.touch ? 12 : 8)));
     } else if (drag.mode === 'pan') {
-      drag.moved = true; v.tx = drag.tx0 + (p.x - drag.p0.x); v.ty = drag.ty0 + (p.y - drag.p0.y); ctClampPan(root, v); ctApplyZoom(root, v); ctRequestDraw(root);
+      drag.moved = true; z.tx = drag.tx0 + (p.x - drag.p0.x); z.ty = drag.ty0 + (p.y - drag.p0.y); ctClampPan(pane, z); ctApplyZoom(pane, z); ctRequestDraw(root);
     } else if (drag.mode === 'pinch' && ptrs.size >= 2) {
       var pts = Array.from(ptrs.values()), d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), c = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
-      var z = clamp(drag.z0 * d / drag.d0, 1, 6), u = (drag.c0.x - drag.tx0) / drag.z0, w = (drag.c0.y - drag.ty0) / drag.z0;
-      v.z = z; v.tx = c.x - u * z; v.ty = c.y - w * z; if (z <= 1.001) { v.z = 1; v.tx = 0; v.ty = 0; }
-      ctClampPan(root, v); ctApplyZoom(root, v); ctRequestDraw(root);
+      var zz = clamp(drag.z0 * d / drag.d0, 1, 6), u = (drag.c0.x - drag.tx0) / drag.z0, w = (drag.c0.y - drag.ty0) / drag.z0;
+      z.z = zz; z.tx = c.x - u * zz; z.ty = c.y - w * zz; if (zz <= 1.001) { z.z = 1; z.tx = 0; z.ty = 0; }
+      ctClampPan(pane, z); ctApplyZoom(pane, z); ctRequestDraw(root);
     }
   });
   function up(e) {
     if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
     var v = view();
-    if (drag && drag.mode === 'slice' && !drag.moved && v && e.type === 'pointerup') {
-      var p = local(e), now = Date.now();
-      if (now - lastTap.t < 330 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 28) { ctZoomAt(root, v, p.x, p.y, v.z > 1.01 ? 1 : 2.5); lastTap.t = 0; }
+    if (drag && drag.mode === 'step' && !drag.moved && v && e.type === 'pointerup') {
+      var p = local(e), now = Date.now(), z = zs(v);
+      if (now - lastTap.t < 330 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 28) { ctZoomAt(root, pane, z, p.x, p.y, z.z > 1.01 ? 1 : 2.5); lastTap.t = 0; }
       else lastTap = { t: now, x: p.x, y: p.y };
     }
     drag = ptrs.size ? { mode: 'none' } : null;
@@ -1169,9 +1401,9 @@ function ctBind(root) {
   stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   stage.addEventListener('keydown', function (e) {
     var v = view(); if (!v) return;
-    var k = e.key, d = k === 'ArrowDown' || k === 'PageDown' ? 1 : k === 'ArrowUp' || k === 'PageUp' ? -1 : 0;
-    if (d) { e.preventDefault(); ctSetSlice(root, v.n + d); }
-    else if (k === 'Home') { e.preventDefault(); var q = S.qs.get(root.getAttribute('data-ct')); ctSetSlice(root, ctStartSlice(q)); }
+    var key = e.key, d = key === 'ArrowDown' || key === 'PageDown' ? 1 : key === 'ArrowUp' || key === 'PageUp' ? -1 : 0;
+    if (d) { e.preventDefault(); go(pos(v) + d); }
+    else if (key === 'Home') { e.preventDefault(); ACT['ct-home'](stage); }
   });
 }
 function ctMountAll() {
@@ -1179,13 +1411,14 @@ function ctMountAll() {
   app.querySelectorAll('.ctv').forEach(function (root) {
     var q = S.qs.get(root.getAttribute('data-ct')); if (!q) return;
     any = any || root.classList.contains('ctv-full');
-    ctBind(root); ctDraw(root);
+    root.querySelectorAll('.ctv-pane').forEach(function (p) { ctBind(root, p); });
+    ctDraw(root);
   });
   document.body.classList.toggle('ct-full-open', any);
 }
 function ctCloseFull() {
   var root = app.querySelector('.ctv-full'); if (!root) return false;
-  var q = S.qs.get(root.getAttribute('data-ct')); if (q) { var v = ctView(q); v.full = false; v.z = 1; v.tx = 0; v.ty = 0; }
+  var q = S.qs.get(root.getAttribute('data-ct')); if (q) { var v = ctView(q); v.full = false; ctResetZoom(v); }
   rerender(); return true;
 }
 function ctSegStats() {
@@ -1411,7 +1644,7 @@ function route() {
   else if (['home', 'build', 'paper', 'history', 'notes', 'prefs', 'welcome', 'device'].indexOf(name) === -1) v = { name: 'home' };
   if (S.firstRun && (v.name === 'home' || v.name === 'device')) v = { name: 'welcome' };
   S.view = v; S.ui.sheet = null; S.ui.ulPending = null; S.ui.armed = null; S.ui.confirm = null; S.ui.share = null; S.ui.code.msg = null; closeZoom();
-  Object.keys(CT.views).forEach(function (k) { var cv = CT.views[k]; if (cv.full) { cv.full = false; cv.z = 1; cv.tx = 0; cv.ty = 0; } });
+  Object.keys(CT.views).forEach(function (k) { var cv = CT.views[k]; if (cv.full) { cv.full = false; ctResetZoom(cv); } });
   if (v.name !== 'prefs') S.ui.focusLink = false;
 }
 
@@ -2312,15 +2545,23 @@ var ACT = {
     PRIV.ui.msg = { ok: true, text: 'Keys forgotten on this device. Private questions disappear the next time Bubblesheet opens.' }; rerender();
   },
   'ct-cache-clear': function () {
-    CT.bmp.forEach(function (b) { if (b && b.close) b.close(); }); CT.bmp.clear(); CT.imgErr = {}; CT.stopAll = '';
+    CT.bmp.forEach(function (b) { if (b && b.close) b.close(); }); CT.bmp.clear(); CT.imgErr = {}; CT.stopAll = ''; CT.sag = {}; CT.sagErr = {};
     (window.caches ? caches.delete(CT.CACHE) : Promise.resolve()).then(function () { toast('Saved CT slices cleared from this device'); }, function () { toast('Couldn’t clear the saved slices'); });
   },
-  'ct-step': function (el) { var c = ctOf(el); if (c) ctSetSlice(c.root, c.v.n + (+el.getAttribute('data-d'))); },
-  'ct-home': function (el) { var c = ctOf(el); if (!c) return; c.v.z = 1; c.v.tx = 0; c.v.ty = 0; ctSetSlice(c.root, ctStartSlice(c.q)); },
+  'ct-step': function (el) { var c = ctOf(el); if (c) ctStep(c.root, c.k, +el.getAttribute('data-d')); },
+  'ct-home': function (el) {
+    var c = ctOf(el); if (!c) return; ctResetZoom(c.v); c.v.n = ctStartSlice(c.q);
+    var si = c.a && CT.sag[c.a.id]; if (si) c.v.si = ctStartPlane(c.q, si);
+    ctRequestDraw(c.root);
+  },
+  'ct-mode': function (el) {
+    var c = ctOf(el), m = el.getAttribute('data-v'); if (!c || !m || c.v.mode === m) return;
+    c.v.mode = m; LS.set('bs.ct.mode', m); rerender();
+  },
   'ct-ov': function (el) { var c = ctOf(el); if (!c) return; c.v.ov = !c.v.ov; el.setAttribute('aria-pressed', String(c.v.ov)); ctRequestDraw(c.root); },
   'ct-lm': function (el) { var c = ctOf(el); if (!c) return; c.v.lm = !c.v.lm; el.setAttribute('aria-pressed', String(c.v.lm)); ctRequestDraw(c.root); },
   'ct-full': function (el) {
-    var c = ctOf(el); if (!c) return; c.v.full = !c.v.full; c.v.z = 1; c.v.tx = 0; c.v.ty = 0; rerender();
+    var c = ctOf(el); if (!c) return; c.v.full = !c.v.full; ctResetZoom(c.v); rerender();
     var st = app.querySelector('.ctv[data-ct="' + c.q.id + '"] .ctv-stage'); if (st) st.focus({ preventScroll: true });
   },
   'ct-start': function () {
@@ -2359,6 +2600,7 @@ app.addEventListener('input', function (e) {
   if (t.getAttribute('data-input') === 'code') S.ui.code.val = t.value;
   if (t.getAttribute('data-input') === 'ids') { S.builder.ids = t.value.slice(0, 4000); saveBuilder(); var bs = document.getElementById('buildSummary'); if (bs) bs.innerHTML = builderSummary(); }
   if (t.getAttribute('data-input') === 'ct-slice') { var cr = ctOf(t); if (cr) ctSetSlice(cr.root, +t.value); }
+  if (t.getAttribute('data-input') === 'ct-plane') { var cp = ctOf(t); if (cp) ctSetPlane(cp.root, +t.value); }
   if (t.hasAttribute('data-note')) saveNote(t);
 });
 var saveNote = debounce(function (t) {
