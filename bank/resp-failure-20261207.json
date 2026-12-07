@@ -1,0 +1,622 @@
+{
+  "schema": 1,
+  "bank": {
+    "id": "resp-failure-20261207",
+    "title": "Respiratory Failure: Acute and Chronic",
+    "description": "RACP Basic and Advanced Physician Training practice bank covering respiratory failure pathophysiology, immunocompromised pulmonary infiltrates, ARDS ventilation, acute and domiciliary NIV, domiciliary oxygen therapy, and neuromuscular ventilatory support.",
+    "created": "2026-12-07",
+    "reviewBy": "2027-12-07",
+    "sources": [
+      "ATS Clinical Practice Guideline: Evaluation and Management of Obesity Hypoventilation Syndrome (2019)",
+      "ATS Clinical Practice Guideline: Home Oxygen Therapy for Adults with Chronic Lung Disease (2020)",
+      "ATS Clinical Practice Guideline: Long-Term Noninvasive Ventilation in Chronic Stable Hypercapnic COPD (2020)",
+      "ATS Clinical Practice Guideline: Update on Management of Adult Patients with ARDS (2024)",
+      "Birnkrant et al. Diagnosis and Management of Duchenne Muscular Dystrophy, Part 2 (Lancet Neurology, 2018)",
+      "CHEST Clinical Practice Guideline: Respiratory Management of Patients With Neuromuscular Weakness (2023)",
+      "COPD-X Plan: Australian and New Zealand Guidelines for the Management of COPD (2025)",
+      "ERS Guideline on Long-Term Home Non-Invasive Ventilation for Management of COPD (2019)",
+      "ERS/ATS Clinical Practice Guidelines: Noninvasive Ventilation for Acute Respiratory Failure (2017)",
+      "ESCMID-ECMM-ERS Guideline on Diagnosis and Management of Aspergillus Diseases (2018)",
+      "ESICM Guidelines on Acute Respiratory Distress Syndrome (2023)",
+      "NICE Guideline NG42: Motor Neurone Disease Assessment and Management (2016, updated 2019)",
+      "TSANZ Clinical Practice Guideline on Adult Domiciliary Oxygen Therapy (2016)",
+      "TSANZ Position Statement on Acute Oxygen Use in Adults (2022)",
+      "West's Respiratory Physiology: The Essentials (11th ed., 2021)"
+    ]
+  },
+  "questions": [
+    {
+      "id": "rf1207-s01",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Pathophysiology of respiratory failure",
+      "source": "West's Respiratory Physiology: The Essentials (11th ed., 2021)",
+      "stem": [
+        "Graham Patel, 68, a retired accountant with idiopathic pulmonary fibrosis and ischaemic cardiomyopathy (LVEF 25%), is in the high dependency unit with community-acquired pneumonia. He has maintained an SpO2 of 93% for 6 hours on 4 L/min oxygen via nasal cannulae.",
+        "He abruptly develops chest tightness, diaphoresis, and hypotension (blood pressure 76/48 mmHg, heart rate 122/min), and his SpO2 falls over 10 minutes to 79% despite unchanged oxygen delivery. Respiratory rate is 26/min with unchanged lung auscultation, unchanged portable chest radiograph, and normal endotracheal-free upper airway patency. Urgent blood gases and central venous sampling are performed."
+      ],
+      "tables": [
+        {
+          "caption": "Blood gas and haemodynamic results",
+          "head": ["Parameter", "Result", "Reference"],
+          "rows": [
+            ["Arterial pH", "7.32", "7.35–7.45"],
+            ["PaCO2", "36 mmHg", "35–45"],
+            ["PaO2 (on 4 L/min O2)", "46 mmHg", "80–100 (room air)"],
+            ["Arterial lactate", "4.8 mmol/L", "< 2.0"],
+            ["Central venous oxygen saturation (ScvO2)", "42%", "65–75"],
+            ["Haemoglobin", "124 g/L", "130–170"]
+          ]
+        }
+      ],
+      "lead": "What is the MOST likely physiological mechanism for this sudden worsening of arterial hypoxaemia?",
+      "options": [
+        {
+          "text": "Acute loss of hypoxic pulmonary vasoconstriction caused by metabolic acidaemia",
+          "why": "Acidaemia actually potentiates hypoxic pulmonary vasoconstriction rather than abolishing it, so it does not explain this sudden desaturation."
+        },
+        {
+          "text": "Diffusion limitation across a thickened alveolar membrane from reduced transit time",
+          "why": "Common trap: cardiogenic shock lowers cardiac output and prolongs pulmonary capillary transit time, giving more time for oxygen equilibration rather than less. Diffusion limitation worsens with high cardiac output (such as exercise), not low output."
+        },
+        {
+          "text": "Increased anatomical dead space ventilation from low pulmonary artery pressure",
+          "why": "Low pulmonary perfusion increases alveolar (physiological) dead space rather than anatomical dead space, and dead space impairs CO2 clearance (which remains low here at 36 mmHg) rather than causing sudden profound hypoxaemia."
+        },
+        {
+          "text": "Reduced mixed venous oxygen content amplifying existing venous admixture",
+          "correct": true,
+          "why": "In cardiogenic shock, tissue oxygen extraction increases and mixed venous saturation falls sharply (ScvO2 42%). When severely desaturated venous blood passes through existing right-to-left shunts or low V/Q units in fibrotic, pneumonic lung, the resulting venous admixture drops PaO2 and SpO2 steeply on the oxyhaemoglobin dissociation curve despite unchanged lung parenchyma."
+        },
+        {
+          "text": "Rightward shift of the oxyhaemoglobin curve lowering arterial oxygen tension",
+          "why": "Acidaemia shifts the oxyhaemoglobin dissociation curve rightward, which slightly lowers SaO2 for a given PaO2 and promotes tissue oxygen unloading, but it does not reduce arterial PaO2 itself."
+        }
+      ],
+      "keyPoint": "In patients with underlying shunt or low V/Q regions, an abrupt fall in cardiac output lowers mixed venous oxygen saturation and precipitates rapid arterial hypoxaemia without any structural change in the lungs."
+    },
+    {
+      "id": "rf1207-s02",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Haematology"],
+      "subtopic": "Immunocompromised acute respiratory failure",
+      "source": "ESCMID-ECMM-ERS Guideline on Diagnosis and Management of Aspergillus Diseases (2018)",
+      "stem": [
+        "Priya Nair, 54, a primary school teacher with newly diagnosed acute myeloid leukaemia (presenting white cell count 118 x 10^9/L), began induction chemotherapy with cytarabine and daunorubicin 22 days ago. She has been profoundly neutropenic for 18 days and has had persistent fever despite 6 days of empirical intravenous cefepime and vancomycin.",
+        "Over the past 24 hours she has developed right-sided pleuritic chest pain, scant haemoptysis, and progressive hypoxaemia. Examination shows temperature 38.4 °C, respiratory rate 28/min, heart rate 112/min, blood pressure 116/70 mmHg, and SpO2 90% on FiO2 0.40 via Venturi mask. High-resolution CT chest demonstrates two peripheral nodular consolidations in the right upper and lower lobes surrounded by ground-glass attenuation (halo sign) and a wedge-shaped pleural-based opacity."
+      ],
+      "tables": [
+        {
+          "caption": "Laboratory results",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["White cell count", "0.3 x 10^9/L", "4.0–11.0"],
+            ["Neutrophils", "0.1 x 10^9/L", "2.0–7.5"],
+            ["Haemoglobin", "86 g/L", "115–160"],
+            ["Platelets", "24 x 10^9/L", "150–400"],
+            ["PaO2 (FiO2 0.40)", "56 mmHg", "80–100 (room air)"],
+            ["PaCO2", "33 mmHg", "35–45"]
+          ]
+        }
+      ],
+      "lead": "What is the MOST likely underlying diagnosis?",
+      "options": [
+        {
+          "text": "Cytarabine-induced pneumonitis",
+          "why": "Cytarabine pulmonary toxicity typically presents early during induction (around days 4 to 7) with diffuse bilateral alveolar and interstitial oedema rather than focal peripheral halo nodules at day 22."
+        },
+        {
+          "text": "Invasive pulmonary aspergillosis",
+          "correct": true,
+          "why": "Prolonged severe neutropenia (more than 10 to 14 days) during the intermediate induction phase of AML is the classic risk period for angioinvasive mould infection. Pleuritic pain, haemoptysis, persistent fever despite broad-spectrum antibacterials, peripheral nodules with a halo of alveolar haemorrhage, and wedge-shaped infarcts strongly favour invasive pulmonary aspergillosis."
+        },
+        {
+          "text": "Leukaemic pulmonary infiltration",
+          "why": "Leukaemic infiltration occurs in the pre-treatment phase at diagnosis with hyperleukocytosis and typically shows perilymphatic or interlobular septal thickening, not after cytoreduction with profound marrow aplasia at day 22."
+        },
+        {
+          "text": "Pneumocystis jirovecii pneumonia",
+          "why": "Common trap: P. jirovecii pneumonia is driven primarily by T-cell immunodeficiency (such as lymphoid malignancies, high-dose steroids, or purine analogues) rather than isolated neutropenia in AML, and produces diffuse bilateral ground-glass opacities rather than focal angioinvasive nodules."
+        },
+        {
+          "text": "Pulmonary lysis pneumopathy",
+          "why": "Lysis pneumopathy complicates hyperleukocytic AML within the first few days of initiating cytoreductive therapy (days 1 to 6), causing diffuse alveolar infiltrates rather than focal nodules 3 weeks later."
+        }
+      ],
+      "keyPoint": "Match pulmonary infiltrates in haematological malignancy to both the timeline of therapy and the dominant immune defect: prolonged neutropenia at 2 to 4 weeks with pleuritic pain and halo nodules points to invasive pulmonary aspergillosis."
+    },
+    {
+      "id": "rf1207-s03",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Emergency medicine"],
+      "subtopic": "ARDS ventilation and rescue therapy",
+      "source": "ATS Clinical Practice Guideline: Update on Management of Adult Patients with ARDS (2024) and ESICM Guidelines on ARDS (2023)",
+      "stem": [
+        "Craig Henderson, 59, a warehouse supervisor (height 175 cm, weight 118 kg, BMI 38.5 kg/m^2, predicted body weight 70.5 kg), was intubated 18 hours ago in the intensive care unit for severe Legionella pneumophila pneumonia complicated by acute respiratory distress syndrome. He is deeply sedated and supine on volume-controlled ventilation.",
+        "Current ventilator settings are tidal volume 420 mL (6.0 mL/kg predicted body weight), respiratory rate 26/min, PEEP 14 cmH2O, and FiO2 0.85. Measured plateau pressure is 27 cmH2O (driving pressure 13 cmH2O). Blood pressure is 110/64 mmHg on low-dose noradrenaline (0.06 mcg/kg/min) and heart rate is 98/min."
+      ],
+      "tables": [
+        {
+          "caption": "Arterial blood gas on FiO2 0.85",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["pH", "7.31", "7.35–7.45"],
+            ["PaCO2", "51 mmHg", "35–45"],
+            ["PaO2", "72 mmHg", "80–100 (room air)"],
+            ["PaO2/FiO2 ratio", "85 mmHg", "> 400"],
+            ["Bicarbonate", "25 mmol/L", "22–26"]
+          ]
+        }
+      ],
+      "lead": "Which intervention is MOST strongly supported by current evidence to reduce mortality?",
+      "options": [
+        {
+          "text": "Commence extracorporeal carbon dioxide removal",
+          "why": "ESICM 2023 guidelines strongly recommend against routine extracorporeal CO2 removal in ARDS; moreover, a pH of 7.31 is acceptable permissive hypercapnia and his primary problem is severe hypoxaemia."
+        },
+        {
+          "text": "Commence high-frequency oscillatory ventilation",
+          "why": "Common trap: despite earlier theoretical interest, ATS and ESICM guidelines make a strong recommendation against routine high-frequency oscillatory ventilation in moderate-to-severe ARDS after large randomised trials (OSCILLATE and OSCAR) showed no benefit or increased mortality."
+        },
+        {
+          "text": "Commence prone positioning for at least 12 to 16 hours daily",
+          "correct": true,
+          "why": "Early prone positioning (for at least 12 to 16 hours per day) in severe ARDS (PaO2/FiO2 < 150 mmHg) receiving lung-protective ventilation carries a strong recommendation in both ATS 2024 and ESICM 2023 guidelines based on reduced mortality. It homogenises dorsal-ventral transpulmonary pressures, recruits dorsal alveoli, and improves V/Q matching, and is safe and effective in obesity when abdominal compression is avoided."
+        },
+        {
+          "text": "Increase tidal volume to 700 mL based on actual body weight",
+          "why": "Unsafe: lung size correlates with height and sex (predicted body weight), not adipose tissue mass. Setting tidal volume by actual weight in obesity causes severe alveolar overdistension and volutrauma."
+        },
+        {
+          "text": "Perform a prolonged high-pressure lung recruitment manoeuvre",
+          "why": "Common trap: both ATS 2024 and ESICM 2023 guidelines strongly recommend against prolonged high-pressure recruitment manoeuvres after randomised trial data (ART) demonstrated increased mortality, barotrauma, and haemodynamic collapse."
+        }
+      ],
+      "keyPoint": "In severe ARDS (PaO2/FiO2 < 150 mmHg) already on lung-protective ventilation based on predicted body weight, early prone positioning for at least 12 to 16 hours daily has strong evidence for reducing mortality, whereas routine HFOV and prolonged recruitment manoeuvres are recommended against."
+    },
+    {
+      "id": "rf1207-s04",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Acute non-invasive ventilation failure",
+      "source": "ERS/ATS Clinical Practice Guidelines: Noninvasive Ventilation for Acute Respiratory Failure (2017)",
+      "stem": [
+        "Helen Kowalski, 71, a retired librarian with well-controlled hypertension and no history of COPD, heart failure, or neuromuscular disease, is admitted to the high dependency unit with multilobar community-acquired pneumonia and de novo acute hypoxaemic respiratory failure. She was commenced on facemask bilevel non-invasive ventilation (IPAP 14 cmH2O, EPAP 8 cmH2O, FiO2 0.60) alongside intravenous ceftriaxone and azithromycin.",
+        "One hour after starting NIV, she is mildly drowsy and needs prompting to keep the mask sealed (GCS 14). She has marked accessory muscle use with expiratory tidal volumes averaging 10.5 mL/kg predicted body weight. Blood pressure is 118/72 mmHg, heart rate is 124/min, and respiratory rate is 34/min. She has full resuscitation status."
+      ],
+      "tables": [
+        {
+          "caption": "Arterial blood gas after 1 hour of NIV (FiO2 0.60)",
+          "head": ["Parameter", "Result", "Reference"],
+          "rows": [
+            ["pH", "7.32", "7.35–7.45"],
+            ["PaCO2", "44 mmHg", "35–45"],
+            ["PaO2", "78 mmHg", "80–100 (room air)"],
+            ["PaO2/FiO2 ratio", "130 mmHg", "> 400"],
+            ["Lactate", "2.6 mmol/L", "< 2.0"]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate next step in management?",
+      "options": [
+        {
+          "text": "Continue current NIV settings and repeat arterial blood gas in 2 hours",
+          "why": "Unsafe delay: her 1-hour HACOR score is 10 (HR > 120 = 1, pH 7.32 = 2, GCS 14 = 2, PaO2/FiO2 130 = 4, RR 34 = 1), well above the threshold (> 5) predicting NIV failure. Delaying intubation in failing de novo hypoxaemic respiratory failure increases hospital mortality."
+        },
+        {
+          "text": "Increase IPAP to 20 cmH2O to augment alveolar ventilation",
+          "why": "Unsafe: PaCO2 is 44 mmHg, so hypercapnia is not driving her deterioration. Raising inspiratory pressure support in de novo hypoxaemic respiratory failure further amplifies large tidal volumes (already 10.5 mL/kg), transpulmonary pressure swings, and patient self-inflicted lung injury."
+        },
+        {
+          "text": "Proceed to endotracheal intubation and invasive mechanical ventilation",
+          "correct": true,
+          "why": "NIV has a high failure rate in de novo hypoxaemic respiratory failure without pre-existing cardiorespiratory disease. After 1 hour she has multiple markers of NIV failure (HACOR score 10, PaO2/FiO2 < 150 mmHg, drowsiness with GCS 14, tachypnoea, persistent acidosis, and injurious high tidal volumes), making prompt controlled lung-protective invasive ventilation the safest course."
+        },
+        {
+          "text": "Switch from facemask NIV to high-flow nasal oxygen at 60 L/min",
+          "why": "Unsafe delay: although high-flow nasal oxygen is useful early in mild-to-moderate hypoxaemic respiratory failure, switching to a lower-PEEP nasal interface in a drowsy patient (GCS 14) already failing NIV with PaO2/FiO2 130 mmHg risks rapid derecruitment and respiratory arrest."
+        },
+        {
+          "text": "Trial awake prone positioning while continuing facemask NIV",
+          "why": "Unsafe delay: awake prone positioning requires a cooperative, alert patient and is contraindicated when declining conscious state (GCS 14) and high HACOR score already signal NIV failure requiring airway protection."
+        }
+      ],
+      "keyPoint": "In de novo acute hypoxaemic respiratory failure, early markers of NIV failure at 1 hour (such as HACOR > 5, PaO2/FiO2 < 150–200 mmHg, declining GCS, and high tidal volumes) warrant prompt intubation rather than prolonged NIV trials."
+    },
+    {
+      "id": "rf1207-s05",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Long-term home NIV in COPD",
+      "source": "ERS Guideline on Long-Term Home Non-Invasive Ventilation for Management of COPD (2019) and ATS Clinical Practice Guideline: Long-Term Noninvasive Ventilation in Chronic Stable Hypercapnic COPD (2020)",
+      "stem": [
+        "Barry McAllister, 66, a retired mechanic with severe COPD (post-bronchodilator FEV1 28% predicted, ex-smoker for 4 years), attends respiratory outpatient clinic 3 weeks after hospital discharge. During that admission he required 36 hours of acute bilevel NIV for an infective hypercapnic exacerbation and was discharged clinically stable on his usual inhaled fluticasone furoate/umeclidinium/vilanterol and continuous domiciliary oxygen (2 L/min, 18 hours/day).",
+        "Today he is afebrile, at his baseline exercise tolerance, and adherent to inhalers and oxygen, but reports dull morning frontal headaches and daytime fatigue. BMI is 23.5 kg/m^2, and overnight screening oximetry with a validated questionnaire shows no evidence of obstructive sleep apnoea. A resting room-air arterial blood gas is performed."
+      ],
+      "tables": [
+        {
+          "caption": "Resting room-air arterial blood gas",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["pH", "7.37", "7.35–7.45"],
+            ["PaCO2", "57 mmHg", "35–45"],
+            ["PaO2", "52 mmHg", "80–100"],
+            ["Bicarbonate", "32 mmol/L", "22–26"]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate next step in management?",
+      "options": [
+        {
+          "text": "Arrange an in-laboratory overnight polysomnogram before considering NIV",
+          "why": "Not needed: ATS 2020 guidelines specifically suggest against requiring an in-laboratory polysomnogram to titrate long-term NIV in chronic stable hypercapnic COPD once obstructive sleep apnoea has been screened."
+        },
+        {
+          "text": "Commence domiciliary high-flow nasal oxygen at 30 L/min overnight",
+          "why": "Evidence for chronic domiciliary high-flow nasal oxygen in hypercapnic COPD is limited to small trials without demonstrated mortality benefit, whereas nocturnal home NIV is supported by international guidelines for persistent post-exacerbation hypercapnia."
+        },
+        {
+          "text": "Commence nocturnal home bilevel NIV targeted to reduce PaCO2",
+          "correct": true,
+          "why": "Persistent hypercapnia (PaCO2 > 52–53 mmHg) confirmed 2 to 4 weeks after resolution of a life-threatening COPD exacerbation requiring acute NIV is a clear guideline indication for long-term nocturnal home NIV (ERS 2019, ATS 2020), improving admission-free survival and mortality when titrated to reduce or normalise PaCO2 using fixed pressure support."
+        },
+        {
+          "text": "Increase continuous oxygen flow rate to 4 L/min to relieve morning headaches",
+          "why": "Unsafe: morning frontal headaches in severe COPD reflect nocturnal CO2 retention rather than inadequate oxygen. Increasing oxygen flow without ventilatory support risks worsening hypercapnia and respiratory acidosis."
+        },
+        {
+          "text": "Repeat arterial blood gas in 3 months before changing ventilatory support",
+          "why": "Common trap: while immediate initiation at hospital discharge is avoided because some patients recover normocapnia, he has already been reassessed at 3 weeks post-exacerbation with persistent PaCO2 57 mmHg and symptoms, so further delay misses the window of highest readmission risk."
+        }
+      ],
+      "keyPoint": "Reassess patients 2 to 4 weeks after an acute hypercapnic COPD exacerbation; if hypercapnia persists (PaCO2 > 53 mmHg), initiate nocturnal home bilevel NIV targeted to reduce PaCO2 rather than waiting or relying on higher oxygen flows."
+    },
+    {
+      "id": "rf1207-s06",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Palliative care"],
+      "subtopic": "Domiciliary and palliative oxygen therapy",
+      "source": "ATS Clinical Practice Guideline: Home Oxygen Therapy for Adults with Chronic Lung Disease (2020) and TSANZ Clinical Practice Guideline on Adult Domiciliary Oxygen Therapy (2016)",
+      "stem": [
+        "Margaret O'Donnell, 74, a retired florist with severe COPD (FEV1 34% predicted) and locally advanced non-small cell lung cancer managed with palliative intent, presents to clinic reporting distressing breathlessness when dressing and walking around her home. She stopped smoking 2 years ago and uses optimal inhaled triple therapy plus breathing retraining from pulmonary rehabilitation.",
+        "She is clinically stable with no recent exacerbations. Examination shows normal jugular venous pressure, no peripheral oedema, and no signs of cor pulmonale. She asks whether home oxygen will relieve her breathlessness and help her live longer."
+      ],
+      "tables": [
+        {
+          "caption": "Resting room-air investigations and walk test",
+          "head": ["Investigation", "Result", "Reference"],
+          "rows": [
+            ["Arterial pH", "7.40", "7.35–7.45"],
+            ["PaCO2", "41 mmHg", "35–45"],
+            ["PaO2 (room air)", "62 mmHg", "80–100"],
+            ["Resting SpO2 (room air)", "92%", "95–100"],
+            ["6-minute walk test nadir SpO2", "89%", ">= 90"],
+            ["Haematocrit", "0.44", "0.36–0.46"]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate recommendation regarding domiciliary oxygen therapy?",
+      "options": [
+        {
+          "text": "Advise against domiciliary oxygen and use a handheld fan and low-dose opioids",
+          "correct": true,
+          "why": "She does not meet criteria for continuous LTOT (resting PaO2 is 62 mmHg, above <= 55 mmHg or 56–59 mmHg with cor pulmonale/polycythaemia) or severe exertional hypoxaemia (nadir SpO2 > 88%). Randomised trial evidence shows palliative oxygen provides no additional relief of refractory dyspnoea over room air in non-hypoxaemic patients, whereas facial airflow (handheld fan), breathing techniques, and low-dose opioids are effective."
+        },
+        {
+          "text": "Prescribe ambulatory oxygen solely for exertion outside the home",
+          "why": "Common trap: ATS 2020 suggests ambulatory oxygen only for severe exertional hypoxaemia (SpO2 <= 88%); her walk test nadir is 89%, and portable oxygen does not reliably improve physical activity or survival in moderate hypoxaemia."
+        },
+        {
+          "text": "Prescribe continuous long-term oxygen therapy for at least 15 hours daily",
+          "why": "Common trap: randomised trials (LOTT) and meta-analyses confirm that LTOT does not reduce 3-year mortality in COPD with moderate resting hypoxaemia (PaO2 > 55 mmHg without hypoxic organ damage)."
+        },
+        {
+          "text": "Prescribe nocturnal oxygen therapy to improve daytime exercise stamina",
+          "why": "Not needed: isolated nocturnal oxygen therapy does not improve 3-year survival (INOX trial) or daytime stamina, and she has no demonstrated severe nocturnal hypoxaemia."
+        },
+        {
+          "text": "Prescribe short-burst oxygen cylinders for use before and after dressing",
+          "why": "Common trap: short-burst oxygen therapy has no proven reduction in breathlessness compared with room air in non-hypoxaemic palliative patients (Abernethy et al.) and carries cost, mobility, and safety burdens."
+        }
+      ],
+      "keyPoint": "Domiciliary oxygen does not improve survival in moderate hypoxaemia (PaO2 > 55 mmHg without hypoxic organ damage) and does not outperform room air for palliative dyspnoea in non-hypoxaemic patients; use facial airflow and low-dose opioids instead."
+    },
+    {
+      "id": "rf1207-s07",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Obesity hypoventilation syndrome",
+      "source": "ATS Clinical Practice Guideline: Evaluation and Management of Obesity Hypoventilation Syndrome (2019)",
+      "stem": [
+        "David Tuimavave, 49, a long-haul truck driver (BMI 44 kg/m^2, neck circumference 46 cm), is referred to the outpatient respiratory clinic with progressive daytime somnolence, loud snoring, morning headaches, and mild bilateral ankle oedema. He is a lifelong non-smoker, clinically stable, and has never been hospitalised with respiratory failure.",
+        "Spirometry shows a mild restrictive pattern without airflow obstruction (FEV1/FVC 0.81, FVC 76% predicted). Awake room-air arterial blood gas and attended in-laboratory polysomnography results are shown."
+      ],
+      "tables": [
+        {
+          "caption": "Arterial blood gas and polysomnography results",
+          "head": ["Investigation", "Result", "Reference"],
+          "rows": [
+            ["Arterial pH", "7.38", "7.35–7.45"],
+            ["Awake PaCO2 (room air)", "51 mmHg", "35–45"],
+            ["Awake PaO2 (room air)", "64 mmHg", "80–100"],
+            ["Bicarbonate", "30 mmol/L", "22–26"],
+            ["Apnoea-hypopnoea index (AHI)", "62 events/h", "< 5"],
+            ["Nocturnal nadir SpO2", "74%", ">= 90"]
+          ]
+        }
+      ],
+      "lead": "In addition to weight-loss interventions and driving safety advice, what is the MOST appropriate first-line nocturnal respiratory therapy?",
+      "options": [
+        {
+          "text": "Adaptive servo-ventilation (ASV)",
+          "why": "ASV is used for selected forms of central sleep apnoea (provided left ventricular ejection fraction is not reduced) and is not indicated for obesity hypoventilation syndrome with obstructive sleep apnoea."
+        },
+        {
+          "text": "Average volume-assured pressure support (AVAPS) bilevel NIV",
+          "why": "Common trap: volume-assured bilevel NIV is more complex and costly without demonstrating superiority over CPAP as initial therapy in stable ambulatory OHS coexisting with severe obstructive sleep apnoea."
+        },
+        {
+          "text": "Continuous positive airway pressure (CPAP)",
+          "correct": true,
+          "why": "Over 70% of patients with obesity hypoventilation syndrome have coexisting severe obstructive sleep apnoea (AHI > 30 events/h). In stable ambulatory OHS with severe OSA, ATS 2019 guidelines recommend CPAP as first-line therapy over NIV because randomised trials (including the Pickwick study) show equivalent PaCO2 reduction, hospitalisation rates, and survival at lower cost and complexity."
+        },
+        {
+          "text": "Fixed bilevel positive airway pressure (BPAP) with a backup rate",
+          "why": "Common trap: bilevel NIV is preferred over CPAP in OHS without severe OSA (AHI < 30 events/h), when patients fail to normalise PaCO2 on CPAP, or immediately following hospitalisation for acute-on-chronic hypercapnic failure prior to formal sleep titration."
+        },
+        {
+          "text": "Nocturnal low-flow supplemental oxygen via nasal cannulae",
+          "why": "Unsafe: supplemental oxygen alone without positive airway pressure fails to relieve upper airway obstruction or hypoventilation and can worsen nocturnal hypercapnia and respiratory acidosis in OHS."
+        }
+      ],
+      "keyPoint": "In stable ambulatory obesity hypoventilation syndrome with coexisting severe obstructive sleep apnoea (AHI > 30 events/h), CPAP is first-line therapy over bilevel NIV, reserving NIV for non-severe OSA phenotypes, CPAP failure, or post-hospitalisation discharge."
+    },
+    {
+      "id": "rf1207-c01",
+      "format": "cdp",
+      "select": 4,
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Emergency medicine"],
+      "subtopic": "Acute exacerbation of COPD with hypercapnic respiratory failure",
+      "source": "ERS/ATS Clinical Practice Guidelines: Noninvasive Ventilation for Acute Respiratory Failure (2017) and TSANZ Position Statement on Acute Oxygen Use in Adults (2022)",
+      "stem": [
+        "Arthur Bell, 69, a retired carpenter with severe COPD (baseline FEV1 32% predicted, usual PaCO2 48 mmHg), presents to the emergency department with 3 days of increased purulent sputum and worsening dyspnoea. Forty-five minutes ago he received salbutamol 5 mg and ipratropium 500 mcg via an air-driven nebuliser, oral prednisolone 40 mg, and intravenous amoxicillin-clavulanate.",
+        "He remains alert (GCS 15) and able to protect his airway, speaking in short phrases with accessory muscle use. Observations are respiratory rate 28/min, heart rate 108/min, blood pressure 134/78 mmHg, temperature 37.6 °C, and SpO2 90% on 2 L/min oxygen via nasal cannulae. Chest radiograph shows hyperinflation with no pneumothorax, pleural effusion, or pulmonary oedema."
+      ],
+      "tables": [
+        {
+          "caption": "Arterial blood gas on 2 L/min nasal oxygen",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["pH", "7.28", "7.35–7.45"],
+            ["PaCO2", "68 mmHg", "35–45"],
+            ["PaO2", "58 mmHg", "80–100 (room air)"],
+            ["Bicarbonate", "31 mmol/L", "22–26"],
+            ["Lactate", "1.4 mmol/L", "< 2.0"]
+          ]
+        }
+      ],
+      "lead": "Which management actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Administer an intravenous loading dose of aminophylline",
+          "score": 0,
+          "why": "Not needed: intravenous aminophylline has a narrow therapeutic index, increases arrhythmia risk, and does not improve clinical outcomes in acute COPD exacerbations."
+        },
+        {
+          "text": "Administer intravenous sodium bicarbonate to correct acidaemia",
+          "score": 0,
+          "why": "Unsafe: sodium bicarbonate generates additional CO2 that cannot be cleared during acute alveolar hypoventilation, risking worsened hypercapnia and intracellular acidosis."
+        },
+        {
+          "text": "Commence bilevel non-invasive ventilation in a monitored ward or HDU",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: persistent acute respiratory acidosis (pH 7.28, PaCO2 68 mmHg) despite optimal initial bronchodilator and corticosteroid therapy is a strong indication for acute bilevel NIV, which significantly reduces intubation rates and hospital mortality."
+        },
+        {
+          "text": "Commence high-flow nasal oxygen at 50 L/min as primary ventilatory support",
+          "score": 0,
+          "why": "Common trap: high-flow nasal oxygen does not reliably unload inspiratory muscles or reverse acute hypercapnic respiratory acidosis (pH < 7.35); bilevel NIV is first-line."
+        },
+        {
+          "text": "Discharge with home bilevel NIV equipment once arterial pH normalises",
+          "score": 0,
+          "why": "Correct but premature: long-term home NIV should not be initiated immediately upon discharge from an acute exacerbation; hypercapnia should be reassessed 2 to 4 weeks after clinical recovery."
+        },
+        {
+          "text": "Document goals of care and an acute resuscitation plan regarding intubation",
+          "score": 1,
+          "why": "Before or immediately upon starting NIV, the team must clarify with the patient whether escalation to invasive mechanical ventilation is appropriate if NIV fails."
+        },
+        {
+          "text": "Perform immediate endotracheal intubation and invasive mechanical ventilation",
+          "score": 0,
+          "why": "Correct but premature: he is alert (GCS 15), haemodynamically stable, and protecting his airway with pH 7.28, so a closely monitored trial of NIV is strongly preferred over immediate intubation."
+        },
+        {
+          "text": "Repeat an arterial blood gas after 1 hour of non-invasive ventilation",
+          "score": 1,
+          "why": "Early arterial blood gas reassessment at 1 hour is essential to confirm falling PaCO2 and rising pH, or to detect NIV failure promptly."
+        },
+        {
+          "text": "Switch nebulised bronchodilators from air-driven to oxygen-driven at 8 L/min",
+          "score": 0,
+          "why": "Unsafe: oxygen-driven nebulisers deliver high inspired oxygen concentrations that worsen V/Q mismatch and hypercapnia in acute COPD; nebulisers should remain air-driven (or use MDI plus spacer) with controlled nasal oxygen."
+        },
+        {
+          "text": "Titrate inspired oxygen during ventilation to maintain SpO2 88–92%",
+          "score": 1,
+          "why": "Controlled oxygen targeting SpO2 88–92% prevents severe hypoxaemia while avoiding hyperoxia-induced worsening hypercapnia and respiratory acidosis."
+        }
+      ],
+      "keyPoint": "For acute hypercapnic COPD exacerbations with persistent respiratory acidosis (pH <= 7.35) despite initial therapy, start monitored bilevel NIV, target SpO2 88–92%, set an explicit escalation plan, and repeat an ABG at 1 hour."
+    },
+    {
+      "id": "rf1207-c02",
+      "format": "cdp",
+      "select": 4,
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Neurology"],
+      "subtopic": "Motor neurone disease and chronic ventilatory support",
+      "source": "CHEST Clinical Practice Guideline: Respiratory Management of Patients With Neuromuscular Weakness (2023) and NICE Guideline NG42: Motor Neurone Disease (2016, updated 2019)",
+      "stem": [
+        "Trevor Walsh, 62, a retired electrical engineer diagnosed 11 months ago with limb-onset amyotrophic lateral sclerosis (motor neurone disease), takes riluzole 50 mg twice daily. He has mild dysarthria with preserved swallowing and no aspiration (normal-to-moderately preserved bulbar function).",
+        "Over the past 6 weeks he has developed orthopnoea requiring three pillows, morning frontal headaches, unrefreshing sleep, and difficulty clearing phlegm after a mild viral upper respiratory tract infection. His Epworth Sleepiness Scale score is 6/24. Respiratory function testing and awake room-air arterial blood gas results are shown."
+      ],
+      "tables": [
+        {
+          "caption": "Respiratory muscle and gas exchange assessment",
+          "head": ["Investigation", "Result", "Reference"],
+          "rows": [
+            ["Upright FVC", "58% predicted (down from 78% 6 months ago)", ">= 80%"],
+            ["Supine FVC", "41% predicted (29% postural drop)", "< 20% drop"],
+            ["Sniff nasal inspiratory pressure (SNIP)", "34 cmH2O (32% predicted)", ">= 70 cmH2O"],
+            ["Maximal expiratory pressure (MEP)", "48 cmH2O", ">= 80 cmH2O"],
+            ["Peak cough flow (PCF)", "190 L/min", ">= 270 L/min"],
+            ["Awake room-air PaCO2", "48 mmHg (pH 7.39)", "35–45 mmHg"]
+          ]
+        }
+      ],
+      "lead": "Which management steps are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Arrange an in-laboratory polysomnogram before considering ventilatory support",
+          "score": 0,
+          "why": "Unsafe delay: CHEST 2023 guidelines state that polysomnography is not required before starting NIV in adults with neuromuscular disease who already meet symptom, pulmonary function, or hypercapnia criteria."
+        },
+        {
+          "text": "Arrange specialist respiratory review every 2 to 3 months with NIV download review",
+          "score": 1,
+          "why": "Motor neurone disease progresses rapidly; frequent structured reassessment of symptoms, oximetry/capnography, mask leak, bulbar progression, and ventilator downloads is needed to keep NIV effective."
+        },
+        {
+          "text": "Commence continuous positive airway pressure (CPAP) for orthopnoea and headaches",
+          "score": 0,
+          "why": "Common trap: CPAP splints the upper airway in obstructive sleep apnoea but provides no inspiratory pressure support to unload weak respiratory muscles or correct alveolar hypoventilation."
+        },
+        {
+          "text": "Commence nocturnal low-flow oxygen therapy via nasal cannulae without ventilatory support",
+          "score": 0,
+          "why": "Unsafe: supplemental oxygen alone in neuromuscular hypoventilation masks desaturation while worsening hypercapnia and precipitating acute respiratory acidosis."
+        },
+        {
+          "text": "Discuss advance care planning, including preferences for tracheostomy and end-of-life care",
+          "score": 1,
+          "why": "Early, proactive discussions about goals of care, resuscitation status, invasive ventilation preferences, and NIV withdrawal should occur while communication capacity is intact."
+        },
+        {
+          "text": "Initiate nocturnal home bilevel non-invasive ventilation with a backup respiratory rate",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: he has orthopnoea, morning headaches, a 29% supine FVC drop, SNIP < 40 cmH2O, and daytime hypercapnia (PaCO2 > 45 mmHg). In MND with preserved-to-moderate bulbar function, early NIV significantly prolongs survival (median over 6 months longer) and improves quality of life."
+        },
+        {
+          "text": "Introduce breath-stacking and mechanical insufflation-exsufflation (cough assist) therapy",
+          "score": 1,
+          "why": "Peak cough flow < 250–270 L/min and MEP < 60 cmH2O signify an ineffective cough with high risk of mucus retention and pneumonia; lung volume recruitment and cough assist improve secretion clearance."
+        },
+        {
+          "text": "Perform percutaneous tracheostomy now to establish invasive home ventilation",
+          "score": 0,
+          "why": "Correct but premature: bulbar function is largely preserved and NIV has not been trialled. Invasive ventilation via tracheostomy is considered only if NIV fails or severe bulbar dysfunction precludes NIV, aligned with patient wishes."
+        },
+        {
+          "text": "Prescribe modafinil for daytime fatigue given the normal Epworth Sleepiness Scale score",
+          "score": 0,
+          "why": "Common trap: the Epworth Sleepiness Scale is insensitive for neuromuscular sleep-disordered breathing, and his fatigue and morning headaches are caused by nocturnal hypoventilation rather than primary hypersomnia."
+        },
+        {
+          "text": "Refer for laparoscopic diaphragmatic pacing to prolong ventilator-free survival",
+          "score": 0,
+          "why": "Unsafe: randomised trial evidence (DiPALS) showed that diaphragmatic pacing in ALS significantly reduced survival compared with standard NIV care."
+        }
+      ],
+      "keyPoint": "In motor neurone disease with preserved bulbar function, initiate nocturnal bilevel NIV once orthopnoea, nocturnal hypoventilation symptoms, SNIP < 40 cmH2O, FVC decline (< 80% with symptoms or < 50%), or PaCO2 > 45 mmHg appear, paired with cough assist when PCF falls below 270 L/min."
+    },
+    {
+      "id": "rf1207-c03",
+      "format": "cdp",
+      "select": 3,
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Young adult medicine", "Paediatrics"],
+      "subtopic": "Transition of care and chronic respiratory failure in muscular dystrophy",
+      "source": "Birnkrant et al. Diagnosis and Management of Duchenne Muscular Dystrophy, Part 2 (Lancet Neurology, 2018) and CHEST Clinical Practice Guideline: Respiratory Management of Patients With Neuromuscular Weakness (2023)",
+      "stem": [
+        "Liam Okafor, 17, a Year 12 student with Duchenne muscular dystrophy, attends the respiratory clinic with his mother, Grace Okafor, to plan transition from paediatric to adult respiratory services. He has been non-ambulatory since age 12 and takes deflazacort 18 mg daily, perindopril 4 mg daily, and bisoprolol 2.5 mg daily (most recent echocardiogram LVEF 48%).",
+        "He reports no orthopnoea, morning headaches, daytime sleepiness, or recurrent chest infections, and has had no hospitalisations in the past year. Spirometry, respiratory muscle pressures, daytime gas exchange, and a recent overnight polysomnogram with transcutaneous capnography are shown."
+      ],
+      "tables": [
+        {
+          "caption": "Baseline respiratory and sleep transition assessment",
+          "head": ["Investigation", "Result", "Reference"],
+          "rows": [
+            ["Upright FVC", "68% predicted (2.15 L)", ">= 80%"],
+            ["Maximal expiratory pressure (MEP)", "74 cmH2O", ">= 80 cmH2O"],
+            ["Peak cough flow (PCF)", "310 L/min", ">= 270 L/min"],
+            ["Awake room-air SpO2", "98%", "95–100%"],
+            ["Awake transcutaneous CO2 (TcCO2)", "39 mmHg", "35–45 mmHg"],
+            ["Overnight PSG nadir SpO2 / peak TcCO2", "95% / 43 mmHg (AHI 2/h)", ">= 90% / < 50 mmHg"]
+          ]
+        }
+      ],
+      "lead": "Which management actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Arrange 6-monthly spirometry, peak cough flow measurement, and sleep-symptom screening",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: in non-ambulatory Duchenne muscular dystrophy with normal nocturnal ventilation and preserved FVC (> 60%), routine 6-monthly surveillance of FVC, peak cough flow, and sleep symptoms ensures timely introduction of lung volume recruitment (FVC <= 60%), assisted coughing (FVC < 50% or PCF < 270 L/min), and NIV when hypoventilation emerges."
+        },
+        {
+          "text": "Cease oral deflazacort now that he is non-ambulatory",
+          "score": 0,
+          "why": "Unsafe: continuing glucocorticoids into the non-ambulatory stage of Duchenne muscular dystrophy helps preserve upper-limb and respiratory muscle function, reduces scoliosis progression, and delays cardiomyopathy."
+        },
+        {
+          "text": "Commence nocturnal bilevel non-invasive ventilation prophylactically to preserve lung volume",
+          "score": 0,
+          "why": "Common trap: prophylactic NIV in normocapnic, asymptomatic Duchenne muscular dystrophy without nocturnal hypoventilation does not slow respiratory decline and was associated with higher mortality in randomised trial data (Raphael et al.)."
+        },
+        {
+          "text": "Confirm up-to-date pneumococcal and annual inactivated influenza vaccination",
+          "score": 1,
+          "why": "Preventing intercurrent respiratory infections reduces acute respiratory decompensation; inactivated influenza vaccine must be used rather than live vaccine because he takes systemic corticosteroids."
+        },
+        {
+          "text": "Establish a coordinated multidisciplinary transition plan with the adult home ventilation service",
+          "score": 1,
+          "why": "Because modern neuromuscular and ventilatory care has markedly increased survival into adulthood, structured paediatric-to-adult handover prevents dangerous gaps in respiratory, cardiac, and airway clearance care."
+        },
+        {
+          "text": "Prescribe a mechanical insufflation-exsufflation device for daily airway clearance",
+          "score": 0,
+          "why": "Correct but premature: assisted coughing devices are introduced when FVC falls below 50% predicted, peak cough flow is < 270 L/min, or MEP is < 60 cmH2O; all three remain above threshold."
+        },
+        {
+          "text": "Prescribe nocturnal low-flow oxygen therapy to protect against silent nocturnal desaturation",
+          "score": 0,
+          "why": "Not needed: his overnight oximetry and capnography are completely normal, and empirical oxygen in neuromuscular disease risks masking future hypoventilation and worsening hypercapnia."
+        },
+        {
+          "text": "Refer for elective tracheostomy before transfer to adult respiratory services",
+          "score": 0,
+          "why": "Unsafe: he has no current indication for ventilatory support, and when support is eventually needed, nocturnal non-invasive ventilation is first-line."
+        },
+        {
+          "text": "Schedule annual awake arterial blood gases as the primary screen for early hypoventilation",
+          "score": 0,
+          "why": "Common trap: daytime arterial blood gases remain normal until respiratory failure is advanced; serial spirometry, sleep-symptom screening, and overnight oximetry/capnography detect nocturnal hypoventilation far earlier."
+        }
+      ],
+      "keyPoint": "In non-ambulatory adolescents with Duchenne muscular dystrophy and normal nocturnal gas exchange, avoid prophylactic NIV; focus on 6-monthly FVC and peak cough flow surveillance, immunisation, continuing glucocorticoids, and structured transition to adult home ventilation services."
+    }
+  ]
+}
