@@ -1,0 +1,920 @@
+{
+  "schema": 1,
+  "bank": {
+    "id": "mental-health-01",
+    "title": "Mental health, set 1",
+    "description": "RACGP AKT and KFP practice on mental health at all ages: 10 AKT and 4 KFP items, about 30 minutes at full exam time (25 at working pace). Covers clozapine and smoking, lithium in pregnancy, the mental state examination, akathisia, restarting lamotrigine, antidepressants after myocardial infarction and in recurrent depression, psychotic depression, ADHD stimulant checks, mandatory notification, suicide risk with firearms, neuroleptic malignant syndrome, adolescent self-harm and refugee PTSD.",
+    "created": "2026-12-09",
+    "reviewBy": "2027-12-09",
+    "sources": [
+      "Therapeutic Guidelines: Psychotropic",
+      "Malhi GS et al. RANZCP clinical practice guidelines for mood disorders (2020)",
+      "Lucas C, Martin J. Smoking and drug interactions. Aust Prescr 2013; NSW Health: Clozapine, olanzapine and smoking cessation (2016)",
+      "Lamotrigine product information",
+      "Colquhoun DM et al. Screening, referral and treatment for depression in patients with coronary heart disease. Med J Aust 2013",
+      "Oyebode F. Sims' Symptoms in the Mind, 6th edition (2018)",
+      "Australian ADHD Professionals Association. Australian evidence-based clinical practice guideline for ADHD (2022); NICE NG87 (2019)",
+      "Ahpra and National Boards: Guidelines for mandatory notifications (2020); AJGP Medicolegal 2 (2023)",
+      "Anderson J, Mitchell PB, Brodaty H. Suicidality: prevention, detection and intervention. Aust Prescr 2017",
+      "Austin Health clinical guideline: Neuroleptic malignant syndrome (2021)",
+      "NICE NG225 Self-harm (2022); AJGP Medicolegal 2: Consent to medical treatment: the mature minor (2011)",
+      "Phoenix Australia PTSD guidelines (2020); RACGP White Book, 5th edition (2021); Australian Refugee Health Practice Guide"
+    ]
+  },
+  "questions": [
+    {
+      "id": "mh01-s01",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health"
+      ],
+      "subtopic": "Clozapine toxicity after stopping smoking",
+      "source": "Lucas C, Martin J. Smoking and drug interactions. Aust Prescr 2013; NSW Health: Clozapine, olanzapine and smoking cessation (2016); Therapeutic Guidelines: Psychotropic (clozapine)",
+      "stem": [
+        "Rhys Callaghan, 38, lives in supported accommodation and has treatment-resistant schizophrenia. He has taken clozapine 400 mg at night for 6 years and has not been admitted in that time. His trough clozapine level 3 months ago was 420 µg/L. His only other medicine is docusate with senna, 2 tablets at night.",
+        "He smoked 30 cigarettes a day until 12 days ago, when he quit using a nicotine patch 21 mg/24 hours and nicotine gum. His support worker says that over the past week he has slept 14 hours a day, drooled onto his pillow and had sudden jerks of his arms. This morning a jerk made him drop a cup. His bowels open every second day, which is usual for him.",
+        "He is drowsy but rousable and oriented. Temperature 36.8 °C, heart rate 96/min (his usual is about 90), blood pressure 108/70 mmHg lying and 92/62 mmHg standing. You see two brief myoclonic jerks of his arms. There is no rigidity. His chest is clear and his abdomen soft and not distended. An ECG shows sinus rhythm with a QTc of 440 ms."
+      ],
+      "tables": [
+        {
+          "head": [
+            "Test",
+            "Result",
+            "Reference"
+          ],
+          "rows": [
+            [
+              "Neutrophils",
+              "4.1 × 10⁹/L",
+              "2.0–7.5"
+            ],
+            [
+              "Sodium",
+              "139 mmol/L",
+              "135–145"
+            ],
+            [
+              "Glucose (random)",
+              "6.2 mmol/L",
+              "3.0–7.8"
+            ]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate next step?",
+      "options": [
+        {
+          "text": "Arrange a same-day troponin and echocardiogram to look for cardiomyopathy",
+          "why": "Common trap: clozapine heart toxicity. Myocarditis mostly occurs in the first 4 to 8 weeks, and cardiomyopathy shows as breathlessness, oedema or a persistent tachycardia. Drowsiness, drooling and jerks starting soon after he stopped smoking point to a raised clozapine level."
+        },
+        {
+          "text": "Check a trough clozapine level and lower the dose with his psychiatrist",
+          "correct": true,
+          "why": "Tobacco smoke contains polycyclic aromatic hydrocarbons that induce CYP1A2, the main enzyme that clears clozapine. Stopping smoking removes that induction, and clozapine levels can rise by half or more within days to 2 weeks. Sedation, hypersalivation, postural hypotension and myoclonus are dose-related toxicity, and myoclonus can come before seizures. Check a level and lower the dose with his psychiatrist; NSW Health suggests considering a reduction of up to 50%, then adjusting by levels."
+        },
+        {
+          "text": "Prescribe hyoscine hydrobromide at night to reduce the hypersalivation",
+          "why": "Treats a symptom and misses the cause. An anticholinergic also adds to clozapine's slowing of the gut, and clozapine-induced gastrointestinal hypomotility can be fatal."
+        },
+        {
+          "text": "Reduce the nicotine patch to 14 mg/24 hours and stop the nicotine gum",
+          "why": "Common trap: blaming the nicotine. The enzyme induction comes from the hydrocarbons in smoke, not from nicotine, so nicotine replacement does not change clozapine levels. Cutting it back only makes a return to smoking more likely."
+        },
+        {
+          "text": "Start sodium valproate to protect against seizures until the next review",
+          "why": "Correct but premature: the myoclonus warns of seizures from a high level, so the first step is to lower the level. Seizure prophylaxis is a specialist decision when a high clozapine dose has to continue."
+        },
+        {
+          "text": "Withhold clozapine for 3 days, then restart it at 400 mg at night",
+          "why": "Unsafe: after more than 48 hours off clozapine it must be re-titrated from a low dose because of the risk of hypotension, bradycardia and collapse. Restarting at 400 mg would also bring back the toxicity, since his clearance is now lower."
+        }
+      ],
+      "keyPoint": "Smoke, not nicotine, induces clozapine metabolism. When someone on clozapine stops smoking (or enters a smoke-free hospital), levels can rise by half or more within 1 to 2 weeks: check a level and reduce the dose with the psychiatrist. Nicotine replacement does not affect clozapine levels."
+    },
+    {
+      "id": "mh01-s02",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Pregnancy and reproductive health",
+        "Mental health"
+      ],
+      "subtopic": "Lithium in early pregnancy",
+      "source": "Therapeutic Guidelines: Psychotropic (bipolar disorder in pregnancy); Malhi GS et al. RANZCP clinical practice guidelines for mood disorders (2020); Patorno E et al. Lithium use in pregnancy and the risk of cardiac malformations. N Engl J Med 2017",
+      "stem": [
+        "Priya Nair, 29, an accountant, has bipolar I disorder. She was admitted with mania at 21 and again at 24, the second time with psychotic features. At 25 she stopped lithium against advice and was readmitted with mania within 6 weeks. Olanzapine caused a 14 kg weight gain and was stopped. Since restarting lithium she has been well for 4 years.",
+        "She takes lithium carbonate 750 mg at night. Her lithium level last month was 0.7 mmol/L (target 0.6–0.8), with normal thyroid function, calcium and eGFR.",
+        "Today a urine pregnancy test is positive. The pregnancy was unplanned; she is 7 weeks by dates and wants to continue it. She is well, with no mood symptoms. She asks whether she should stop lithium."
+      ],
+      "lead": "What is the MOST appropriate advice about her lithium?",
+      "options": [
+        {
+          "text": "Continue lithium at the current dose, with urgent perinatal referral",
+          "correct": true,
+          "why": "She is at high risk of relapse: two admissions for mania, one psychotic, and a relapse within 6 weeks of stopping lithium before, with no tolerated alternative. Therapeutic Guidelines says that for severe or unstable bipolar disorder the benefits of continuing lithium through the perinatal period outweigh the risks, and advises against stopping a drug when that is likely to lead to relapse or admission. The extra risk of a cardiac malformation is small (about 1 more per 100 exposed pregnancies). Refer urgently to a perinatal psychiatrist and the obstetric team, plan a detailed fetal heart scan at 18 to 20 weeks, check levels about every 4 weeks and weekly from 36 weeks, and plan the birth where psychiatric and neonatal care are available."
+        },
+        {
+          "text": "Halve the lithium dose for the first trimester to reduce fetal exposure",
+          "why": "Common trap: lowering exposure by lowering the dose. A level below the target range gives poor protection against relapse, and her lithium clearance will rise as the pregnancy goes on, so the dose more often needs increasing, guided by levels."
+        },
+        {
+          "text": "Stop lithium today and restart it at 13 weeks, after the first trimester",
+          "why": "Common trap: stopping to protect the fetus. Abrupt cessation carries a high risk of early relapse, and she relapsed within 6 weeks last time. Stopping now would not remove the cardiac risk, because heart development is already under way, and mania in pregnancy brings serious risks of its own."
+        },
+        {
+          "text": "Switch from lithium to lamotrigine, cross-titrating over 6 weeks",
+          "why": "Common trap: lamotrigine as the pregnancy-friendly mood stabiliser. It mainly prevents bipolar depression, not mania, which is her main risk, and the slow titration would leave her poorly protected while exposing the fetus to two drugs."
+        },
+        {
+          "text": "Switch from lithium to sodium valproate for the rest of the pregnancy",
+          "why": "Unsafe: valproate carries the highest risk of malformations (about 1 in 10) and of neurodevelopmental harm of all the mood stabilisers, and should be avoided in pregnancy."
+        },
+        {
+          "text": "Taper lithium to stop over 4 weeks, then monitor her closely",
+          "why": "Correct only in another setting: a gradual taper can suit a woman who has been well for a long time, has a low risk of relapse and chooses to stop. With her history, stopping is likely to lead to relapse and admission."
+        }
+      ],
+      "keyPoint": "In bipolar disorder with a high risk of relapse, continuing lithium through pregnancy usually does more good than harm. Never stop it abruptly; refer urgently to perinatal psychiatry, arrange a detailed fetal heart scan and check levels more often as clearance rises."
+    },
+    {
+      "id": "mh01-s03",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health"
+      ],
+      "subtopic": "Mental state examination: form of thought",
+      "source": "Oyebode F. Sims' Symptoms in the Mind: Textbook of Descriptive Psychopathology, 6th edition (2018)",
+      "stem": [
+        "Helen Fairweather, 66, a retired librarian, attends with her husband Brian, who says she \"never gets to the point any more\". She is alert, well groomed and cooperative, and her speech is of normal rate and volume.",
+        "You ask what has brought her in today. She replies: \"Well, Brian drove me, because my licence is due for renewal in March, and they send you that letter, the one with the blue logo, and I always keep letters in the second drawer in the kitchen, the one that sticks; Brian keeps saying he will fix it. Anyway, the letter reminded me that my sister had trouble with her memory before she lost her licence, and that worried me. So that is why I am here: I want my memory checked.\""
+      ],
+      "lead": "Which term MOST accurately describes the form of her speech?",
+      "options": [
+        {
+          "text": "Circumstantiality",
+          "correct": true,
+          "why": "She adds unnecessary detail (the letter, the drawer that sticks) but keeps the goal in mind and finally answers the question. Circumstantiality can occur in anxious or obsessional people, in epilepsy and early cognitive impairment, and in some healthy people. Her memory concern still needs a cognitive assessment."
+        },
+        {
+          "text": "Flight of ideas",
+          "why": "Speech jumps rapidly from topic to topic through chance links such as rhymes, puns or things in the room, usually with pressure of speech in mania. The links can be followed, but the original goal is lost."
+        },
+        {
+          "text": "Loosening of associations",
+          "why": "There is no understandable link between one idea and the next (derailment, or knight's move thinking), as in schizophrenia. Each step in her answer follows sensibly from the last."
+        },
+        {
+          "text": "Perseveration",
+          "why": "The same word, idea or answer is repeated after the question has moved on, as in frontal lobe damage or dementia. She does not repeat herself."
+        },
+        {
+          "text": "Pressure of speech",
+          "why": "Speech is rapid, plentiful and hard to interrupt, as in mania. Her speech is long-winded but of normal rate."
+        },
+        {
+          "text": "Tangentiality",
+          "why": "Common trap: tangential and circumstantial speech confused. A tangential reply drifts away from the question and never comes back to it. She does come back and answers it: she wants her memory checked."
+        }
+      ],
+      "keyPoint": "Circumstantial speech takes a long detour through unnecessary detail but reaches the point; tangential speech drifts away and never answers the question."
+    },
+    {
+      "id": "mh01-s04",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health"
+      ],
+      "subtopic": "Antipsychotic-induced akathisia",
+      "source": "Therapeutic Guidelines: Psychotropic (extrapyramidal adverse effects of antipsychotics)",
+      "stem": [
+        "Ana Tuilagi, 23, an apprentice hairdresser, has first-episode psychosis. Three weeks ago the early psychosis service started aripiprazole 10 mg daily, and 6 days ago they increased it to 15 mg daily. Her voices have become much quieter over the past 2 weeks. She takes no other medicines and has not used cannabis or other drugs since diagnosis.",
+        "For 4 days she has felt \"like I'm going to jump out of my skin\". She cannot sit through a television show, rocks from foot to foot when standing and walks around the house at night. She feels more anxious and has had fleeting thoughts that she \"can't live like this\", with no plan or intent.",
+        "During the consultation she shifts in her chair and keeps crossing and uncrossing her legs. Temperature 36.9 °C, heart rate 84/min. There is no tremor, rigidity or bradykinesia, and no abnormal facial movements."
+      ],
+      "lead": "What is the MOST appropriate management?",
+      "options": [
+        {
+          "text": "Add benzatropine 1 mg twice daily",
+          "why": "Common trap: treating akathisia like parkinsonism. Anticholinergics help drug-induced parkinsonism and acute dystonia but are generally not effective for akathisia, and they add anticholinergic harms."
+        },
+        {
+          "text": "Add propranolol 10 mg twice daily",
+          "why": "Correct but premature: Therapeutic Guidelines keeps propranolol (or a short course of a benzodiazepine) for akathisia that stays intolerable after the antipsychotic dose has been reduced or the drug changed. Only a minority respond to symptomatic drugs."
+        },
+        {
+          "text": "Add sertraline 50 mg daily for her anxiety",
+          "why": "Common trap: akathisia mistaken for anxiety. SSRIs can themselves cause or worsen restlessness of this kind, and her distress began days after the aripiprazole dose went up."
+        },
+        {
+          "text": "Increase aripiprazole to 20 mg daily",
+          "why": "Unsafe: the restlessness read as worsening psychosis. A higher dose makes akathisia worse, and severe akathisia is linked with impulsive self-harm. Her voices are already improving."
+        },
+        {
+          "text": "Reduce aripiprazole to 10 mg daily",
+          "correct": true,
+          "why": "An inner restlessness with an urge to move, rocking and pacing, starting days after an antipsychotic dose increase, is akathisia. Therapeutic Guidelines advises reducing the dose until it settles, or switching to an antipsychotic less likely to cause it. Her psychosis was already responding on 10 mg; agree the change with the early psychosis team. Her fleeting thoughts of not being able to go on make prompt action and review within days important."
+        },
+        {
+          "text": "Switch aripiprazole to haloperidol 2 mg daily",
+          "why": "Unsafe: haloperidol is more likely than aripiprazole to cause extrapyramidal effects, including akathisia. If a switch is needed, it is to a drug with a lower risk, chosen by her treating team."
+        }
+      ],
+      "keyPoint": "Akathisia is an inner restlessness with an urge to move, usually within days of starting or increasing an antipsychotic. Reduce the dose or switch first; propranolol or a short benzodiazepine course is for akathisia that persists. Anticholinergics treat parkinsonism, not akathisia."
+    },
+    {
+      "id": "mh01-s05",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health"
+      ],
+      "subtopic": "Restarting lamotrigine after missed doses",
+      "source": "Therapeutic Guidelines: Psychotropic (bipolar depression); Lamotrigine product information",
+      "stem": [
+        "Tom Kowalski, 41, an electrician, has bipolar II disorder with mostly depressive episodes. He has been well for 2 years on lamotrigine 200 mg daily, his only medicine. He had no rash when it was first started.",
+        "He ran out of tablets while working at a remote mine site and has taken none for the past 10 days. His mood is stable, he is sleeping normally and he has no rash. He wants to restart today."
+      ],
+      "lead": "What is the MOST appropriate way to restart lamotrigine?",
+      "options": [
+        {
+          "text": "Restart at 25 mg daily for 2 weeks, then increase as for a new start",
+          "correct": true,
+          "why": "He has been off lamotrigine for 10 days, more than 5 half-lives (the half-life is about 33 hours). The product information advises re-escalating from the starting schedule, because restarting at a high dose raises the risk of serious rash, including Stevens-Johnson syndrome. Without valproate or an enzyme inducer, that is 25 mg daily for 2 weeks, then 50 mg daily for 2 weeks, then 100 mg, then 200 mg."
+        },
+        {
+          "text": "Restart at 25 mg on alternate days for 2 weeks, then increase slowly",
+          "why": "Common trap: the schedule for someone also taking sodium valproate, which roughly halves lamotrigine clearance. He takes no other medicines."
+        },
+        {
+          "text": "Restart at 50 mg daily, increasing by 50 mg each week to 200 mg",
+          "why": "Too fast: the starting schedule only increases every 2 weeks at first, and skipping steps raises the risk of rash."
+        },
+        {
+          "text": "Restart at 100 mg daily for 1 week, then return to 200 mg daily",
+          "why": "Common trap: halving the dose for a restart. After more than 5 half-lives he has to be treated as a new start, and 100 mg is four times the starting dose."
+        },
+        {
+          "text": "Restart at 200 mg daily, his previous dose",
+          "why": "Unsafe: the rash risk is highest with a high starting dose or fast escalation. Having tolerated lamotrigine before does not remove that risk."
+        },
+        {
+          "text": "Restart at 200 mg daily, with cetirizine 10 mg daily for 2 weeks",
+          "why": "Unsafe: an antihistamine does not prevent Stevens-Johnson syndrome or toxic epidermal necrolysis, and may hide early itch."
+        }
+      ],
+      "keyPoint": "If lamotrigine has been stopped for more than 5 half-lives (about a week), restart at the starting dose and titrate up again; a fast restart raises the risk of serious rash. The starting dose is halved if the person also takes valproate."
+    },
+    {
+      "id": "mh01-s06",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health",
+        "Cardiology"
+      ],
+      "subtopic": "Antidepressant choice after myocardial infarction",
+      "source": "Colquhoun DM et al. Screening, referral and treatment for depression in patients with coronary heart disease (National Heart Foundation consensus statement). Med J Aust 2013; Therapeutic Guidelines: Psychotropic (antidepressant adverse effects)",
+      "stem": [
+        "Rosa Esposito, 63, a school canteen manager, had a non-ST-elevation myocardial infarction 6 weeks ago, treated with a drug-eluting stent. Since then she has had low mood most days, poor sleep, guilt about \"being a burden\", poor concentration and no interest in her grandchildren. Her PHQ-9 score is 18. She has no thoughts of suicide.",
+        "She has started seeing a psychologist and now agrees to start an antidepressant as well. She has type 2 diabetes.",
+        "Her medicines are aspirin 100 mg daily, ticagrelor 90 mg twice daily, atorvastatin 80 mg daily, metoprolol succinate 95 mg daily, perindopril 10 mg daily, pantoprazole 40 mg daily and metformin 1 g twice daily."
+      ],
+      "tables": [
+        {
+          "head": [
+            "Test",
+            "Result",
+            "Reference"
+          ],
+          "rows": [
+            [
+              "Blood pressure",
+              "154/92 mmHg (on 2 occasions)",
+              "below 130/80"
+            ],
+            [
+              "Heart rate",
+              "58/min",
+              "60–100"
+            ],
+            [
+              "ECG",
+              "Sinus rhythm, QTc 486 ms",
+              "QTc below 460 ms (women)"
+            ],
+            [
+              "BMI",
+              "36 kg/m²",
+              "18.5–24.9"
+            ],
+            [
+              "HbA1c",
+              "8.1%",
+              "individual target, usually 7% or below"
+            ],
+            [
+              "eGFR",
+              "72 mL/min/1.73 m²",
+              "above 90"
+            ],
+            [
+              "Sodium",
+              "138 mmol/L",
+              "135–145"
+            ]
+          ]
+        }
+      ],
+      "lead": "Which antidepressant is MOST appropriate?",
+      "options": [
+        {
+          "text": "Citalopram 20 mg daily",
+          "why": "Common trap: citalopram did well in the CREATE trial in coronary disease, but it prolongs the QT interval in a dose-related way. With a QTc of 486 ms it should be avoided; Therapeutic Guidelines advises a baseline ECG before citalopram or escitalopram."
+        },
+        {
+          "text": "Fluoxetine 20 mg daily",
+          "why": "Fluoxetine strongly inhibits CYP2D6, which clears metoprolol, so it can raise metoprolol levels and slow her heart further (her rate is already 58). Its long half-life also makes adverse effects slow to settle."
+        },
+        {
+          "text": "Mirtazapine 15 mg at night",
+          "why": "Mirtazapine appears safe in coronary disease, but it often increases appetite and weight, which matters with a BMI of 36 and an HbA1c of 8.1%."
+        },
+        {
+          "text": "Nortriptyline 25 mg at night",
+          "why": "Unsafe: tricyclics slow cardiac conduction, can cause arrhythmias and are associated with higher mortality in coronary heart disease. The Heart Foundation statement says to avoid them."
+        },
+        {
+          "text": "Sertraline 50 mg daily",
+          "correct": true,
+          "why": "Sertraline was safe and improved depression in people with recent acute coronary syndromes (SADHART), and was the main SSRI used in ENRICHD. It has little effect on the QT interval or on metoprolol. SSRIs add to bleeding risk with aspirin and ticagrelor; she already takes pantoprazole. Review her in 1 to 2 weeks."
+        },
+        {
+          "text": "Venlafaxine 75 mg daily",
+          "why": "Venlafaxine raises blood pressure in a dose-related way, and hers is already above target. It is also a second-line antidepressant in Therapeutic Guidelines."
+        }
+      ],
+      "keyPoint": "After an acute coronary syndrome, sertraline has the best safety evidence. Avoid tricyclics, take care with QT-prolonging citalopram and escitalopram, check for interactions with cardiac drugs, and remember that SSRIs add to bleeding risk with antiplatelet therapy."
+    },
+    {
+      "id": "mh01-s07",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health"
+      ],
+      "subtopic": "Duration of antidepressant therapy in recurrent depression",
+      "source": "Therapeutic Guidelines: Psychotropic (major depression: follow-up and duration of antidepressant therapy); Malhi GS et al. RANZCP clinical practice guidelines for mood disorders (2020)",
+      "stem": [
+        "Leah Brennan, 45, a primary school teacher, is in her third episode of major depression. The first was at 31 and the second at 39; each responded to an SSRI, which she stopped after about 9 months. She has never had mania, psychotic symptoms or a suicide attempt.",
+        "This episode began 14 months ago. She responded to sertraline, increased to 150 mg daily, and has been in full remission for 8 months (PHQ-9 score 3). She has mild sexual adverse effects, which she says she can live with. She asks how much longer she needs to take it."
+      ],
+      "lead": "What is the MOST appropriate advice?",
+      "options": [
+        {
+          "text": "Continue sertraline 150 mg daily for 3 to 5 years or longer",
+          "correct": true,
+          "why": "Therapeutic Guidelines advises continuing an antidepressant for 3 to 5 years, sometimes for life, after 2 or more episodes within 5 years, 3 or more episodes in total, psychotic depression or a serious suicide attempt. Maintenance is at the dose that achieved remission. Relapse-prevention psychological therapy, such as mindfulness-based cognitive therapy, can be added."
+        },
+        {
+          "text": "Continue sertraline 150 mg daily for 4 more months, then taper",
+          "why": "Common trap: the single-episode rule applied to recurrent depression. Continuing for 6 to 12 months after response suits a first episode. After 3 episodes her risk of relapse on stopping is high."
+        },
+        {
+          "text": "Reduce sertraline to 50 mg daily as a maintenance dose",
+          "why": "Common trap: a lower maintenance dose. Relapse is more likely when the dose is reduced; continue the dose that worked."
+        },
+        {
+          "text": "Switch sertraline to vortioxetine to reduce the sexual adverse effects",
+          "why": "Changing a drug that has worked, in someone who tolerates its adverse effects, risks relapse. If the sexual effects become a problem, options can be discussed then."
+        },
+        {
+          "text": "Taper sertraline by 25 mg each month to find the lowest effective dose",
+          "why": "Not recommended: stepping the dose down in remission to find a minimum invites relapse and has no evidence behind it."
+        },
+        {
+          "text": "Taper sertraline to stop over the next 4 weeks",
+          "why": "Unsafe: stopping now ignores her high risk of recurrence, and a 4-week taper from 150 mg is faster than many people tolerate without withdrawal symptoms."
+        }
+      ],
+      "keyPoint": "After a single episode of major depression, continue the antidepressant for 6 to 12 months after response. After 3 or more episodes (or 2 within 5 years, psychotic depression or a serious suicide attempt), continue for 3 to 5 years or longer, at the full effective dose."
+    },
+    {
+      "id": "mh01-s08",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health",
+        "Older persons' health"
+      ],
+      "subtopic": "Psychotic depression in an older man",
+      "source": "Therapeutic Guidelines: Psychotropic (major depression; electroconvulsive therapy)",
+      "stem": [
+        "Arthur Pemberton, 79, a retired dairy farmer, has lived alone since his wife died 18 months ago. Seven weeks ago you diagnosed severe major depression and started sertraline, now 100 mg daily for 5 weeks.",
+        "His daughter brings him in. Over 2 weeks he has eaten very little, and for 3 days he has had only a few sips of water. He says his \"insides have rotted away\", so there is no point eating, and that he is being punished for \"ruining the family\". He has no plan to end his life but says he would \"rather not wake up\".",
+        "He is thin and slowed, with poor eye contact and long pauses before he answers. He is oriented to time, place and person. Weight 58 kg (65 kg 2 months ago). Blood pressure 102/64 mmHg lying and 84/56 mmHg standing, heart rate 104/min. His mucous membranes are dry. There are no focal neurological signs."
+      ],
+      "tables": [
+        {
+          "head": [
+            "Test",
+            "Result",
+            "Reference"
+          ],
+          "rows": [
+            [
+              "Sodium",
+              "147 mmol/L",
+              "135–145"
+            ],
+            [
+              "Potassium",
+              "4.6 mmol/L",
+              "3.5–5.2"
+            ],
+            [
+              "Urea",
+              "14.2 mmol/L",
+              "2.5–8.0"
+            ],
+            [
+              "Creatinine",
+              "128 µmol/L (88 three months ago)",
+              "60–110"
+            ],
+            [
+              "Glucose (random)",
+              "5.8 mmol/L",
+              "3.0–7.8"
+            ]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate next step?",
+      "options": [
+        {
+          "text": "Add olanzapine 2.5 mg at night and review him in 3 days",
+          "why": "Correct but insufficient: an antidepressant plus an antipsychotic is one treatment for psychotic depression, but he is dehydrated with acute kidney injury and refusing food and fluids. He needs admission today and specialist treatment that may include ECT."
+        },
+        {
+          "text": "Arrange same-day hospital admission for medical and psychiatric care",
+          "correct": true,
+          "why": "He has psychotic depression (nihilistic delusions that his insides have rotted, delusions of guilt) with life-threatening refusal of food and fluids, dehydration and acute kidney injury. Therapeutic Guidelines advises urgent specialist treatment for psychotic depression and lists both psychotic depression and life-threatening refusal of food and fluid as indications for ECT, which works fastest. Bereaved older men who live alone also have the highest suicide rates."
+        },
+        {
+          "text": "Increase sertraline to 150 mg daily and review him in 1 week",
+          "why": "Unsafe delay: a higher antidepressant dose does not treat psychotic depression, and he may not survive another week of refusing fluids."
+        },
+        {
+          "text": "Refer him to the aged persons mental health team for assessment within 2 weeks",
+          "why": "Unsafe delay: the right team but the wrong time frame for a man who has stopped drinking."
+        },
+        {
+          "text": "Start mirtazapine 15 mg at night to improve his appetite and sleep",
+          "why": "Common trap: refusal read as poor appetite. He refuses food because of his delusions; mirtazapine would not act in time or treat the psychosis."
+        },
+        {
+          "text": "Switch sertraline to venlafaxine 75 mg daily",
+          "why": "A switch can suit non-response in depression without psychosis, but it misses both the psychosis and the medical emergency."
+        }
+      ],
+      "keyPoint": "Psychotic depression with refusal of food and fluids is an emergency: admit the same day. Treatment is an antidepressant with an antipsychotic, or ECT, which acts fastest when food and fluid refusal is life-threatening."
+    },
+    {
+      "id": "mh01-s09",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health",
+        "Paediatrics"
+      ],
+      "subtopic": "Cardiovascular assessment before ADHD stimulants",
+      "source": "Australian ADHD Professionals Association. Australian evidence-based clinical practice guideline for ADHD (2022); NICE NG87 Attention deficit hyperactivity disorder (2018, updated 2019); Therapeutic Guidelines: Psychotropic (ADHD in children)",
+      "stem": [
+        "Kai Nguyen, 8, in Year 3, has been diagnosed with ADHD, combined presentation, by a paediatrician who plans to start methylphenidate. She asks you to do his baseline physical assessment first.",
+        "His mother, Linh, says he is healthy. He has never fainted, has no chest pain or palpitations, and keeps up with his friends at soccer. His paternal grandfather had a myocardial infarction at 66. There is no family history of sudden or unexplained death, inherited heart disease or deafness.",
+        "Height 128 cm (50th centile), weight 26 kg (50th centile). Heart rate 88/min and regular. Blood pressure 102/62 mmHg, measured with a child cuff, which is below the 90th centile for his age, sex and height. Heart sounds are dual with no murmur, femoral pulses are normal and there is no hepatomegaly."
+      ],
+      "lead": "What is the MOST appropriate further cardiovascular investigation before methylphenidate is started?",
+      "options": [
+        {
+          "text": "12-lead electrocardiogram",
+          "why": "Common trap: a routine ECG. Australian and NICE ADHD guidance says an ECG is not needed before stimulants unless there is a concern: fainting or breathlessness on exertion, chest pain, palpitations, sudden death in a first-degree relative under 40, a murmur or other signs of heart disease, or high blood pressure. Kai has none of these."
+        },
+        {
+          "text": "24-hour Holter monitor",
+          "why": "Not needed: it is for palpitations or a suspected arrhythmia, which he does not have."
+        },
+        {
+          "text": "Echocardiogram",
+          "why": "Over-investigation: only if a cardiologist advises it, for example for a murmur, signs of structural heart disease or a relevant family history."
+        },
+        {
+          "text": "Exercise stress test",
+          "why": "Not needed in a child with no symptoms and normal exercise tolerance."
+        },
+        {
+          "text": "No further investigation",
+          "correct": true,
+          "why": "Kai has no cardiac symptoms, no relevant family history, and a normal examination, heart rate and blood pressure, so no investigation is needed. The baseline that matters is a cardiac history and examination plus height, weight, heart rate and blood pressure (against centiles for age, sex and height). Stimulants raise heart rate and blood pressure slightly, so recheck them at each dose change and every 6 months, and plot growth."
+        },
+        {
+          "text": "Paediatric cardiology review",
+          "why": "Correct only in another setting: for a child with cardiac symptoms, abnormal findings, known heart disease or sudden death in a young first-degree relative. A grandfather's heart attack at 66 is not a reason."
+        }
+      ],
+      "keyPoint": "Before ADHD stimulants, take a cardiac history (exertional fainting or breathlessness, chest pain, palpitations, sudden death under 40 in a first-degree relative), examine, and record height, weight, heart rate and blood pressure against centiles. An ECG is not routinely needed."
+    },
+    {
+      "id": "mh01-s10",
+      "format": "sba",
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health"
+      ],
+      "subtopic": "Mandatory notification of an impaired doctor",
+      "source": "Ahpra and National Boards: Guidelines for mandatory notifications about registered health practitioners (2020); AJGP Medicolegal 2: Healthcare, mandatory reporting and medical students (2023)",
+      "stem": [
+        "Dr Imogen Hart, 47, an orthopaedic surgeon in Melbourne, has been your patient for 10 years. She has bipolar I disorder, previously stable on lithium. Her husband phoned you this morning, and she has come in at his urging.",
+        "Three weeks ago she stopped lithium because she \"felt flat\". For a week she has slept about 3 hours a night. Her speech is rapid and hard to interrupt, and she says she has \"never operated better\". She has a full operating list tomorrow and two more this week. She is not psychotic and has no thoughts of self-harm.",
+        "You recommend that she restart lithium, take leave from operating and see her psychiatrist this week. She refuses all three and says she will be operating tomorrow."
+      ],
+      "lead": "Which action regarding notification is MOST appropriate?",
+      "options": [
+        {
+          "text": "Ask her to notify Ahpra herself within 7 days, and notify only if she does not",
+          "why": "Not enough: a practitioner can self-notify, but your own duty arises once you reasonably believe the public is at substantial risk, and her next operating list is tomorrow."
+        },
+        {
+          "text": "Make a mandatory notification to Ahpra now",
+          "correct": true,
+          "why": "Under the National Law a treating practitioner must notify Ahpra when they reasonably believe a practitioner-patient is practising with an impairment that places the public at substantial risk of harm. The threshold is deliberately very high and usually is not met when the doctor engages with treatment and stops work while unwell. Here she has a manic relapse after stopping lithium, intends to operate tomorrow, and refuses leave, review and treatment. Tell her what you are doing and why, and keep offering care, including urgent psychiatric assessment."
+        },
+        {
+          "text": "Make a voluntary notification once a psychiatrist has confirmed mania",
+          "why": "Unsafe delay: she has refused psychiatric review, and the risk to patients starts tomorrow. Your own reasonable belief is enough; certainty is not required."
+        },
+        {
+          "text": "Make no notification unless a patient is harmed during her operating lists",
+          "why": "The duty is about preventing harm. It turns on substantial risk, not on harm having already happened."
+        },
+        {
+          "text": "Make no notification, because treating doctors are exempt from mandatory notification",
+          "why": "Common trap: the treating practitioner exemption applies only in Western Australia. In Victoria and the other states and territories, treating practitioners must notify when the substantial-risk threshold is met."
+        },
+        {
+          "text": "Notify the hospital's director of medical services instead of Ahpra",
+          "why": "Telling the hospital does not meet the legal duty to notify Ahpra, which can take urgent interim action to protect patients."
+        }
+      ],
+      "keyPoint": "A treating practitioner must notify Ahpra when a practitioner-patient is practising with an impairment that places the public at substantial risk of harm. Engagement with treatment and stopping work usually keeps the risk below that very high threshold; refusing both while continuing to practise does not. Treating practitioners in WA are exempt."
+    },
+    {
+      "id": "mh01-c01",
+      "format": "cdp",
+      "select": 3,
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health"
+      ],
+      "subtopic": "Suicide risk with access to firearms, rural",
+      "source": "Anderson J, Mitchell PB, Brodaty H. Suicidality: prevention, detection and intervention. Aust Prescr 2017; Malhi GS et al. RANZCP clinical practice guidelines for mood disorders (2020)",
+      "stem": [
+        "Graham Stokes, 54, runs a sheep farm 40 minutes from a small town in western Victoria. You are the GP at the town's only clinic; the nearest hospital with a mental health unit is 90 minutes away. His brother Neil, who farms next door and also holds a firearms licence, drove him in and is in the waiting room.",
+        "Graham's wife left him 3 months ago, and after two dry seasons the bank has warned him he may lose the farm. He drinks 6 to 8 full-strength beers most nights, sleeps 3 to 4 hours and has stopped seeing friends.",
+        "When you ask, he says he has thought about shooting himself in the shearing shed and has \"worked out how\". He owns two licensed rifles, kept in a gun safe at the house; he has the only key. He says he will not do anything today but cannot promise beyond that. He is sober, oriented, flat and at times tearful, with no psychotic features. He agrees that he needs help, will stay at the clinic while you organise it, and says you can talk to Neil."
+      ],
+      "lead": "Which THREE actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Advise him to keep the rifles locked in the gun safe while he is unwell",
+          "score": 0,
+          "why": "Common trap: locked storage he controls. He holds the only key, so the safe does not separate him from the method he has planned."
+        },
+        {
+          "text": "Arrange for Neil to remove the rifles and ammunition from Graham's house today",
+          "score": 1,
+          "why": "Restricting access to lethal means is one of the most effective suicide-prevention measures, and firearms are among the most lethal methods. Neil is licensed and can store them lawfully; police can take them if that is not possible."
+        },
+        {
+          "text": "Arrange same-day assessment through the regional mental health triage service",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: he has a specific plan, access to a highly lethal method, hopelessness, heavy drinking, recent separation and financial loss, and cannot commit to his safety beyond today. He needs specialist assessment today, which may lead to admission. He agrees, so it can be voluntary."
+        },
+        {
+          "text": "Ask him to agree to a no-suicide contract",
+          "score": 0,
+          "why": "Not recommended: no-suicide contracts have no evidence of benefit and can give false reassurance. He has already told you he cannot promise his safety."
+        },
+        {
+          "text": "Ask Neil to stay with him until he is in the care of the mental health service",
+          "score": 1,
+          "why": "Family or other supports should be involved in managing suicide risk. Graham has agreed you can talk to Neil, who can keep him company, add history and support him. When risk is serious, information needed to keep him safe can be shared even without consent."
+        },
+        {
+          "text": "Complete a mental health treatment plan and refer him to a psychologist",
+          "score": 0,
+          "why": "Correct but premature: useful for his ongoing care, but it does nothing about today's risk."
+        },
+        {
+          "text": "Give him the Lifeline number and review him in 1 week",
+          "score": 0,
+          "why": "Unsafe delay: a crisis line and review in a week are not enough for a man with a plan and access to firearms."
+        },
+        {
+          "text": "Make an assessment order under mental health legislation",
+          "score": 0,
+          "why": "Not needed now: compulsory assessment is for a person at serious risk who refuses assessment. He agrees, and the least restrictive option comes first."
+        },
+        {
+          "text": "Prescribe diazepam 5 mg at night for a week to help him sleep",
+          "score": 0,
+          "why": "Unsafe: with heavy drinking, a benzodiazepine adds to disinhibition and overdose risk and does not treat the cause."
+        },
+        {
+          "text": "Start sertraline 50 mg daily",
+          "score": 0,
+          "why": "Correct but premature: depression is likely, but an antidepressant takes weeks to work and does nothing for today's risk. If one is started after specialist assessment, limit the supply."
+        }
+      ],
+      "keyPoint": "A person with a suicide plan and access to firearms needs same-day specialist mental health assessment, removal of the firearms by someone else, and involvement of family. Storage the person controls, no-suicide contracts and routine referral are not enough."
+    },
+    {
+      "id": "mh01-c02",
+      "format": "cdp",
+      "select": 4,
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health",
+        "Emergency medicine"
+      ],
+      "subtopic": "Neuroleptic malignant syndrome in a rural hospital",
+      "source": "Therapeutic Guidelines: Psychotropic (neuroleptic malignant syndrome); Austin Health clinical guideline: Neuroleptic malignant syndrome (2021)",
+      "stem": [
+        "Marcus Webb, 33, has schizophrenia. Twelve days ago his community mental health team changed oral risperidone to haloperidol decanoate 50 mg intramuscularly every 4 weeks, with oral haloperidol 5 mg daily for the first 2 weeks. Over 3 days he has become confused, stiff and sweaty and has stopped eating and drinking. His mother brings him to the rural hospital where you are the GP on call.",
+        "Temperature 39.8 °C, heart rate 132/min, blood pressure 172/104 mmHg and 30 minutes later 118/70 mmHg, respiratory rate 24/min, oxygen saturation 96% on room air. GCS 13 (E3 V4 M6). He is drenched in sweat, with generalised lead-pipe rigidity and periods of mutism. Reflexes are present but reduced, with no clonus. Pupils are normal in size. He is intermittently agitated and pulling at his cannula.",
+        "You have inserted two cannulas and sent bloods and blood cultures. After discussion with the retrieval consultant, he has had ceftriaxone because meningitis cannot yet be excluded. Retrieval to a regional intensive care unit will take about 3 hours. His urine is dark."
+      ],
+      "tables": [
+        {
+          "head": [
+            "Test",
+            "Result",
+            "Reference"
+          ],
+          "rows": [
+            [
+              "Creatine kinase",
+              "21,500 U/L",
+              "below 200"
+            ],
+            [
+              "Creatinine",
+              "162 µmol/L",
+              "60–110"
+            ],
+            [
+              "Potassium",
+              "5.4 mmol/L",
+              "3.5–5.2"
+            ],
+            [
+              "White cell count",
+              "15.2 × 10⁹/L",
+              "4.0–11.0"
+            ],
+            [
+              "Urine dipstick",
+              "Blood 3+",
+              "negative"
+            ],
+            [
+              "Urine microscopy",
+              "No red cells",
+              "fewer than 10 × 10⁶/L"
+            ]
+          ]
+        }
+      ],
+      "lead": "Which FOUR actions are MOST appropriate while you wait for retrieval?",
+      "options": [
+        {
+          "text": "Give benzatropine 2 mg intravenously for the rigidity",
+          "score": 0,
+          "why": "Common trap: NMS rigidity treated as an extrapyramidal side effect. Anticholinergics impair sweating and heat loss and do not treat NMS."
+        },
+        {
+          "text": "Give cyproheptadine 12 mg through a nasogastric tube",
+          "score": 0,
+          "why": "Right drug for the wrong diagnosis: cyproheptadine is for serotonin toxicity, which starts within hours with clonus, hyperreflexia and dilated pupils. He has a slow onset over days, lead-pipe rigidity and reduced reflexes."
+        },
+        {
+          "text": "Give dantrolene 1 mg/kg intravenously",
+          "score": 0,
+          "why": "Common trap: NMS treated like malignant hyperthermia. Most cases improve once the antipsychotic is stopped and supportive care is given. Dantrolene and bromocriptine are kept for severe or refractory cases after toxicology advice."
+        },
+        {
+          "text": "Give diazepam 5 mg intravenously, repeated as needed for agitation",
+          "score": 1,
+          "why": "Benzodiazepines are the sedative of choice in NMS and may ease rigidity. Titrate to effect while watching his airway and breathing."
+        },
+        {
+          "text": "Give droperidol 10 mg intramuscularly for agitation",
+          "score": 0,
+          "why": "Unsafe: another dopamine antagonist would worsen NMS."
+        },
+        {
+          "text": "Give intravenous sodium chloride 0.9% at a generous rate",
+          "score": 1,
+          "why": "He is dry, with rhabdomyolysis (dark urine with blood on dipstick but no red cells, raised creatinine and potassium). Generous IV fluids protect his kidneys: aim for a urine output of at least 1 mL/kg/hour, measured with a catheter, and recheck potassium."
+        },
+        {
+          "text": "Give paracetamol 1 g intravenously for the fever",
+          "score": 0,
+          "why": "Not effective: the fever in NMS comes from muscle rigidity and disturbed central temperature control, not a raised set point, so antipyretics do not lower it."
+        },
+        {
+          "text": "Restart risperidone at a low dose once his temperature settles",
+          "score": 0,
+          "why": "Unsafe: any rechallenge waits until at least 2 weeks after full recovery, with a low-potency drug started low, under specialist care."
+        },
+        {
+          "text": "Start active cooling with tepid sponging and fans",
+          "score": 1,
+          "why": "His temperature is above 39 °C and drives much of the harm. Cool him with tepid sponging, continuous fanning and ice packs."
+        },
+        {
+          "text": "Withhold all antipsychotics, including his oral haloperidol",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: fever above 39 °C, lead-pipe rigidity, fluctuating consciousness, unstable blood pressure and a CK over 20,000 U/L developing over days after a new antipsychotic is NMS. Stop every dopamine antagonist, including antiemetics such as metoclopramide. The depot cannot be removed, which may prolong his course."
+        }
+      ],
+      "keyPoint": "In neuroleptic malignant syndrome, stop every dopamine antagonist, cool actively, give IV fluids for rhabdomyolysis and use benzodiazepines for agitation. Antipyretics do not work, antipsychotic sedation is contraindicated, and dantrolene or bromocriptine is only for severe or refractory cases on toxicology advice."
+    },
+    {
+      "id": "mh01-c03",
+      "format": "cdp",
+      "select": 4,
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health",
+        "Paediatrics"
+      ],
+      "subtopic": "Self-harm in an adolescent: confidentiality and safety",
+      "source": "NICE NG225 Self-harm: assessment, management and preventing recurrence (2022); AJGP Medicolegal 2: Consent to medical treatment: the mature minor (2011)",
+      "stem": [
+        "Mia Hassan, 15, in Year 10, comes alone and asks for \"something for the scratches\" on her arm. For 2 months she has cut her left forearm with a pencil sharpener blade about twice a week, \"to get rid of the feeling\", since a group of friends turned against her online. There are several healed scars and four fresh, superficial cuts, which you have cleaned and dressed. Her tetanus vaccination is up to date.",
+        "In a psychosocial (HEEADSSS) assessment she says she lives with her mother and stepfather and feels safe at home. She goes to school but skips some PE classes. She does not drink, smoke or use drugs and is not sexually active. Her mood is \"up and down\", but she still enjoys netball and drawing and is sleeping and eating normally. She has never wanted to die, has no thoughts of suicide and has never taken an overdose.",
+        "She asks you not to tell her mother. She understands what you have discussed and the consequences of her choices, and you judge that she can consent to her own care."
+      ],
+      "lead": "Which FOUR actions are MOST appropriate?",
+      "options": [
+        {
+          "text": "Arrange to review her within 1 week",
+          "score": 1,
+          "why": "Early review keeps her engaged and lets you check the wounds and reassess risk, which changes over time."
+        },
+        {
+          "text": "Ask her to sign an agreement that she will not harm herself",
+          "score": 0,
+          "why": "Not recommended: no-harm contracts have no evidence of benefit and can damage trust."
+        },
+        {
+          "text": "Develop a written safety plan with her",
+          "score": 1,
+          "why": "NICE recommends a safety plan: warning signs, other ways to manage distress, people and services to contact (such as Kids Helpline), and keeping blades out of easy reach."
+        },
+        {
+          "text": "Inform her mother today, because she is under 16",
+          "score": 0,
+          "why": "Common trap: an age rule. Competence, not age, decides whether a young person can consent to and keep confidential their own care. Without serious risk, telling her mother would breach her confidentiality."
+        },
+        {
+          "text": "Keep the consultation confidential, explaining its limits",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: she is a mature minor and can consent to her own care. Confidentiality is what will bring her back; breaching it without serious risk would likely end her engagement. Explain that you would share information if you were worried about serious risk to her life or safety, or about abuse. Encourage her to involve a trusted adult, and offer to help her talk to her mother when she is ready."
+        },
+        {
+          "text": "Make a report to child protection",
+          "score": 0,
+          "why": "Not indicated: self-harm without abuse or neglect is not reportable, and she feels safe at home."
+        },
+        {
+          "text": "Phone her school counsellor to arrange support at school",
+          "score": 0,
+          "why": "Without her consent this breaches confidentiality. Offer it as an option she can choose; the online bullying can be addressed with her agreement."
+        },
+        {
+          "text": "Refer her to the emergency department for psychiatric assessment",
+          "score": 0,
+          "why": "Over-escalation: she has no suicidal intent and superficial injuries, and can be managed in general practice with early review."
+        },
+        {
+          "text": "Refer her to the local headspace centre for psychological therapy",
+          "score": 1,
+          "why": "Psychological therapy that addresses self-harm and managing distress is the main treatment. headspace offers free, youth-friendly care that she can use without a parent."
+        },
+        {
+          "text": "Start fluoxetine 10 mg daily",
+          "score": 0,
+          "why": "Not indicated: she does not meet criteria for a depressive disorder, and NICE advises against drug treatment aimed at reducing self-harm itself."
+        }
+      ],
+      "keyPoint": "A mature minor who self-harms without suicidal intent can be cared for confidentially, with a safety plan, psychological therapy and review within a week. Explain the limits of confidentiality at the start, and share information without consent only when there is serious risk."
+    },
+    {
+      "id": "mh01-c04",
+      "format": "cdp",
+      "select": 3,
+      "exams": [
+        "RACGP"
+      ],
+      "topics": [
+        "Mental health"
+      ],
+      "subtopic": "PTSD in a refugee: first consultation",
+      "source": "Phoenix Australia: Australian guidelines for the prevention and treatment of acute stress disorder, posttraumatic stress disorder and complex PTSD (2020); Therapeutic Guidelines: Psychotropic (posttraumatic stress disorder); RACGP: Abuse and violence: working with our patients in general practice (White Book), 5th edition (2021); Australian Refugee Health Practice Guide",
+      "stem": [
+        "Zarghuna Ahmadi, 36, arrived in Melbourne from Afghanistan 4 months ago on a humanitarian visa with her three children, aged 13, 9 and 6. Her husband was killed 2 years ago. She speaks Dari and a little English. Her 13-year-old son, Farid, has come with her to interpret, as he did at her settlement appointments.",
+        "Through Farid you learn that for more than a year she has had nightmares most nights and sudden vivid memories of \"that day\". She startles at loud noises, avoids the news and men in uniform, and sleeps 3 to 4 hours a night. She is finding it hard to manage the household. Farid says she has no thoughts of harming herself.",
+        "Her physical refugee health assessment last month found only vitamin D deficiency, now treated."
+      ],
+      "lead": "Which THREE actions are MOST appropriate?",
+      "options": [
+        {
+          "text": "Advise her to avoid reminders of the trauma until her sleep improves",
+          "score": 0,
+          "why": "Avoidance is one of the features that keeps PTSD going; treatment helps people face reminders gradually and safely."
+        },
+        {
+          "text": "Arrange a professional Dari interpreter, and avoid using Farid to interpret",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: a child should not interpret, least of all about trauma, his father's death and suicide risk. She may hold back to protect him, he may be harmed by what he hears, and what you have learnt so far may be incomplete. TIS National's Free Interpreting Service is free for GPs; ask whether she would prefer a female interpreter, and reassess her history and suicide risk through the interpreter."
+        },
+        {
+          "text": "Arrange psychological debriefing with a counsellor",
+          "score": 0,
+          "why": "Not recommended: structured debriefing does not prevent or treat PTSD and may make it worse."
+        },
+        {
+          "text": "Ask her to describe the events of her husband's death in detail",
+          "score": 0,
+          "why": "Not at this visit: a detailed trauma account outside a structured therapy can overwhelm her. Trauma-focused therapy approaches the memories gradually."
+        },
+        {
+          "text": "Explain that her symptoms are a common and treatable response to trauma",
+          "score": 1,
+          "why": "Psychoeducation validates her experience, eases fears about what is happening to her and supports engagement, in line with trauma-informed care."
+        },
+        {
+          "text": "Prescribe temazepam 10 mg at night for her sleep",
+          "score": 0,
+          "why": "Not recommended: benzodiazepines do not treat PTSD, may hinder recovery and carry a risk of dependence."
+        },
+        {
+          "text": "Refer her to a psychiatrist to start medication",
+          "score": 0,
+          "why": "Correct but premature: trauma-focused psychological therapy is first line. An SSRI or venlafaxine is an adjunct, or an alternative if therapy is not available or not wanted, and a GP can start it."
+        },
+        {
+          "text": "Refer her to a specialist torture and trauma counselling service",
+          "score": 1,
+          "why": "These services (members of the FASSTT network, such as Foundation House in Victoria) provide free, culturally responsive trauma-focused therapy with interpreters, and can support her children too."
+        }
+      ],
+      "keyPoint": "With a refugee patient, use a professional interpreter, never a child. First-line care for PTSD is psychoeducation and trauma-focused psychological therapy, ideally through a specialist torture and trauma service. Avoid debriefing, pushing for a detailed trauma account early, and benzodiazepines."
+    }
+  ]
+}
