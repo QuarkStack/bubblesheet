@@ -514,6 +514,8 @@ details.card.help h3 { margin: 6px 0 0; font-size: 16px; }
 .qimg-open { display: block; padding: 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; max-width: 100%; }
 .qimg-open img { display: block; max-width: 100%; max-height: 60vh; width: auto; height: auto; }
 .qimg-open:focus-visible { outline: 3px solid var(--pen-2); outline-offset: 2px; }
+.qimg-missing { display: block; padding: 18px 16px; max-width: 34em; background: var(--sheet-2); color: var(--muted); font-size: 13px; line-height: 1.45; text-align: left; }
+.qimg-open:disabled { cursor: default; }
 .qimg figcaption { display: grid; gap: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .qimg figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .qimg .cap { color: var(--ink); font-size: 13px; }

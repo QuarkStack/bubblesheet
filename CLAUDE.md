@@ -61,4 +61,5 @@ Encrypted banks (including CT questions) are described under "Private banks and 
   - Merging must never drop attempts, notes or flags.
 - **Private references:** `refs/<bank-id>.json` in the private repository, fetched by signed-in profiles and shown after answering. Never commit these to this repository.
 - **Shared papers:** the Share button writes `papers/<CODE>.json` to the same private repository: question IDs in order, plus mode, pace, style and label. Never put answers in these files. Codes are 6 characters from `CODE_CHARS` in `app.js`.
+- **Offline use:** `sw.js` (the service worker) is a template; `scripts/build.mjs` writes `_site/sw.js` with this build's app files, so every deploy replaces the saved copy. The app decides which pictures to keep (search `OFFLINE USE` in `app.js`). Never save decrypted private banks in cache storage or localStorage.
 - **Testing:** run `node scripts/build.mjs`, serve `_site/` locally, and test at phone width (about 390 px) and desktop width, in day and night themes.

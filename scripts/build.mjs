@@ -318,6 +318,15 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
   .replace('"assets/early.js"', `"${stamp('assets/early.js')}"`)
   .replace('"assets/styles.css"', `"${stamp('assets/styles.css')}"`);
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
+// Service worker (offline use): sw.js with this build's app files listed, so a new build replaces the saved copy.
+{
+  const shell = ['./', stamp('assets/app.js'), stamp('assets/early.js'), stamp('assets/styles.css'), 'assets/manifest.webmanifest',
+    'assets/icon.svg', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png'];
+  const tpl = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  let h = 5381;
+  for (const ch of html + tpl + shell.join('|')) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0;
+  fs.writeFileSync(path.join(OUT, 'sw.js'), tpl.replace("'__VERSION__'", JSON.stringify(h.toString(36))).replace('__SHELL__', JSON.stringify(shell)));
+}
 fs.mkdirSync(path.join(OUT, 'bank'), { recursive: true });
 const published = [];
 for (const b of banks) {

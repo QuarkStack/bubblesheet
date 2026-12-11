@@ -6,7 +6,7 @@
 'use strict';
 
 /* =========================================================== CONSTANTS */
-var APP_VERSION = '1.8.0';
+var APP_VERSION = '1.9.0';
 var API = 'https://api.github.com';
 var API_VERSION = '2022-11-28';
 // Paper style changes the names of the two formats only. Questions, scoring and timing are identical.
@@ -570,6 +570,8 @@ function reloadIfIdle() {
   if (!UPDATE.ready || document.visibilityState !== 'visible') return;
   if (S.view.name === 'paper' || S.ui.share || S.ui.confirm || S.ui.code.busy) return;
   var a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.value) return;
+  // Offline with no saved copy of the app (first visit), a reload would leave a blank page.
+  if (navigator.onLine === false && !(navigator.serviceWorker && navigator.serviceWorker.controller)) return;
   try { saveLocal(); } catch (e) {}
   location.reload();
 }
@@ -578,6 +580,7 @@ function onReturn() {
   if (Date.now() - LOADED_AT > STALE_AFTER) { UPDATE.ready = true; reloadIfIdle(); return; }
   if (away >= CHECK_AFTER) checkForUpdate();
   if (away >= REFS_EVERY) syncRefs();
+  if (Date.now() - OFF.lastRun > 10 * 60 * 1000) offlineSoon(5000);
 }
 
 var SYNC = { busy: false, again: false, timer: null };
@@ -699,21 +702,24 @@ async function loadBank() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     var mtext = await r.text(); UPDATE.manifest = hash(mtext); manifest = JSON.parse(mtext);
   } catch (e) {
-    S.bankErrors.push('Couldn’t load the list of question banks (' + e.message + ').');
+    S.bankErrors.push('Couldn’t load the list of question banks (' + e.message + ').'); OFF.bankErr = true;
     S.bankLoaded = true; return;
   }
   var files = (manifest.banks || []).map(function (b) { return b.file; });
+  OFF.partial = false;
   var results = await Promise.all(files.map(function (f) {
     return fetch('bank/' + encodeURIComponent(f), { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
     }).then(function (d) { return { file: f, data: d }; }, function (e) { return { file: f, err: e.message }; });
   }));
   results.forEach(function (res) {
-    if (res.err) { S.bankErrors.push(res.file + ': couldn’t load (' + res.err + ')'); return; }
+    if (res.err) { OFF.partial = true; S.bankErrors.push(res.file + ': couldn’t load (' + res.err + ')'); return; }
     addBankData(res.file, res.data, false);
   });
   PRIV.list = Array.isArray(manifest.private) ? manifest.private.filter(function (e) { return e && typeof e.file === 'string' && /^[a-z0-9-]+\.enc\.json$/.test(e.file); }) : [];
   try { await loadPrivateBanks(); } catch (e) { /* a private bank that won't open stays locked; Settings says so */ }
+  OFF.files = ['bank/manifest.json'].concat(files.map(function (f) { return 'bank/' + f; }),
+    savedKeys().length ? PRIV.list.map(function (e) { return 'bank/private/' + e.file; }) : []);
   refreshTopicLists();
   S.bankLoaded = true;
 }
@@ -847,7 +853,10 @@ function ctEnsureAtlas(id) {
     var entry = ctAtlasEntry(id);
     if (!entry) throw new Error('The CT atlas for this question isn’t on the site yet.');
     var a;
-    try { a = await openPrivate(entry, savedKeys()); } catch (e) { a = null; }
+    try { a = await openPrivate(entry, savedKeys()); } catch (e) {
+      if (e instanceof TypeError || navigator.onLine === false) throw new Error('No connection, and the CT atlas isn’t saved on this device yet.');
+      a = null;
+    }
     if (!a || a.kind !== 'ct-atlas') throw new Error('The saved key doesn’t open the CT atlas. Check Settings, Private question banks.');
     var bySeg = {}; (a.segments || []).forEach(function (s) { bySeg[s.v] = s; s.rgb = [1, 3, 5].map(function (i) { return parseInt(s.color.slice(i, i + 2), 16); }); });
     var lm = {}, all = [];
@@ -860,7 +869,10 @@ function ctEnsureAtlas(id) {
     a.bySeg = bySeg; a.lmBySlice = lm; a.lmAll = all;
     CT.atlas[id] = a; return a;
   })();
-  CT.atlasP[id].then(function () { delete CT.atlasP[id]; ctRedrawAll(); }, function (e) { CT.atlasErr[id] = e.message; delete CT.atlasP[id]; ctRedrawAll(); });
+  CT.atlasP[id].then(function () { delete CT.atlasP[id]; ctRedrawAll(); }, function (e) {
+    CT.atlasErr[id] = e.message; delete CT.atlasP[id]; ctRedrawAll();
+    if (/^No connection/.test(e.message)) setTimeout(function () { delete CT.atlasErr[id]; ctRedrawAll(); }, 8000);
+  });
   return CT.atlasP[id];
 }
 // Segment masks: one run-length string per axial slice (value byte, then LEB128 run length).
@@ -940,13 +952,14 @@ function ctSagOverlay(a, si, x) {
 function ctImgPath(a, n) { var im = a.images || {}; return (im.path || 'ct/axial/') + String(n).padStart(im.digits || 3, '0') + '.' + (im.ext || 'jpg'); }
 function ctSagCfg(a) { var s = a.images && a.images.sagittal; return { path: (s && s.path) || 'ct/sagittal/', index: (s && s.index) || 'index.json' }; }
 function ctSagPath(a, si, x) { return ctSagCfg(a).path + String(si.name || 'x{x:04d}.jpg').replace('{x:04d}', String(x).padStart(4, '0')); }
+function ctCacheKey(p, path, ver) { return location.origin + location.pathname + '__ct/' + p.owner + '/' + p.repo + '/' + path + (ver ? '?v=' + encodeURIComponent(ver) : ''); }
 // A file from the private answers repository. Images are kept in the browser's cache storage (ver
 // changes the cache key when a set is replaced); fresh files go to the network first.
 async function ctFetch(path, opts) {
   opts = opts || {};
   var p = activeProfile();
   if (p.local) throw SyncError('local', 'CT slices load from your private answers repository, so CT questions need a connected profile. Set one up in Settings.');
-  var cacheKey = location.origin + location.pathname + '__ct/' + p.owner + '/' + p.repo + '/' + path + (opts.ver ? '?v=' + encodeURIComponent(opts.ver) : ''), store = null, hit = null;
+  var cacheKey = ctCacheKey(p, path, opts.ver), store = null, hit = null;
   try { if (window.caches) { store = await caches.open(CT.CACHE); hit = await store.match(cacheKey); if (hit && !opts.fresh) return await hit.blob(); } } catch (e) { store = null; }
   var res;
   try { res = await gh(p, 'GET', '/contents/' + path.split('/').map(encodeURIComponent).join('/'), null, 'application/vnd.github.raw+json'); }
@@ -1561,6 +1574,7 @@ function createPaper(questions, mode, paceKey, label, style, share) {
   if (share) paper.share = share; // made from a share code: sharing it again gives the same code
   S.log.current = paper; touch('paper', 1500);
   go('paper', true);
+  offlineSoon(2000);
 }
 function builderLabel(b, counts) {
   var bits = [];
@@ -1615,7 +1629,7 @@ function finishPaper() {
   });
   if (p.share && qids.length === p.items.length) S.log.papers[S.log.papers.length - 1].share = p.share;
   S.log.current = null; S.ui.sheet = null;
-  touch('paper', 0);
+  touch('paper', 0); offlineSoon(4000);
   go('results-' + p.id, true);
 }
 
@@ -2236,7 +2250,7 @@ VIEWS.prefs = function () {
     '<p class="small muted">Question banks: ' + S.banks.map(function (b) { return esc(b.title) + ' (' + b.count + ')'; }).join('; ') + '.</p>' +
     (S.bankErrors.length ? '<div class="callout warn small">' + S.bankErrors.map(esc).join('<br>') + '</div>' : '') +
     '<p class="tiny muted">Bubblesheet ' + APP_VERSION + '</p></div>';
-  return topbar('Settings', 'home') + '<main class="wrap narrow"><div class="stack-lg">' + profileCard + themeCard + profilesCard + addCard + privateCard() + dataCard + '</div></main>';
+  return topbar('Settings', 'home') + '<main class="wrap narrow"><div class="stack-lg">' + profileCard + themeCard + profilesCard + addCard + privateCard() + offlineCard() + dataCard + '</div></main>';
 };
 function field(id, label, type) {
   return '<div class="field"><label for="' + id + '">' + label + '</label><input class="input" id="' + id + '" type="' + type + '" autocomplete="off" autocapitalize="off" spellcheck="false"></div>';
@@ -2546,7 +2560,10 @@ var ACT = {
   },
   'ct-cache-clear': function () {
     CT.bmp.forEach(function (b) { if (b && b.close) b.close(); }); CT.bmp.clear(); CT.imgErr = {}; CT.stopAll = ''; CT.sag = {}; CT.sagErr = {};
-    (window.caches ? caches.delete(CT.CACHE) : Promise.resolve()).then(function () { toast('Saved CT slices cleared from this device'); }, function () { toast('Couldn’t clear the saved slices'); });
+    (window.caches ? caches.delete(CT.CACHE) : Promise.resolve()).then(function () {
+      var sz = LS.get(OFF.SIZES, {}) || {}; Object.keys(sz).forEach(function (k) { if (/__ct\//.test(k)) delete sz[k]; }); LS.set(OFF.SIZES, sz);
+      toast('Saved CT slices cleared from this device');
+    }, function () { toast('Couldn’t clear the saved slices'); });
   },
   'ct-step': function (el) { var c = ctOf(el); if (c) ctStep(c.root, c.k, +el.getAttribute('data-d')); },
   'ct-home': function (el) {
@@ -2563,6 +2580,10 @@ var ACT = {
   'ct-full': function (el) {
     var c = ctOf(el); if (!c) return; c.v.full = !c.v.full; ctResetZoom(c.v); rerender();
     var st = app.querySelector('.ctv[data-ct="' + c.q.id + '"] .ctv-stage'); if (st) st.focus({ preventScroll: true });
+  },
+  'offline-now': function (el) {
+    el.disabled = true; var line = document.getElementById('offlineLine'); if (line) line.textContent = 'Saving for offline use…';
+    clearTimeout(OFF.timer); offlineRefresh();
   },
   'ct-start': function () {
     guardNewPaper('ct-start', function () {
@@ -2628,6 +2649,193 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
+/* =========================================================== OFFLINE USE
+   sw.js (the service worker) keeps the app, the question banks and the fonts on the device, so the app
+   opens without a connection. This part decides which pictures to keep: the images (and CT slices) of
+   any paper in progress first, from the current question on, then those of questions seen before,
+   newest first, up to OFF.CAP in all. Anything outside that is removed, so the saved copy stays small.
+   Answers made offline are already safe: they're saved on the device and upload when it reconnects.
+   Private banks are kept only as the encrypted files from the site; decrypted questions are never saved. */
+var OFF = { CAP: 80 * 1048576, RESERVE: 5 * 1048576, MEDIA: 'bs-media-1', DATA: 'bs-data-1', SIZES: 'bs.offline.sizes', INFO: 'bs.offline.info',
+  busy: false, again: false, timer: null, sw: null, persisted: null, files: null, lastRun: 0 };
+function offSupported() { return !!('serviceWorker' in navigator && window.caches && window.isSecureContext); }
+function offUrl(rel) { var u = new URL(rel, location.href); u.search = ''; u.hash = ''; return u.href; }
+function registerOffline() {
+  if (!offSupported()) return;
+  navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) { OFF.sw = reg; }, function (e) { OFF.swErr = (e && e.message) || 'failed'; });
+  // Ask the browser to keep the saved copy. iPhone and iPad grant this to Home Screen apps; Chrome and
+  // Brave decide quietly. Not asked in Firefox on a computer, which would show a prompt.
+  if (navigator.storage && navigator.storage.persist && (isStandalone() || !/Firefox\//.test(navigator.userAgent))) {
+    navigator.storage.persisted().then(function (yes) { return yes || navigator.storage.persist(); }).then(function (yes) { OFF.persisted = !!yes; }, function () {});
+  }
+}
+function offlineSoon(ms) { clearTimeout(OFF.timer); OFF.timer = setTimeout(offlineRefresh, ms == null ? 3000 : ms); }
+function deviceLogs() { // this profile's log first, then the other profiles kept on this device
+  var me = activeProfile().pid, out = [S.log];
+  ['local'].concat(Object.keys((S.profiles && S.profiles.list) || {})).forEach(function (pid) {
+    if (pid === me) return; var l = LS.get(logKey(pid), null); if (l && typeof l === 'object') out.push(normLog(l));
+  });
+  return out;
+}
+// Question IDs in keeping order, with the group each belongs to.
+function offlineOrder() {
+  var out = [], seen = {};
+  function add(id, group) { if (id && !seen[id] && S.qs.has(id)) { seen[id] = 1; out.push({ id: id, group: group }); } }
+  var logs = deviceLogs();
+  logs.forEach(function (l) {
+    var c = l.current; if (!c || !Array.isArray(c.items) || !c.items.length) return;
+    var n = c.items.length, at = clamp(+c.idx || 0, 0, n - 1);
+    for (var k = 0; k < n; k++) add(c.items[(at + k) % n] && c.items[(at + k) % n].q, 'paper');
+  });
+  var shown = [];
+  logs.forEach(function (l) { l.attempts.forEach(function (a) { shown.push(a); }); });
+  shown.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; });
+  shown.forEach(function (a) { add(a.q, 'shown'); });
+  return out;
+}
+function qImageFiles(q) {
+  return (Array.isArray(q.images) ? q.images : []).filter(function (im) { return im && typeof im.file === 'string' && /^[a-z0-9-]+\.(jpe?g|png|webp|svg)$/i.test(im.file); }).map(function (im) { return im.file; });
+}
+// The files one CT question needs: axial slices from its starting slice outwards, then sagittal planes.
+async function ctOfflineUnits(q, p) {
+  if (!CT.atlas[q.ct.atlas] && (CT.atlasErr[q.ct.atlas] || navigator.onLine === false)) throw new Error('no atlas');
+  var a = await ctEnsureAtlas(q.ct.atlas);
+  var units = [], start = clamp(ctStartSlice(q), a.first, a.last);
+  for (var k = 0; k <= a.last - a.first; k++) {
+    [start + k, start - k].forEach(function (n, j) {
+      if ((k || !j) && n >= a.first && n <= a.last) { var path = ctImgPath(a, n); units.push({ ct: true, key: ctCacheKey(p, path), path: path }); }
+    });
+  }
+  var cfg = ctSagCfg(a), si = CT.sag[a.id];
+  if (!si) {
+    try { si = JSON.parse(await (await ctFetch(cfg.path + cfg.index, { type: 'application/json' })).text()); } catch (e) { si = null; }
+  }
+  if (si && Array.isArray(si.xs) && si.xs.length) {
+    units.push({ ct: true, key: ctCacheKey(p, cfg.path + cfg.index), path: cfg.path + cfg.index, type: 'application/json' });
+    var xs = si.xs.slice().sort(function (m, n) { return Math.abs(m - q.ct.lesion.x) - Math.abs(n - q.ct.lesion.x); });
+    xs.forEach(function (x) { var path = ctSagPath(a, si, x); units.push({ ct: true, key: ctCacheKey(p, path, si.built || ''), path: path, ver: si.built || '' }); });
+  }
+  return units;
+}
+// Makes sure the banks themselves are saved (sw.js also saves them as they load; this covers the first visit).
+async function offlineData() {
+  if (!OFF.files) return;
+  var data = await caches.open(OFF.DATA), want = {};
+  OFF.files.forEach(function (rel) { want[offUrl(rel)] = rel; });
+  var have = await data.keys();
+  for (var i = 0; i < have.length; i++) { if (!want[have[i].url]) await data.delete(have[i]); else delete want[have[i].url]; }
+  for (var u in want) {
+    try { var r = await fetch(want[u], { cache: 'no-cache' }); if (r.ok) await data.put(u, r); } catch (e) { return; }
+  }
+}
+async function offlineRefresh() {
+  if (!window.caches || !S.bankLoaded || !S.qList.length || OFF.bankErr) return;
+  if (OFF.busy) { OFF.again = true; return; }
+  OFF.busy = true; OFF.lastRun = Date.now();
+  var info = { at: Date.now(), used: 0, full: false, paper: [0, 0], shown: [0, 0], missing: 0 };
+  try {
+    var online = navigator.onLine !== false;
+    if (online) { try { await offlineData(); } catch (e) {} }
+    var p = activeProfile(), canCt = !p.local && savedKeys().length && canDecrypt();
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var media = await caches.open(OFF.MEDIA), ctc = await caches.open(CT.CACHE);
+    var oldSizes = LS.get(OFF.SIZES, {}) || {}, sizes = {}, kept = {}, ctPlanned = true;
+    var budget = OFF.CAP - OFF.RESERVE, used = 0, full = false;
+    var order = offlineOrder();
+    // CT slices are planned only when a CT question is in a paper in progress (that needs opening the atlas).
+    // Otherwise the saved slices are left as they are and counted as they stand.
+    var ctInPaper = order.some(function (o) { return o.group === 'paper' && S.qs.get(o.id).ct; });
+    if (!ctInPaper) {
+      ctPlanned = false;
+      Object.keys(oldSizes).forEach(function (k) { if (/__ct\//.test(k)) { used += oldSizes[k]; sizes[k] = oldSizes[k]; } });
+    }
+    for (var i = 0; i < order.length; i++) {
+      var q = S.qs.get(order[i].id), units = qImageFiles(q).map(function (f) { return { key: offUrl('bank/img/' + f), rel: 'bank/img/' + f }; });
+      if (q.ct && !ctInPaper) { /* see above */ }
+      else if (q.ct) {
+        if (!canCt) ctPlanned = false;
+        else { try { units = units.concat(await ctOfflineUnits(q, p)); } catch (e) { ctPlanned = false; } }
+      }
+      if (!units.length) continue;
+      var ok = true;
+      for (var j = 0; j < units.length; j++) {
+        var u = units[j]; if (kept[u.key]) continue;
+        var store = u.ct ? ctc : media, hit = await store.match(u.key), size = oldSizes[u.key];
+        if (hit && !(size >= 0)) { try { size = (await hit.blob()).size; } catch (e) { size = 0; } }
+        if (!hit) {
+          // CT slices are only downloaded for a paper in progress; for earlier questions, what's saved is kept.
+          if (!online || full || (u.ct && (saveData || order[i].group !== 'paper'))) { ok = false; continue; }
+          try {
+            if (u.ct) size = (await ctFetch(u.path, { ver: u.ver, type: u.type })).size;
+            else {
+              var r = await fetch(u.rel, { cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status);
+              var blob = await r.blob(); size = blob.size;
+              await media.put(u.key, new Response(blob, { headers: { 'Content-Type': r.headers.get('Content-Type') || blob.type || 'application/octet-stream' } }));
+            }
+          } catch (e) {
+            ok = false; if (e && e.kind && e.kind !== 'noimg') online = false; // offline, or the token can't reach the repository
+            else if (e instanceof TypeError) online = false;
+            continue;
+          }
+        }
+        if (used + size > budget) { full = true; ok = false; continue; }
+        used += size; kept[u.key] = true; sizes[u.key] = size;
+      }
+      var g = info[order[i].group]; g[1]++; if (ok) g[0]++; else info.missing++;
+    }
+    // Remove what's outside the plan. Something the app is showing right now is left alone.
+    var protect = {};
+    if (S.log.current) S.log.current.items.forEach(function (it) { var qq = S.qs.get(it.q); if (qq) qImageFiles(qq).forEach(function (f) { protect[offUrl('bank/img/' + f)] = 1; }); });
+    var mk = OFF.partial ? [] : await media.keys(); // a bank that didn't load this time: keep its pictures
+    for (var m = 0; m < mk.length; m++) if (!kept[mk[m].url] && !protect[mk[m].url]) await media.delete(mk[m]);
+    var kids = savedKeys().map(keyKid);
+    var privOk = privateBanks().every(function (e) { return PRIV.opened[e.id] || !(e.kids || []).some(function (k) { return kids.indexOf(k) !== -1; }); });
+    if (canCt && privOk && ctPlanned && !Object.keys(CT.inflight).length) {
+      var ck = await ctc.keys();
+      for (var c = 0; c < ck.length; c++) if (!kept[ck[c].url]) await ctc.delete(ck[c]);
+    } else Object.keys(oldSizes).forEach(function (k) { if (!(k in sizes) && /__ct\//.test(k)) sizes[k] = oldSizes[k]; });
+    LS.set(OFF.SIZES, sizes);
+    info.used = used; info.full = full;
+    LS.set(OFF.INFO, info);
+  } catch (e) { /* storage refused or the page is closing: try again next time */ }
+  finally {
+    OFF.busy = false;
+    if (S.view.name === 'prefs') { var el = document.getElementById('offlineLine'); if (el) el.innerHTML = offlineSummary(); }
+    if (OFF.again) { OFF.again = false; offlineSoon(4000); }
+  }
+}
+function fmtMB(bytes) { var mb = bytes / 1048576; return (mb < 10 ? Math.round(mb * 10) / 10 : Math.round(mb)) + ' MB'; }
+function offlineSummary() {
+  if (!offSupported()) return 'This browser can’t keep Bubblesheet for offline use.';
+  if (OFF.swErr) return 'Offline use couldn’t start in this browser (' + esc(OFF.swErr) + ').';
+  var info = LS.get(OFF.INFO, null), ready = !!navigator.serviceWorker.controller;
+  if (OFF.busy) return 'Saving for offline use…';
+  if (!ready || !info) return 'Getting ready. Keep the app open for a minute while you’re online.';
+  var bits = [];
+  if (info.paper[1]) bits.push('Paper in progress: pictures saved for ' + info.paper[0] + ' of ' + info.paper[1] + (info.paper[1] === 1 ? ' question' : ' questions') + ' that have them.');
+  if (info.shown[1]) bits.push('Questions seen before: pictures saved for ' + info.shown[0] + ' of ' + info.shown[1] + '.');
+  return 'Ready offline. The app and every question’s text are saved on this device. ' + esc(bits.join(' ')) + (bits.length ? ' ' : '') +
+    'Pictures take ' + fmtMB(info.used) + ' of the ' + fmtMB(OFF.CAP - OFF.RESERVE) + ' allowed' + (info.full ? ' (full, so the oldest are left out)' : '') + '. Checked ' + fmtDateTime(new Date(info.at).toISOString()) + '.';
+}
+function offlineCard() {
+  if (!offSupported()) return '';
+  var kind = deviceKind();
+  return '<div class="card stack" id="offlineCard"><h2>Offline use</h2>' +
+    '<p class="small" id="offlineLine">' + offlineSummary() + '</p>' +
+    '<p class="tiny muted">Without a connection you can finish a paper in progress, start new papers and review earlier ones. Answers are saved on this device and upload when you’re back online. Share codes and syncing need a connection.</p>' +
+    (kind === 'ios' && !isStandalone() ? '<p class="tiny muted">On iPhone and iPad, Safari may clear a site’s saved copy after a week or so without a visit. The app icon keeps its own copy, so open the icon once while online.</p>' : '') +
+    (OFF.persisted === true ? '<p class="tiny muted">This device has agreed to keep the saved copy.</p>' : OFF.persisted === false && !isStandalone() ? '<p class="tiny muted">The browser may clear the saved copy if storage runs low. The app icon makes that less likely.</p>' : '') +
+    '<div class="row"><button class="btn btn-sm" data-act="offline-now"' + (navigator.onLine === false ? ' disabled' : '') + '>Update offline copy now</button></div></div>';
+}
+// A picture that isn't saved and can't load: say so instead of showing a broken image.
+app.addEventListener('error', function (e) {
+  var t = e.target; if (!t || t.tagName !== 'IMG' || !t.closest('.qimg')) return;
+  var s = document.createElement('span'); s.className = 'qimg-missing';
+  s.textContent = navigator.onLine === false ? 'This picture isn’t saved on this device. It will show when you’re back online.' : 'This picture couldn’t load. Check your connection and try again.';
+  var b = t.closest('.qimg-open'); if (b) b.disabled = true;
+  t.replaceWith(s);
+}, true);
+
 /* =========================================================== TIMER */
 var tickCount = 0;
 setInterval(function () {
@@ -2644,7 +2852,7 @@ setInterval(function () {
 
 /* =========================================================== BOOT */
 window.addEventListener('hashchange', function () { S.ui.hold = null; route(); render(true); });
-window.addEventListener('online', function () { if (isRemote()) syncNow(); });
+window.addEventListener('online', function () { if (isRemote()) syncNow(); offlineSoon(3000); });
 window.addEventListener('resize', function () { placeTip(); ctRedrawAll(); });
 window.addEventListener('pageshow', function (e) { if (e.persisted) onReturn(); });
 document.addEventListener('fullscreenchange', function () { setTimeout(placeTip, 60); });
@@ -2661,8 +2869,10 @@ if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEve
   if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.documentElement.classList.add('touch');
   applyTheme(); applyText(); loadProfiles(); loadLog(); route();
   render(true);
+  registerOffline();
   await loadBank();
   computeStats(); route(); render(true);
   if (isRemote()) { syncNow(); syncRefs(); }
+  offlineSoon(6000);
 })();
 })();

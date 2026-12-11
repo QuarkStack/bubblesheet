@@ -27,6 +27,7 @@ Timed practice papers in two formats: single best answer (SBA) and clinical deci
 |---|---|
 | `bank/*.json` | Question banks. This is the only place new content goes. |
 | `index.html`, `assets/` | The app: plain HTML, CSS and JavaScript, with no build tools or libraries. |
+| `sw.js` | The service worker that lets the app work offline. `scripts/build.mjs` fills in the list of app files when it builds the site. |
 | `scripts/build.mjs` | Checks every bank and assembles the site into `_site/`. |
 | `.github/workflows/publish.yml` | Runs the check on every push, and publishes only if it passes. |
 | `docs/QUESTION-SCHEMA.md` | Question format and item-writing rules. |
@@ -62,6 +63,7 @@ Timed practice papers in two formats: single best answer (SBA) and clinical deci
 - **Specific questions:** in **Build a paper**, switch on **Specific questions** and paste a list of question IDs to sit exactly those, in that order.
 - **Private references:** citations that can't be public, such as course slides or page numbers, live in the private answers repository (`refs/<bank-id>.json`). Signed-in profiles see them after answering, under "Your reference".
 - **Staying up to date:** an app opened from the Home Screen reloads itself when it returns to the screen after more than 72 hours, or when a new version or new questions are found after 30 minutes away. It waits until you're not in the middle of a paper.
+- **Offline use:** the app, every bank's question text and the fonts are saved on each device that opens it. Pictures are saved for the paper in progress first (CT slices too), then for questions seen before, newest first, up to about 75 MB; older ones are removed beyond that. Without a connection you can finish or start papers and review earlier ones; answers stay on the device and upload when it reconnects. **Settings**, then **Offline use** shows what's saved. On iPhone and iPad, open the Home Screen icon once while online, because it keeps its own copy. Private banks are saved only as the encrypted files.
 - **Dashboard:** coverage, average score, accuracy by topic, recent papers, notes and flags.
 - **Display:**
   - Follows the device's day or night setting, or set it manually.

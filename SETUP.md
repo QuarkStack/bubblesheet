@@ -129,6 +129,8 @@ Answers, notes, flags and underlines save to that person's profile automatically
 
 Offline answers are kept on the device and upload when it reconnects.
 
+**Offline use:** open the app once while online on each device (on iPhone and iPad, from the Home Screen icon), and keep it open for a minute. It then opens and works without a connection: the paper in progress, new papers, and earlier questions with their pictures. **Settings**, then **Offline use** shows what's saved. A Home Screen icon is the most reliable way, because browsers may clear a website's saved copy after a while without visits.
+
 ## Step 7. Adding questions later
 
 Ask Claude in a conversation that can reach GitHub, such as the Claude Code session this was built in, or a new one in the same Project. For example:
