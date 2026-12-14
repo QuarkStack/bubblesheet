@@ -1,0 +1,791 @@
+{
+  "schema": 1,
+  "bank": {
+    "id": "resp-failure-02",
+    "title": "Respiratory Failure: Acute and Chronic, set 2 (AT level)",
+    "description": "RACP Advanced Training level practice on acute and chronic respiratory failure, harder than set 1: 10 SBA and 4 CDP items, about 30 minutes. Covers mechanisms of hypoxaemia, CO2 load and weaning, drug-related lung injury, ARDS in obesity, ECMO selection, NIV waveforms, leak and upper airway obstruction, oxygen eligibility, neuromuscular respiratory failure, extubation strategy and withdrawal of NIV.",
+    "created": "2026-12-14",
+    "reviewBy": "2027-12-14",
+    "sources": [
+      "AANEM: Diagnostic Criteria for Late-Onset (Childhood and Adult) Pompe Disease (Muscle & Nerve, 2009)",
+      "AASM Best Practices for Titration of Noninvasive Positive Pressure Ventilation in Chronic Alveolar Hypoventilation Syndromes (2010)",
+      "ASCO Guideline: Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy (2021)",
+      "ASPEN/SCCM Guidelines for Nutrition Support Therapy in the Adult Critically Ill Patient (2016)",
+      "Association for Palliative Medicine of Great Britain and Ireland: Withdrawal of Assisted Ventilation at the Request of a Patient with MND (2015)",
+      "BTS/ICS Guideline for the Ventilatory Management of Acute Hypercapnic Respiratory Failure in Adults (2016)",
+      "De Jong A et al. How to ventilate obese patients in the ICU (Intensive Care Medicine, 2020)",
+      "EAN/PNS Guideline on Diagnosis and Treatment of Guillain–Barré Syndrome (2023)",
+      "ERS Clinical Practice Guidelines: High-Flow Nasal Cannula in Acute Respiratory Failure (2022)",
+      "ERS/ATS Clinical Practice Guidelines: Noninvasive Ventilation for Acute Respiratory Failure (2017)",
+      "ESICM Guidelines on Acute Respiratory Distress Syndrome (2023)",
+      "ESMO Clinical Practice Guideline: Management of Toxicities from Immunotherapy (2022)",
+      "ESPEN Guideline on Clinical Nutrition in the Intensive Care Unit (2019, updated 2023)",
+      "European LeukemiaNet: Management of Acute Promyelocytic Leukemia (Blood, 2019)",
+      "Medical Treatment Planning and Decisions Act 2016 (Vic)",
+      "Plantier L et al. Physiology of the lung in idiopathic pulmonary fibrosis (European Respiratory Review, 2018)",
+      "Schmidt M et al. Predicting survival after ECMO for severe acute respiratory failure: the RESP score (American Journal of Respiratory and Critical Care Medicine, 2014)",
+      "TSANZ Clinical Practice Guideline on Adult Domiciliary Oxygen Therapy (2016)",
+      "TSANZ Position Statement on Acute Oxygen Use in Adults (2022)"
+    ]
+  },
+  "questions": [
+    {
+      "id": "rf02-s01",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Mechanisms of hypoxaemia in pulmonary fibrosis",
+      "source": "Plantier L et al. Physiology of the lung in idiopathic pulmonary fibrosis (European Respiratory Review, 2018)",
+      "stem": [
+        "Kenji Watanabe, 71, a retired civil engineer, has idiopathic pulmonary fibrosis diagnosed 3 years ago and takes nintedanib 150 mg twice daily. He is seen in the respiratory clinic before referral to pulmonary rehabilitation and is breathless after one flight of stairs.",
+        "Forced vital capacity is 58% predicted and diffusing capacity for carbon monoxide (DLCO) is 34% predicted. Echocardiography shows normal biventricular function, an estimated pulmonary artery systolic pressure of 32 mmHg and no shunt on agitated saline contrast. On a 6-minute walk test his SpO2 falls from 93% to 81%."
+      ],
+      "tables": [
+        {
+          "caption": "Arterial blood gases, seated at rest",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["pH (room air)", "7.44", "7.35–7.45"],
+            ["PaCO2 (room air)", "34 mmHg", "35–45"],
+            ["PaO2 (room air)", "61 mmHg", "80–100"],
+            ["Alveolar–arterial O2 gradient (room air)", "46 mmHg", "< 22 at his age"],
+            ["PaO2 after 20 minutes on 100% oxygen", "590 mmHg", "> 500"]
+          ]
+        }
+      ],
+      "lead": "Which mechanism accounts for MOST of his resting hypoxaemia?",
+      "options": [
+        {
+          "text": "Diffusion limitation across a thickened alveolar–capillary membrane",
+          "why": "Common trap: a low DLCO and exertional desaturation tempt this answer. At rest, red cells still spend long enough in the capillary to equilibrate across the thickened membrane, and inert gas studies in IPF attribute only about a fifth of the resting alveolar–arterial gradient to diffusion limitation. It matters much more on exercise, when faster blood flow shortens capillary transit time, which is why he desaturates on walking."
+        },
+        {
+          "text": "Increased alveolar dead space from capillary loss",
+          "why": "Dead space units (high ventilation–perfusion ratio) waste ventilation and add to the work of clearing CO2, but they add almost nothing to the oxygen deficit. Hypoxaemia comes from units with a low ventilation–perfusion ratio, and his PaCO2 is low."
+        },
+        {
+          "text": "Intrapulmonary shunt through collapsed or consolidated alveoli",
+          "why": "Shunt is small in IPF. A PaO2 of 590 mmHg on 100% oxygen means a shunt fraction of only a few per cent. With a large shunt the PaO2 would stay far lower, because shunted blood never meets the added oxygen."
+        },
+        {
+          "text": "Low mixed venous oxygen content from a limited cardiac output",
+          "why": "A low mixed venous oxygen content only deepens hypoxaemia when blood passes through shunt or low ventilation–perfusion units, and his cardiac function and pulmonary pressure are close to normal at rest."
+        },
+        {
+          "text": "Ventilation–perfusion mismatch from uneven stiffness of lung units",
+          "correct": true,
+          "why": "Fibrosis is patchy, so neighbouring units differ greatly in stiffness and fill unevenly, and ventilation is poorly matched to perfusion. Low ventilation–perfusion units account for most of the resting gradient in IPF (about 80% in inert gas studies). Like diffusion limitation, and unlike true shunt, this corrects with 100% oxygen."
+        }
+      ],
+      "keyPoint": "In IPF, ventilation–perfusion mismatch causes most resting hypoxaemia. Diffusion limitation adds mainly on exercise, when capillary transit time shortens, and true shunt is small."
+    },
+    {
+      "id": "rf02-s02",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Overfeeding and CO2 load in weaning",
+      "source": "ASPEN/SCCM Guidelines for Nutrition Support Therapy in the Adult Critically Ill Patient (2016) and ESPEN Guideline on Clinical Nutrition in the Intensive Care Unit (2019, updated 2023)",
+      "stem": [
+        "Darren Ellis, 58, a plumber, is on day 11 of invasive ventilation in the intensive care unit after a laparotomy for faecal peritonitis. His sepsis has resolved, sedation was stopped 2 days ago, and he is awake and cooperative. Because of a prolonged ileus he receives parenteral nutrition providing 3,400 kcal/day, about 60% of it as glucose, with an insulin infusion. He weighs 82 kg.",
+        "He has failed two spontaneous breathing trials on pressure support 5 cmH2O and PEEP 5 cmH2O. Each time, after about 40 minutes, his respiratory rate rose above 35/min and his PaCO2 rose from 44 to 58 mmHg. His chest radiograph is clear, his fluid balance is even and his cough is strong. Serum phosphate, magnesium and potassium are normal."
+      ],
+      "tables": [
+        {
+          "caption": "Measurements at rest",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["Maximal inspiratory pressure", "−48 cmH2O", "more negative than −30"],
+            ["Measured energy expenditure (indirect calorimetry)", "1,900 kcal/day", "about 2,050 (25 kcal/kg estimate)"],
+            ["Respiratory quotient", "1.12", "0.7–1.0"],
+            ["CO2 production (VCO2)", "330 mL/min", "about 200–250"]
+          ]
+        }
+      ],
+      "lead": "Which change is MOST likely to help him wean from the ventilator?",
+      "options": [
+        {
+          "text": "Change to a high-lipid, low-glucose parenteral regimen at the same energy",
+          "why": "Common trap: fat yields less CO2 per kcal than glucose (RQ 0.7 against 1.0), but total energy matters more than the mix. ASPEN/SCCM (2016) advises against high-fat, low-carbohydrate formulas to manipulate CO2 production, and at 3,400 kcal/day he would still be heavily overfed."
+        },
+        {
+          "text": "Increase pressure support to 10 cmH2O for the next breathing trial",
+          "why": "A trial on low support tests whether he can breathe unassisted. More support during the trial hides the excess CO2 load instead of removing it, and he would fail again after extubation."
+        },
+        {
+          "text": "Intravenous acetazolamide 500 mg twice daily",
+          "why": "Acetazolamide lowers bicarbonate and stimulates breathing, but it doesn't reduce CO2 production, and in ventilated COPD patients with metabolic alkalosis it did not shorten ventilation (DIABOLO)."
+        },
+        {
+          "text": "Percutaneous tracheostomy to reduce dead space",
+          "why": "Not needed: a tracheostomy removes only a little dead space and won't offset the extra CO2 he is producing. His failed trials have a reversible cause, so a tracheostomy now would be premature."
+        },
+        {
+          "text": "Reduce parenteral energy to match the measured expenditure",
+          "correct": true,
+          "why": "He receives about 180% of his measured energy expenditure, and an RQ above 1.0 shows net fat synthesis from excess glucose, which releases extra CO2. A VCO2 of 330 mL/min needs a much higher minute ventilation to hold his PaCO2 steady. Cutting energy to his measured expenditure lowers CO2 production and the ventilation he must sustain."
+        }
+      ],
+      "keyPoint": "Overfeeding, especially with glucose, drives fat synthesis (RQ above 1.0) and raises CO2 production, which can stop a patient weaning. Match energy to measured expenditure rather than changing the fat to glucose ratio."
+    },
+    {
+      "id": "rf02-s03",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Haematology"],
+      "subtopic": "Differentiation syndrome in acute promyelocytic leukaemia",
+      "source": "European LeukemiaNet: Management of Acute Promyelocytic Leukemia (Blood, 2019)",
+      "stem": [
+        "Sophie Lambert, 39, a paramedic, was diagnosed with acute promyelocytic leukaemia 9 days ago (presenting white cell count 2.1 × 10⁹/L). She started all-trans retinoic acid (ATRA) 45 mg/m² daily and arsenic trioxide 0.15 mg/kg daily. Thirty hours ago she developed a fever and was started on intravenous piperacillin–tazobactam, and blood cultures remain negative.",
+        "Over 2 days she has become increasingly breathless and has gained 4.5 kg. Temperature is 38.6 °C, blood pressure 118/72 mmHg, heart rate 108/min, respiratory rate 28/min and SpO2 91% on 4 L/min nasal oxygen. CT chest shows bilateral ground-glass opacities with patchy nodular consolidation and small bilateral pleural effusions. QTc is 450 ms."
+      ],
+      "tables": [
+        {
+          "caption": "Blood tests today",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["White cell count", "8.6 × 10⁹/L", "4.0–11.0"],
+            ["Neutrophils", "5.1 × 10⁹/L", "2.0–7.5"],
+            ["Platelets (after transfusion)", "36 × 10⁹/L", "150–400"],
+            ["Fibrinogen", "2.0 g/L", "2.0–4.0"],
+            ["Creatinine", "72 µmol/L", "45–90"],
+            ["Potassium", "4.2 mmol/L", "3.5–5.2"],
+            ["Magnesium", "0.95 mmol/L", "0.70–1.10"]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate next step?",
+      "options": [
+        {
+          "text": "Change to meropenem and add vancomycin",
+          "why": "Infection still needs covering, but she isn't neutropenic, she is haemodynamically stable and 30 hours of piperacillin–tazobactam is too soon to call failure. Broadening antibiotics alone leaves the likely cause untreated."
+        },
+        {
+          "text": "Dexamethasone 10 mg intravenously twice daily",
+          "correct": true,
+          "why": "Breathlessness, fever, weight gain, pulmonary infiltrates and effusions in the first weeks of ATRA and arsenic trioxide, with a rising white cell count, are differentiation syndrome until proven otherwise. European LeukemiaNet advises dexamethasone 10 mg IV twice daily at the first suspicion, without waiting to exclude infection, continued until the syndrome resolves."
+        },
+        {
+          "text": "Leukapheresis to lower the white cell count",
+          "why": "Unsafe: leukapheresis in APL can provoke fatal bleeding through the coagulopathy and should be avoided. The rise in white cells here comes from maturing leukaemic cells and settles with treatment of the syndrome."
+        },
+        {
+          "text": "Liposomal amphotericin B 3 mg/kg intravenously daily",
+          "why": "Common trap: nodular infiltrates in a febrile leukaemia patient on antibiotics suggest mould, but invasive aspergillosis follows prolonged, profound neutropenia. On this chemotherapy-free regimen her neutrophil count is normal."
+        },
+        {
+          "text": "Withhold ATRA and arsenic trioxide until the infiltrates resolve",
+          "why": "Common trap: her syndrome is moderate (breathlessness, fever and infiltrates with effusions, but weight gain under 5 kg, no hypotension and normal kidney function). ATRA and arsenic are interrupted only for severe syndrome (by the usual grading, 4 or more of these 6 signs). Otherwise both continue alongside dexamethasone."
+        }
+      ],
+      "keyPoint": "Suspect differentiation syndrome in anyone on ATRA or arsenic trioxide who develops breathlessness, fever, weight gain or infiltrates, and start dexamethasone 10 mg IV twice daily at once. Pause ATRA or arsenic only for severe syndrome, and avoid leukapheresis in APL."
+    },
+    {
+      "id": "rf02-s04",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "ARDS ventilation in severe obesity",
+      "source": "De Jong A et al. How to ventilate obese patients in the ICU (Intensive Care Medicine, 2020) and ESICM Guidelines on Acute Respiratory Distress Syndrome (2023)",
+      "stem": [
+        "Marcus O'Neill, 44, a bus driver, is ventilated in the intensive care unit for ARDS caused by influenza A pneumonia. He is 175 cm tall and weighs 158 kg (BMI 52 kg/m², predicted body weight 71 kg). He is deeply sedated with no spontaneous breathing efforts, and noradrenaline 0.05 microgram/kg/min keeps his mean arterial pressure at 72 mmHg.",
+        "Ventilation is volume control with a tidal volume of 420 mL (6 mL/kg predicted body weight), respiratory rate 30/min, PEEP 10 cmH2O and FiO2 0.6. There is no intrinsic PEEP. An oesophageal balloon catheter has been placed and its position confirmed with an occlusion test."
+      ],
+      "tables": [
+        {
+          "caption": "Respiratory mechanics (end-inspiratory and end-expiratory holds)",
+          "head": ["Measurement", "Value"],
+          "rows": [
+            ["Plateau airway pressure", "34 cmH2O"],
+            ["Total PEEP", "10 cmH2O"],
+            ["Oesophageal pressure, end-inspiration", "28 cmH2O"],
+            ["Oesophageal pressure, end-expiration", "18 cmH2O"]
+          ]
+        },
+        {
+          "caption": "Arterial blood gas on FiO2 0.6",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["pH", "7.27", "7.35–7.45"],
+            ["PaCO2", "56 mmHg", "35–45"],
+            ["PaO2", "98 mmHg", "80–100 (room air)"]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate next step?",
+      "options": [
+        {
+          "text": "Commence a cisatracurium infusion for 48 hours",
+          "why": "Not needed: he is deeply sedated with no spontaneous efforts or dyssynchrony. Paralysis doesn't lower the elastance of an obese chest wall, which comes from its mass, not muscle tone."
+        },
+        {
+          "text": "Increase PEEP to about 18 cmH2O",
+          "correct": true,
+          "why": "End-expiratory oesophageal pressure (18 cmH2O) is higher than PEEP, so end-expiratory transpulmonary pressure is about −8 cmH2O and dependent lung collapses with every breath. Most of the high plateau is spent on a heavy chest wall: end-inspiratory transpulmonary pressure is only about 6 cmH2O (34 minus 28). Raising PEEP toward the oesophageal pressure keeps the lung open and usually improves compliance and oxygenation. Obese patients often need PEEP of 15 to 20 cmH2O."
+        },
+        {
+          "text": "Reduce tidal volume to 4 mL/kg predicted body weight",
+          "why": "Common trap: the 30 cmH2O plateau limit applied without allowing for the chest wall. His lung isn't overdistended, and a smaller tidal volume would add atelectasis and hypercapnia while leaving the end-expiratory collapse untouched."
+        },
+        {
+          "text": "Refer for venovenous ECMO",
+          "why": "Not needed yet: his ventilation hasn't been optimised, and he doesn't meet EOLIA-type criteria (PaO2/FiO2 below 50 mmHg for 3 hours or below 80 mmHg for 6 hours, or pH below 7.25 with PaCO2 of 60 mmHg or more for 6 hours)."
+        },
+        {
+          "text": "Start extracorporeal CO2 removal to allow tidal volumes of 4 mL/kg",
+          "why": "Extracorporeal CO2 removal to allow ultra-low tidal volumes didn't reduce mortality in the REST trial, and ESICM (2023) advises against it outside trials. It treats lung stress he doesn't have."
+        }
+      ],
+      "keyPoint": "In obesity, a high plateau pressure may reflect a stiff chest wall rather than lung overdistension. Oesophageal pressure separates the two: a negative end-expiratory transpulmonary pressure calls for more PEEP, not a smaller tidal volume."
+    },
+    {
+      "id": "rf02-s05",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Selecting patients for venovenous ECMO",
+      "source": "Schmidt M et al. Predicting survival after ECMO for severe acute respiratory failure: the RESP score (American Journal of Respiratory and Critical Care Medicine, 2014)",
+      "stem": [
+        "You are the respiratory registrar supporting the ECMO retrieval consultant at a Melbourne referral centre. One ECMO circuit and team are available tonight, and five ventilated patients at other hospitals have been referred for venovenous ECMO.",
+        "Each has life-threatening hypoxaemia or hypercapnia despite optimised conventional ventilation, and none has a contraindication to anticoagulation."
+      ],
+      "lead": "Which patient is MOST likely to survive to hospital discharge if venovenous ECMO is started?",
+      "options": [
+        {
+          "text": "A 23-year-old with near-fatal asthma, ventilated for 20 hours, with PaCO2 108 mmHg and pH 6.94",
+          "correct": true,
+          "why": "Asthma has the best survival of any venovenous ECMO indication (about 80 to 90%), and this patient has been ventilated for less than 48 hours. Extreme hypercapnia and acidaemia look alarming but come from reversible bronchospasm. RESP score about +13 (risk class I, predicted survival about 92%)."
+        },
+        {
+          "text": "A 34-year-old with influenza A pneumonia, ventilated for 9 days and receiving inhaled nitric oxide",
+          "why": "Common trap: viral pneumonia in a young adult is the classic ECMO indication, but more than 7 days of ventilation before ECMO loses much of the benefit, and the need for inhaled nitric oxide also predicts death. RESP score about +2 (class III, predicted survival about 57%)."
+        },
+        {
+          "text": "A 48-year-old with aspiration pneumonitis, ventilated for 1 day after an out-of-hospital cardiac arrest, with seizures since",
+          "why": "Aspiration pneumonitis does well on ECMO, but central nervous system dysfunction and cardiac arrest before ECMO are among the strongest predictors of death. RESP score about −1 (class III)."
+        },
+        {
+          "text": "A 57-year-old with Pneumocystis pneumonia while receiving rituximab for lymphoma, ventilated for 1 day",
+          "why": "Immunocompromise, especially from haematological malignancy, is one of the worst predictors of survival on ECMO, and age over 50 adds to it. RESP score about 0 (class III)."
+        },
+        {
+          "text": "A 61-year-old with Legionella pneumonia, ventilated for 3 days and receiving a sodium bicarbonate infusion",
+          "why": "Age 60 or over and a bicarbonate infusion before ECMO both predict death. RESP score about −1 (class III)."
+        }
+      ],
+      "keyPoint": "Survival on venovenous ECMO is best in reversible single-organ disease such as asthma, and worst with older age, immunocompromise, more than 7 days of ventilation before ECMO, CNS injury, cardiac arrest and non-pulmonary infection (RESP score)."
+    },
+    {
+      "id": "rf02-s06",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Patient–ventilator asynchrony on acute NIV",
+      "source": "BTS/ICS Guideline for the Ventilatory Management of Acute Hypercapnic Respiratory Failure in Adults (2016)",
+      "stem": [
+        "Peter Novak, 72, a retired fitter with severe COPD (FEV1 27% predicted), was admitted to the respiratory high-care unit 3 hours ago with an exacerbation and acute hypercapnic respiratory failure (initial pH 7.26, PaCO2 76 mmHg). He has received nebulised bronchodilators, prednisolone and antibiotics, and bilevel NIV was started through a well-fitting oronasal mask.",
+        "Current settings are spontaneous/timed mode, IPAP 20 cmH2O, EPAP 5 cmH2O, backup rate 12/min and maximum inspiratory time 2.0 s, with 2 L/min of oxygen entrained. He is alert but restless and says the machine is \"fighting\" him. Exhaled tidal volume is 560 mL, unintentional leak is low and SpO2 is 90%. A repeat arterial blood gas shows pH 7.29 and PaCO2 70 mmHg. His ventilator waveforms are shown."
+      ],
+      "images": [
+        {
+          "file": "rf02-s06-1.svg",
+          "alt": "Ventilator pressure–time and flow–time waveforms over 16 seconds during bilevel ventilation, with four delivered breaths",
+          "credit": "Diagram drawn for Bubblesheet from defined values",
+          "licence": "Original",
+          "caption": "Delayed cycling: each breath runs to the 2.0 s maximum inspiratory time, with an end-inspiratory pressure spike, expiratory flow that doesn't return to zero, and ineffective efforts during expiration"
+        }
+      ],
+      "lead": "What is the MOST appropriate change to his NIV settings?",
+      "options": [
+        {
+          "text": "Change to CPAP 8 cmH2O",
+          "why": "CPAP adds no pressure during inspiration, so it can't unload his breathing or lower his PaCO2 in an acute hypercapnic acidosis."
+        },
+        {
+          "text": "Change to volume-assured pressure support with a target of 8 mL/kg",
+          "why": "Volume-assured modes aren't recommended over standard bilevel settings in acute NIV, and his tidal volume is already large. The long inspiratory time would remain."
+        },
+        {
+          "text": "Increase entrained oxygen from 2 to 4 L/min",
+          "why": "His SpO2 of 90% is within the 88 to 92% target. More oxygen won't fix the asynchrony, may worsen hypercapnia, and high entrained flows can themselves disturb triggering."
+        },
+        {
+          "text": "Increase IPAP from 20 to 26 cmH2O",
+          "why": "Common trap: persistent hypercapnia prompts more pressure, but his tidal volume is already large. Higher IPAP prolongs inspiratory flow and worsens hyperinflation and ineffective triggering. BTS/ICS lists excessive IPAP or inspiratory time as causes of early expiratory effort."
+        },
+        {
+          "text": "Reduce the maximum inspiratory time from 2.0 to 1.0 s",
+          "correct": true,
+          "why": "The waveforms show delayed cycling. Each breath runs to the 2.0 s limit while inspiratory flow decays slowly, and a pressure spike above IPAP at the end of inspiration shows him actively breathing out against the ventilator. Expiratory flow hasn't returned to zero before the next breath (gas trapping), and small upward deflections in expiratory flow are efforts that fail to trigger. A short inspiratory time, about 1 s in COPD, lengthens expiration, reduces gas trapping and improves synchrony."
+        }
+      ],
+      "keyPoint": "On acute NIV in COPD, a long inspiratory time causes delayed cycling: end-inspiratory pressure spikes, incomplete exhalation and ineffective efforts. Shorten the inspiratory time (about 1 s) rather than adding pressure."
+    },
+    {
+      "id": "rf02-s07",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Troubleshooting home NIV",
+      "source": "AASM Best Practices for Titration of Noninvasive Positive Pressure Ventilation in Chronic Alveolar Hypoventilation Syndromes (2010)",
+      "stem": [
+        "Helen Burke, 63, a retired school librarian, has severe thoracic kyphoscoliosis and chronic hypercapnic respiratory failure. Four months ago she started home bilevel NIV through a nasal mask: spontaneous/timed mode, IPAP 18 cmH2O, EPAP 6 cmH2O, backup rate 14/min. She uses it for about 7.5 hours every night.",
+        "Her awake PaCO2 has fallen from 58 to 52 mmHg, but she still wakes most mornings with a headache and feels unrefreshed. When reviewed awake and lying supine, the mask fits well without leak. An overnight study on her usual settings records ventilator data, oximetry and transcutaneous CO2."
+      ],
+      "images": [
+        {
+          "file": "rf02-s07-1.svg",
+          "alt": "Overnight traces from 22:30 to 06:30 of unintentional leak, oxygen saturation and transcutaneous carbon dioxide on her usual settings",
+          "credit": "Diagram drawn for Bubblesheet from defined values",
+          "licence": "Original",
+          "caption": "Three episodes of mouth leak through a nasal mask, each with desaturation and a rise in transcutaneous CO2"
+        }
+      ],
+      "lead": "What is the MOST appropriate next step?",
+      "options": [
+        {
+          "text": "Add oxygen at 1 L/min into the circuit",
+          "why": "Common trap: added oxygen corrects the oximetry while hypoventilation continues, and her CO2 would still rise. Oxygen is added only after leak and ventilator settings have been optimised and desaturation persists."
+        },
+        {
+          "text": "Change to an oronasal mask",
+          "correct": true,
+          "why": "Each of the three episodes starts with a jump in unintentional leak, and SpO2 falls and transcutaneous CO2 rises with it, then all three recover together. With a nasal mask that fits well while she is awake, leak during sleep is usually through the mouth, often in REM sleep when jaw muscle tone falls. An oronasal mask (or a chin strap) stops the leak and restores delivered ventilation."
+        },
+        {
+          "text": "Increase EPAP from 6 to 9 cmH2O",
+          "why": "EPAP treats upper airway obstruction, which shows as reduced flow without a rise in leak. Higher pressure here would increase the leak."
+        },
+        {
+          "text": "Increase IPAP from 18 to 22 cmH2O",
+          "why": "Common trap: the episodes look like REM hypoventilation, but the leak trace shows the ventilation escaping through her mouth. Higher IPAP increases mouth leak and arousals rather than fixing them."
+        },
+        {
+          "text": "Increase the backup rate from 14 to 18/min",
+          "why": "A higher backup rate helps central hypoventilation, but breaths delivered during a large leak still escape through the mouth."
+        }
+      ],
+      "keyPoint": "On home NIV, desaturation and a CO2 rise that track a rise in unintentional leak point to mouth leak with a nasal interface. Fix the interface (oronasal mask or chin strap) before raising pressures or adding oxygen."
+    },
+    {
+      "id": "rf02-s08",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Eligibility for long-term oxygen therapy",
+      "source": "TSANZ Clinical Practice Guideline on Adult Domiciliary Oxygen Therapy (2016)",
+      "stem": [
+        "You review five patients in a Melbourne respiratory clinic to decide whether to prescribe long-term continuous oxygen. Each has had an arterial blood gas at rest, seated and breathing room air, and each is on optimal treatment for their lung disease."
+      ],
+      "lead": "For which patient is long-term continuous oxygen MOST clearly indicated?",
+      "options": [
+        {
+          "text": "PaO2 52 mmHg on the day of discharge after a COPD exacerbation",
+          "why": "Correct but premature: hypoxaemia often improves over the weeks after an exacerbation, and many patients sent home on oxygen no longer qualify when retested. Eligibility is judged when stable, with a repeat blood gas about 4 to 8 weeks after discharge."
+        },
+        {
+          "text": "PaO2 54 mmHg with stable COPD, still smoking 5 cigarettes a day",
+          "why": "Common trap: the PaO2 meets the threshold of 55 mmHg or less, but current smoking is a contraindication because of the risk of fire and burns, and the survival benefit was shown in people who weren't smoking."
+        },
+        {
+          "text": "PaO2 57 mmHg with stable COPD and a haematocrit of 0.57",
+          "correct": true,
+          "why": "A PaO2 of 56 to 59 mmHg qualifies when there is evidence of hypoxic end-organ effects: polycythaemia (haematocrit above 0.55), pulmonary hypertension or right heart failure. Oxygen should then be used for at least 15 hours a day, the dose that improved survival in the original trials."
+        },
+        {
+          "text": "PaO2 58 mmHg with stable COPD and SpO2 below 90% for 40% of the night",
+          "why": "Isolated nocturnal desaturation doesn't justify continuous oxygen, and nocturnal oxygen alone didn't improve survival or delay the need for continuous oxygen in a randomised trial (INOX)."
+        },
+        {
+          "text": "PaO2 63 mmHg with stable IPF, falling to SpO2 82% on a 6-minute walk",
+          "why": "Exertional desaturation may justify a trial of ambulatory oxygen if it shows benefit, but a resting PaO2 above 59 mmHg rules out continuous therapy in any chronic lung disease."
+        }
+      ],
+      "keyPoint": "Long-term continuous oxygen needs a stable non-smoker with a resting room-air PaO2 of 55 mmHg or less, or 56 to 59 mmHg with polycythaemia, pulmonary hypertension or right heart failure. Nocturnal or exertional desaturation alone doesn't qualify."
+    },
+    {
+      "id": "rf02-s09",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Neurology"],
+      "subtopic": "Neuromuscular causes of chronic hypercapnia",
+      "source": "AANEM: Diagnostic Criteria for Late-Onset (Childhood and Adult) Pompe Disease (Muscle & Nerve, 2009)",
+      "stem": [
+        "Aisha Rahman, 36, a hospital pharmacist, is referred to the respiratory clinic with 18 months of breathlessness on exertion and when lying flat, and morning headaches. For 3 years she has had increasing difficulty climbing stairs and rising from a low chair, and her weakness doesn't vary through the day. A mildly raised alanine aminotransferase was found 3 years ago and attributed to fatty liver. She takes no regular medicines.",
+        "Examination shows symmetrical weakness of hip flexion and neck flexion (MRC grade 4) with normal reflexes and sensation. There is no ptosis, ophthalmoplegia, facial weakness, rash or clinical myotonia. Her chest radiograph shows elevation of both hemidiaphragms. Electromyography shows myopathic motor units in proximal limb muscles and myotonic discharges confined to the thoracic paraspinal muscles, and nerve conduction studies are normal. Acetylcholine receptor antibodies are negative."
+      ],
+      "tables": [
+        {
+          "caption": "Results",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["Creatine kinase", "610 U/L", "< 170"],
+            ["Alanine aminotransferase", "68 U/L", "< 35"],
+            ["FVC, upright", "61% predicted", "> 80"],
+            ["FVC, supine", "37% predicted", "fall < 10% from upright"],
+            ["Sniff nasal inspiratory pressure (SNIP)", "31 cmH2O", "> 60 (women)"],
+            ["PaCO2 (awake, room air)", "49 mmHg", "35–45"],
+            ["Bicarbonate", "31 mmol/L", "22–26"]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate next investigation?",
+      "options": [
+        {
+          "text": "Acid alpha-glucosidase activity on a dried blood spot",
+          "correct": true,
+          "why": "Limb-girdle and neck flexor weakness with early diaphragm involvement (a 39% fall in FVC when supine, a low SNIP, daytime hypercapnia), a mildly raised CK and aminotransferases, and myotonic discharges limited to the paraspinal muscles fit late-onset Pompe disease. A dried blood spot assay of acid alpha-glucosidase is the recommended first test, confirmed by GAA gene sequencing or a second enzyme assay. The diagnosis matters because enzyme replacement therapy is available."
+        },
+        {
+          "text": "Anti-HMG-CoA reductase antibodies",
+          "why": "Immune-mediated necrotising myopathy usually has a CK in the thousands, and early diaphragm weakness out of proportion to limb weakness is unusual."
+        },
+        {
+          "text": "DMPK CTG repeat analysis",
+          "why": "Common trap: myotonia on EMG suggests myotonic dystrophy, but type 1 causes facial and distal weakness, ptosis and clinical grip or percussion myotonia. Myotonic discharges confined to the paraspinal muscles without clinical myotonia are typical of Pompe disease."
+        },
+        {
+          "text": "Repetitive nerve stimulation with anti-MuSK antibodies",
+          "why": "MuSK myasthenia can cause neck and respiratory weakness, but it doesn't raise the CK or give a myopathic EMG, and her weakness doesn't fluctuate."
+        },
+        {
+          "text": "Vastus lateralis muscle biopsy",
+          "why": "Biopsy is invasive and can be normal or nonspecific in late-onset Pompe disease, because glycogen-filled vacuoles are patchy. The blood spot assay should come first."
+        }
+      ],
+      "keyPoint": "Consider late-onset Pompe disease in limb-girdle weakness with early diaphragm weakness (a large supine fall in FVC), a mildly raised CK and paraspinal myotonic discharges. Test acid alpha-glucosidase activity on a dried blood spot first."
+    },
+    {
+      "id": "rf02-s10",
+      "format": "sba",
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Extubation strategy in hypercapnic COPD",
+      "source": "ERS/ATS Clinical Practice Guidelines: Noninvasive Ventilation for Acute Respiratory Failure (2017) and ERS Clinical Practice Guidelines: High-Flow Nasal Cannula in Acute Respiratory Failure (2022)",
+      "stem": [
+        "Gary Mitchell, 66, a retired truck driver with severe COPD (FEV1 32% predicted) and a usual PaCO2 of about 50 mmHg, was intubated 5 days ago for pneumonia with hypercapnic respiratory failure after a failed trial of NIV. His pneumonia is improving and he no longer needs vasopressors.",
+        "This morning he completed a 60-minute spontaneous breathing trial on pressure support 5 cmH2O and PEEP 5 cmH2O without distress, with a respiratory rate of 24/min and a tidal volume of 420 mL. He is alert and follows commands, has a strong cough and needs suctioning about every 4 hours. His BMI is 33 kg/m², and he has no facial injury or other contraindication to NIV."
+      ],
+      "tables": [
+        {
+          "caption": "Arterial blood gas at the end of the trial (FiO2 0.3)",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["pH", "7.38", "7.35–7.45"],
+            ["PaCO2", "54 mmHg", "35–45"],
+            ["PaO2", "78 mmHg", "80–100 (room air)"],
+            ["Bicarbonate", "31 mmol/L", "22–26"]
+          ]
+        }
+      ],
+      "lead": "What is the MOST appropriate plan for extubation?",
+      "options": [
+        {
+          "text": "Delay extubation until the PaCO2 is below 45 mmHg",
+          "why": "Common trap: his usual PaCO2 is about 50 mmHg with a compensating bicarbonate, so 54 mmHg with a normal pH is close to his baseline. Waiting for a normal PaCO2 prolongs ventilation, and its complications, for a target he will never reach."
+        },
+        {
+          "text": "Extubate directly to NIV, with high-flow oxygen between sessions",
+          "correct": true,
+          "why": "He is at high risk of extubation failure: over 65, chronic hypercapnic lung disease, hypercapnia at the end of the trial and obesity. NIV started straight after extubation reduces reintubation in high-risk patients, especially hypercapnic ones (ERS/ATS 2017), and alternating it with high-flow oxygen did better than high-flow alone in a large trial of high-risk patients (HIGH-WEAN)."
+        },
+        {
+          "text": "Extubate to high-flow nasal oxygen at 50 L/min",
+          "why": "High-flow oxygen beats standard oxygen after extubation in lower-risk patients, but in high-risk and especially hypercapnic patients planned NIV prevents more reintubations. ERS (2022) suggests NIV over high-flow here unless NIV is contraindicated."
+        },
+        {
+          "text": "Extubate to nasal cannula oxygen, starting NIV only if distress develops",
+          "why": "Unsafe delay: once post-extubation respiratory failure is established, NIV doesn't prevent reintubation and, in one trial, increased mortality by delaying it. NIV helps when it starts straight after extubation in high-risk patients."
+        },
+        {
+          "text": "Perform a percutaneous tracheostomy before further weaning",
+          "why": "Not needed: he has passed a breathing trial, protects his airway and coughs well. Tracheostomy is for prolonged weaning failure or an inability to clear secretions."
+        }
+      ],
+      "keyPoint": "In high-risk patients, especially those with chronic hypercapnia, extubate straight to planned NIV (with high-flow oxygen between sessions) rather than waiting to rescue failure. Judge PaCO2 against the patient's own baseline."
+    },
+    {
+      "id": "rf02-c01",
+      "format": "cdp",
+      "select": 4,
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Oncology"],
+      "subtopic": "Checkpoint inhibitor pneumonitis",
+      "source": "ESMO Clinical Practice Guideline: Management of Toxicities from Immunotherapy (2022) and ASCO Guideline: Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy (2021)",
+      "stem": [
+        "Linda Kowal, 68, a retired accountant, has stage IV lung adenocarcinoma (PD-L1 expression 85%). She has had seven cycles of pembrolizumab 200 mg every 3 weeks, the last 12 days ago, with a good partial response on restaging 9 weeks ago. She presents to the emergency department with 6 days of increasing dry cough and breathlessness and now needs help to shower. She has had no fever or sputum.",
+        "Respiratory rate is 26/min, SpO2 85% on room air and 93% on 4 L/min nasal oxygen, blood pressure 128/76 mmHg, heart rate 98/min and temperature 37.2 °C. She weighs 64 kg. CT pulmonary angiography shows no pulmonary embolism, and new bilateral peripheral and peribronchovascular consolidation with ground-glass change in an organising pneumonia pattern. Respiratory viral PCR is negative, and blood and sputum cultures have been sent. She is admitted under the respiratory team."
+      ],
+      "tables": [
+        {
+          "caption": "Blood tests",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["White cell count", "9.8 × 10⁹/L", "4.0–11.0"],
+            ["C-reactive protein", "46 mg/L", "< 5"],
+            ["Procalcitonin", "0.09 µg/L", "< 0.5"],
+            ["Creatinine", "81 µmol/L", "45–90"]
+          ]
+        }
+      ],
+      "lead": "Which actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Admit to intensive care for elective intubation",
+          "score": 0,
+          "why": "Not needed: she maintains an SpO2 of 93% on 4 L/min without hypercapnia or exhaustion. Grade 3 pneumonitis needs admission with close monitoring. Intubation is for grade 4 respiratory failure."
+        },
+        {
+          "text": "Bronchoscopy with bronchoalveolar lavage",
+          "score": 1,
+          "why": "Guidelines recommend bronchoscopy with lavage in grade 3 to 4 pneumonitis, when it can be done safely, to look for infection (including Pneumocystis) and other causes. It must not delay corticosteroid."
+        },
+        {
+          "text": "Cease pembrolizumab permanently",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: a new oxygen requirement and loss of self-care make this grade 3 pneumonitis, which calls for permanent discontinuation of the checkpoint inhibitor. Recurrence after rechallenge can be fatal."
+        },
+        {
+          "text": "Empirical broad-spectrum antibiotics alongside the corticosteroid",
+          "score": 1,
+          "why": "Infection can mimic or coexist with pneumonitis and hasn't been excluded, so guidelines advise empirical broad-spectrum antibiotics in grade 3 to 4 pneumonitis until it is. No fever and a normal procalcitonin make infection less likely but don't exclude it."
+        },
+        {
+          "text": "Infliximab 5 mg/kg intravenously now, with the corticosteroid",
+          "score": 0,
+          "why": "Correct but premature: infliximab, mycophenolate or immunoglobulin is added if there is no improvement after about 48 hours of high-dose corticosteroid."
+        },
+        {
+          "text": "Intravenous methylprednisolone 2 mg/kg daily",
+          "score": 1,
+          "why": "High-dose intravenous methylprednisolone, about 2 mg/kg daily, is first-line for grade 3 to 4 pneumonitis, followed by a slow taper over several weeks."
+        },
+        {
+          "text": "Oral prednisolone 1 mg/kg daily",
+          "score": 0,
+          "why": "Common trap: the regimen for grade 2 pneumonitis applied to grade 3. Severe pneumonitis needs high-dose intravenous methylprednisolone in hospital."
+        },
+        {
+          "text": "Surgical lung biopsy before starting immunosuppression",
+          "score": 0,
+          "why": "Unsafe delay: the diagnosis rests on timing, imaging and excluding infection. Surgical biopsy is rarely needed, only when the cause remains unclear, and would hold up treatment."
+        }
+      ],
+      "keyPoint": "Grade 3 to 4 checkpoint inhibitor pneumonitis: stop the drug permanently, admit, and start IV methylprednisolone (about 2 mg/kg) with empirical antibiotics, seeking infection by bronchoscopy without delaying treatment. Escalate, for example to infliximab, only after about 48 hours without improvement."
+    },
+    {
+      "id": "rf02-c02",
+      "format": "cdp",
+      "select": 4,
+      "exams": ["RACP"],
+      "topics": ["Respiratory", "Neurology", "Young adult medicine"],
+      "subtopic": "Respiratory failure in Guillain–Barré syndrome",
+      "source": "EAN/PNS Guideline on Diagnosis and Treatment of Guillain–Barré Syndrome (2023)",
+      "stem": [
+        "Tom Gallagher, 22, an apprentice electrician, was admitted 2 days ago with ascending weakness that began 10 days after a diarrhoeal illness. Nerve conduction studies show an acute demyelinating polyneuropathy, and he is on day 2 of intravenous immunoglobulin 0.4 g/kg daily for 5 days. He weighs 78 kg.",
+        "Overnight he has lost the ability to walk. He now has bilateral facial weakness and a nasal voice, coughs when he drinks water, and has saliva pooling in his mouth. Neck flexion is MRC grade 3. He can count to 12 in a single breath. Over the past 6 hours his heart rate has ranged from 54 to 128/min and his blood pressure from 92/50 to 178/96 mmHg. An arterial blood gas on room air shows pH 7.42, PaCO2 41 mmHg and PaO2 82 mmHg."
+      ],
+      "tables": [
+        {
+          "caption": "Bedside respiratory measurements",
+          "head": ["Measurement", "On admission", "Now"],
+          "rows": [
+            ["Forced vital capacity", "2.9 L (37 mL/kg)", "1.1 L (14 mL/kg)"],
+            ["Maximal inspiratory pressure", "−55 cmH2O", "−22 cmH2O"],
+            ["Maximal expiratory pressure", "70 cmH2O", "28 cmH2O"]
+          ]
+        }
+      ],
+      "lead": "Which actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Complete the 5-day course of intravenous immunoglobulin",
+          "score": 1,
+          "why": "A single course of 2 g/kg over 5 days is standard, and starting ventilation doesn't change that."
+        },
+        {
+          "text": "Elective intubation in the intensive care unit now",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: he is deteriorating fast, with bulbar weakness and pooled secretions, neck flexion weakness, a single-breath count of 12, an FVC of 14 mL/kg (a fall of more than 30%), and inspiratory and expiratory pressures both below 30 cmH2O. These predict imminent respiratory failure. Intubate electively in ICU before hypercapnia, aspiration or arrest. Blood gases stay normal until late in neuromuscular weakness."
+        },
+        {
+          "text": "Enoxaparin 40 mg subcutaneously daily",
+          "score": 1,
+          "why": "People with GBS who can't walk have a high risk of venous thromboembolism, and immunoglobulin adds to it. Prophylactic heparin, with compression stockings, is recommended until he walks again."
+        },
+        {
+          "text": "Intravenous methylprednisolone 500 mg daily for 5 days",
+          "score": 0,
+          "why": "Corticosteroids don't help GBS: oral steroids may slow recovery, and IV methylprednisolone added to immunoglobulin gave no significant benefit."
+        },
+        {
+          "text": "Plasma exchange after the immunoglobulin course",
+          "score": 0,
+          "why": "Combining plasma exchange with immunoglobulin gave no added benefit in a large trial, and exchange after immunoglobulin would simply remove it."
+        },
+        {
+          "text": "Second course of intravenous immunoglobulin once this course ends",
+          "score": 0,
+          "why": "Common trap: worsening during the first course is common and isn't treatment failure. A second course for severe disease gave no benefit and more serious adverse events, including thrombosis (SID-GBS)."
+        },
+        {
+          "text": "Tracheostomy at the time of intubation",
+          "score": 0,
+          "why": "Correct but premature: tracheostomy is considered if lung function hasn't improved after about 2 weeks of ventilation, and many patients wean before then."
+        },
+        {
+          "text": "Trial of bilevel NIV, intubating only if the PaCO2 rises above 50 mmHg",
+          "score": 0,
+          "why": "Unsafe delay: bulbar weakness with pooled secretions makes NIV dangerous, and NIV often fails in GBS. Waiting for hypercapnia leads to emergency intubation in a tiring, autonomically unstable patient."
+        },
+        {
+          "text": "Use rocuronium, not suxamethonium, for intubation",
+          "score": 1,
+          "why": "Denervated muscle grows extra acetylcholine receptors outside the junction, so suxamethonium can cause life-threatening hyperkalaemia in GBS. His autonomic instability also calls for a cautious induction with vasopressor and atropine ready."
+        }
+      ],
+      "keyPoint": "In GBS, intubate electively when weakness is progressing with bulbar involvement, or when FVC falls below 20 mL/kg (or by more than 30%) with low inspiratory and expiratory pressures. Don't wait for hypercapnia. Avoid suxamethonium, give one course of immunoglobulin, and prevent VTE."
+    },
+    {
+      "id": "rf02-c03",
+      "format": "cdp",
+      "select": 4,
+      "exams": ["RACP"],
+      "topics": ["Respiratory"],
+      "subtopic": "Acute NIV in obesity hypoventilation",
+      "source": "BTS/ICS Guideline for the Ventilatory Management of Acute Hypercapnic Respiratory Failure in Adults (2016) and TSANZ Position Statement on Acute Oxygen Use in Adults (2022)",
+      "stem": [
+        "Joanne Pritchard, 57, a call-centre worker, is brought to the emergency department with 2 weeks of increasing daytime sleepiness, leg swelling and a weight gain of 9 kg. She has never smoked. Her BMI is 54 kg/m², and spirometry last year showed a mild restrictive pattern with a normal FEV1/FVC ratio. She is drowsy but rousable (GCS 13).",
+        "Her first arterial blood gas, on 4 L/min nasal oxygen with SpO2 98%, showed pH 7.26, PaCO2 86 mmHg and bicarbonate 38 mmol/L. Bilevel NIV was started through an oronasal mask: IPAP 16 cmH2O, EPAP 6 cmH2O, backup rate 14/min, with 4 L/min of oxygen entrained.",
+        "Two hours later she is asleep and snoring loudly, with paradoxical chest and abdominal movement. The ventilator delivers each triggered breath, but exhaled tidal volumes are only 100 to 150 mL on many breaths, and leak is low. Her SpO2 swings between 82% and 98% with repeated arousals. Her JVP is raised to the angle of the jaw, she has pitting oedema to the thighs, and her chest radiograph shows cardiomegaly with small bilateral effusions."
+      ],
+      "tables": [
+        {
+          "caption": "Arterial blood gas after 2 hours of NIV",
+          "head": ["Test", "Result", "Reference"],
+          "rows": [
+            ["pH", "7.26", "7.35–7.45"],
+            ["PaCO2", "85 mmHg", "35–45"],
+            ["PaO2", "71 mmHg", "80–100 (room air)"],
+            ["Bicarbonate", "38 mmol/L", "22–26"]
+          ]
+        }
+      ],
+      "lead": "Which actions are MOST appropriate now?",
+      "options": [
+        {
+          "text": "Change to CPAP 12 cmH2O",
+          "score": 0,
+          "why": "CPAP might open her airway but gives no inspiratory support, and with a pH of 7.26 and PaCO2 of 85 mmHg she needs bilevel ventilation."
+        },
+        {
+          "text": "Change to high-flow nasal oxygen at 60 L/min",
+          "score": 0,
+          "why": "Common trap: high-flow gives only a few cmH2O of expiratory pressure, not enough to splint her airway, and too little ventilatory support for an acute hypercapnic acidosis."
+        },
+        {
+          "text": "Increase EPAP in steps until the snoring and paradoxical movement stop",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: snoring, paradoxical movement and tiny tidal volumes on triggered breaths, with low leak, mean her upper airway is closing. EPAP splints the airway open, and people with OHS often need EPAP of 8 to 15 cmH2O or more. Until the airway is open, more IPAP or oxygen can't ventilate her."
+        },
+        {
+          "text": "Increase IPAP to 24 cmH2O",
+          "score": 1,
+          "why": "Raising EPAP narrows the pressure support (IPAP minus EPAP) unless IPAP rises too, and OHS often needs high inspiratory pressures to clear CO2 through a heavy chest wall."
+        },
+        {
+          "text": "Intravenous acetazolamide 500 mg",
+          "score": 0,
+          "why": "Not needed: acetazolamide lowers bicarbonate without improving ventilation, which can deepen the acidaemia while CO2 can't be cleared. It has no role in acute hypercapnic respiratory failure."
+        },
+        {
+          "text": "Intravenous furosemide 40 mg",
+          "score": 1,
+          "why": "She is clearly fluid overloaded (9 kg gain, raised JVP, oedema to the thighs, effusions). Diuresis improves lung and chest wall mechanics and is often needed in decompensated OHS."
+        },
+        {
+          "text": "Intubate and ventilate now",
+          "score": 0,
+          "why": "Correct but premature: her NIV is failing because of an untreated upper airway obstruction, not because NIV can't work. Correct the settings and reassess within 1 to 2 hours, with a clear plan to intubate if her pH and conscious state don't improve."
+        },
+        {
+          "text": "Medroxyprogesterone as a respiratory stimulant",
+          "score": 0,
+          "why": "Not needed: respiratory stimulants have no proven role in OHS, and progestins increase the risk of venous thromboembolism."
+        },
+        {
+          "text": "Reduce entrained oxygen to target SpO2 88 to 92%",
+          "score": 1,
+          "why": "Her SpO2 target is 88 to 92% (TSANZ 2022). Excess oxygen can worsen hypercapnia in OHS and hides hypoventilation on the oximeter. The falls to 82% come from airway closure, which EPAP treats."
+        }
+      ],
+      "keyPoint": "On NIV, snoring, paradox and small tidal volumes despite triggered breaths mean upper airway obstruction: raise EPAP until it resolves, and IPAP with it. In OHS, also target SpO2 88 to 92% and treat fluid overload."
+    },
+    {
+      "id": "rf02-c04",
+      "format": "cdp",
+      "select": 4,
+      "exams": ["RACP"],
+      "topics": ["Palliative care", "Respiratory"],
+      "subtopic": "Withdrawing NIV at the patient's request in MND",
+      "source": "Association for Palliative Medicine of Great Britain and Ireland: Withdrawal of Assisted Ventilation at the Request of a Patient with MND (2015) and Medical Treatment Planning and Decisions Act 2016 (Vic)",
+      "stem": [
+        "Rosa Benedetti, 64, a retired music teacher, has bulbar-onset motor neurone disease diagnosed 2 years ago. She uses NIV for about 22 hours a day and becomes distressed within 10 minutes of the mask coming off. She communicates with an eye-gaze device and is fed through a gastrostomy. She declined tracheostomy ventilation last year.",
+        "Over the past month she has asked her respiratory physician, her palliative care nurse and her GP, on separate occasions, to stop the ventilator, saying her life is no longer acceptable to her. Her requests have been consistent, and her husband supports her. On assessment she has no features of depression or delirium. Her advance care directive refuses invasive ventilation and cardiopulmonary resuscitation. She has been admitted to a Melbourne hospice to discuss her request."
+      ],
+      "lead": "Which actions are MOST appropriate?",
+      "options": [
+        {
+          "text": "Advise that stopping NIV must follow the voluntary assisted dying process",
+          "score": 0,
+          "why": "Common trap: refusing life-sustaining treatment is separate from voluntary assisted dying. Her right to stop NIV doesn't depend on VAD eligibility or its process."
+        },
+        {
+          "text": "Agree to stop NIV at a time and place of her choosing",
+          "score": 2,
+          "critical": true,
+          "why": "Critical: a competent adult may refuse any treatment, including life-sustaining NIV, and treatment she has refused can't lawfully continue. Stopping it is neither euthanasia nor assisted suicide. Death follows from the disease."
+        },
+        {
+          "text": "Apply to VCAT for authority before stopping NIV",
+          "score": 0,
+          "why": "Not needed: in Victoria a competent person's refusal of treatment needs no tribunal or court approval (Medical Treatment Planning and Decisions Act 2016)."
+        },
+        {
+          "text": "Arrange a psychiatric assessment before agreeing",
+          "score": 0,
+          "why": "Not needed: depression has been considered and assessed. Specialist psychiatric review is needed only when capacity or mood is genuinely in doubt."
+        },
+        {
+          "text": "Assess and document her capacity for this decision",
+          "score": 1,
+          "why": "Capacity is specific to the decision. Her repeated, consistent requests suggest a settled decision. Documenting her capacity, the discussions and the absence of depression protects her and the team."
+        },
+        {
+          "text": "Give subcutaneous morphine and midazolam before removing the mask, titrated to comfort",
+          "score": 1,
+          "why": "Ventilator-dependent patients become breathless within minutes of mask removal, so give an opioid and a benzodiazepine before removal and titrate further doses to comfort. Doses aimed at relieving symptoms are appropriate even when death follows soon after."
+        },
+        {
+          "text": "Plan the withdrawal with the palliative care team, including who will be present",
+          "score": 1,
+          "why": "Planning covers timing, setting, who will be present, medicines, support for her husband and what happens if she changes her mind."
+        },
+        {
+          "text": "Reduce IPAP gradually over several days",
+          "score": 0,
+          "why": "Common trap: for a ventilator-dependent patient, weaning over days prolongs breathlessness and distress. Guidance favours planned removal after premedication over a short period, sometimes after a brief trial reduction."
+        },
+        {
+          "text": "Replace NIV with high-flow nasal oxygen after the mask is removed",
+          "score": 0,
+          "why": "Replacing one form of respiratory support with another goes against her decision and prolongs dying. Comfort comes from the opioid and benzodiazepine, not from oxygen."
+        }
+      ],
+      "keyPoint": "A competent patient with MND may stop NIV at any time. Confirm and document capacity, plan with palliative care, and give subcutaneous opioid and benzodiazepine before the mask comes off. No tribunal, court or VAD process is needed."
+    }
+  ]
+}
