@@ -601,4 +601,7 @@ body.ct-full-open { overflow: hidden; }
 .ct-seg.warn { background: var(--warn-soft); border-color: transparent; }
 .ct-seg.bad { background: var(--bad-soft); border-color: transparent; }
 .ct-seg.none { opacity: .5; }
+.ct-seg.none.has-sim { opacity: .8; }
+.ct-seg .ct-sim { font: 500 11px/1.1 var(--mono); color: var(--ink); opacity: .75; }
+.sim-link { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0; }
 .ctv-ann { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

@@ -1434,6 +1434,20 @@ function ctCloseFull() {
   var q = S.qs.get(root.getAttribute('data-ct')); if (q) { var v = ctView(q); v.full = false; ctResetZoom(v); }
   rerender(); return true;
 }
+/* Carinav (the bronchoscopy simulator, quarkstack.github.io/carinav-bronchsim/) shares this origin, so its
+   target drill results are in this browser's localStorage under "carinav.segments" (written by Carinav; read
+   here only). Route questions link to Carinav's target drill for their segment after answering. Carinav calls
+   the CT atlas's LB8 "LB7+8". */
+var CARINAV_URL = 'https://quarkstack.github.io/carinav-bronchsim/';
+function carinavSlot(code) { return code === 'LB8' ? 'LB7+8' : code; }
+function carinavStats() { var s = LS.get('carinav.segments', null); return s && s.v === 1 && s.slots && typeof s.slots === 'object' ? s.slots : {}; }
+function carinavLink(q) {
+  if (!q.ct || q.ct.tier !== 'route' || !q.ct.seg) return '';
+  var slot = carinavSlot(q.ct.seg), r = carinavStats()[slot];
+  var url = CARINAV_URL + '?drill=target&targets=' + encodeURIComponent(slot) + '&from=bubblesheet';
+  return '<div class="sim-link"><a class="btn btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">Try this route in Carinav</a>' +
+    '<span class="tiny muted">' + (r && r.tries ? 'Carinav: reached ' + esc(slot) + ' in ' + r.reached + ' of ' + r.tries + (r.tries === 1 ? ' try' : ' tries') + (r.bestS != null ? ', best ' + r.bestS.toFixed(1) + ' s' : '') : 'Opens the simulator’s target drill for ' + esc(slot) + ' in a new tab') + '</span></div>';
+}
 function ctSegStats() {
   var by = {};
   S.qList.forEach(function (q) {
@@ -1445,15 +1459,21 @@ function ctSegStats() {
 function ctHomeCard() {
   var cts = S.qList.filter(function (q) { return q.ct; }); if (!cts.length) return '';
   var by = ctSegStats(), seen = cts.filter(function (q) { return S.stats.has(q.id); }).length, n = Math.min(10, cts.length);
+  var sim = carinavStats(), anySim = false;
   var tiles = CT_ORDER.map(function (code) {
-    var r = by[code], acc = r && r.seen ? r.sum / r.seen : null;
-    return '<span class="ct-seg ' + (r ? fillClass(acc) : 'none') + '" title="' + esc(code + ': ' + (r ? (acc == null ? 'not answered yet' : pct(acc) + '% on ' + r.seen + ' of ' + r.n) : 'no questions yet')) + '"><b>' + esc(code) + '</b><span>' + (acc == null ? (r ? 'new' : '–') : pct(acc) + '%') + '</span></span>';
+    var r = by[code], acc = r && r.seen ? r.sum / r.seen : null, m = sim[carinavSlot(code)];
+    var simTxt = m && m.tries ? m.reached + '/' + m.tries : ''; if (simTxt) anySim = true;
+    var tip = code + ': ' + (r ? (acc == null ? 'not answered yet' : pct(acc) + '% on ' + r.seen + ' of ' + r.n) : 'no questions yet') +
+      (simTxt ? '. Carinav: reached in ' + m.reached + ' of ' + m.tries + (m.tries === 1 ? ' try' : ' tries') + (m.bestS != null ? ', best ' + m.bestS.toFixed(1) + ' s' : '') : '');
+    return '<span class="ct-seg ' + (r ? fillClass(acc) : 'none') + (simTxt ? ' has-sim' : '') + '" title="' + esc(tip) + '"><b>' + esc(code) + '</b><span>' + (acc == null ? (r ? 'new' : '–') : pct(acc) + '%') + '</span>' +
+      (simTxt ? '<span class="ct-sim">sim ' + simTxt + '</span>' : '') + '</span>';
   }).join('');
   return '<div class="card stack span2 ct-card"><div class="card-head" style="margin:0"><h2>CT lung anatomy</h2><span class="eyebrow">' + cts.length + (cts.length === 1 ? ' question' : ' questions') + ' · ' + seen + ' answered</span></div>' +
     '<div class="ct-segs" role="list" aria-label="Your latest score by segment">' + tiles + '</div>' +
     '<div class="pop-anchor"><div class="row"><button class="btn btn-primary grow" data-act="ct-start">Start ' + n + ' CT question' + (n === 1 ? '' : 's') + '</button>' +
     '<button class="btn grow" data-act="ct-build">Choose in Build a paper</button></div>' + discardPop('ct-start', '25%') + '</div>' +
-    '<p class="tiny muted">Tutor mode, with unseen and missed questions first. Each tile shows your latest score on that segment’s questions.</p></div>';
+    '<p class="tiny muted">Tutor mode, with unseen and missed questions first. Each tile shows your latest score on that segment’s questions.' +
+    (anySim ? ' “sim” is Carinav’s target drill in this browser: reached, out of tries. It does not change the score.' : '') + '</p></div>';
 }
 
 /* =========================================================== SCORING + STATS */
@@ -2056,7 +2076,7 @@ function revealBlock(q, sel, c) {
   var note = S.log.notes[q.id];
   return '<div class="reveal"><div class="score-line">' + line + '</div>' +
     '<div class="keypoint"><b>Key point</b>' + esc(q.keyPoint) + '</div>' +
-    '<p class="meta-line">' + meta.map(esc).join(' · ') + hist + due + '</p>' + refBlock(q) +
+    '<p class="meta-line">' + meta.map(esc).join(' · ') + hist + due + '</p>' + refBlock(q) + carinavLink(q) +
     '<div class="note-box"><label for="note">My note for this question</label><textarea class="input" id="note" data-note="' + esc(q.id) + '" placeholder="A mnemonic, a reminder, what tripped you up…">' + esc(note && note.text ? note.text : '') + '</textarea><span class="note-status" id="noteStatus">' + (note && note.text ? 'Saved ' + fmtDateTime(new Date(note.at).toISOString()) : '') + '</span></div></div>';
 }
 
@@ -2852,6 +2872,8 @@ setInterval(function () {
 
 /* =========================================================== BOOT */
 window.addEventListener('hashchange', function () { S.ui.hold = null; route(); render(true); });
+// Carinav results from another tab: refresh the CT tiles on the home screen
+window.addEventListener('storage', function (e) { if (e.key === 'carinav.segments' && S.view && S.view.name === 'home') rerender(); });
 window.addEventListener('online', function () { if (isRemote()) syncNow(); offlineSoon(3000); });
 window.addEventListener('resize', function () { placeTip(); ctRedrawAll(); });
 window.addEventListener('pageshow', function (e) { if (e.persisted) onReturn(); });
